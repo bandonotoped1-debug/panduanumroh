@@ -1,0 +1,632 @@
+/* =====================================================================
+   KONTEN STATIS PANDUAN UMROH (Al-Qur'an & Hadits Nabi Muhammad ﷺ)
+   ---------------------------------------------------------------------
+   Sumber penyusunan:
+   - "Manasik Umroh" (HaramainKU)
+   - "29 Doa Nabi yang Shahih" – Syaikh 'Abdul Muhsin al-'Abbad
+     (terj. Abu Salma, Al-Wasathiyah wal I'tidal)
+   - "Doa-doa Pilihan" – Ust. Firanda Andirja
+   Teks Arab ditulis ulang lengkap dengan harakat dari kitab hadits
+   induk. Sebelum dipublikasikan, mohon ditashih oleh ustadz/
+   pembimbing travel Anda.
+   ===================================================================== */
+
+window.UMROH_CONTENT = {
+  /* ---------- KEUTAMAAN UMROH ---------- */
+  keutamaan: [
+    {
+      title: "Menghapus dosa di antara dua umroh",
+      ar: "الْعُمْرَةُ إِلَى الْعُمْرَةِ كَفَّارَةٌ لِمَا بَيْنَهُمَا، وَالْحَجُّ الْمَبْرُورُ لَيْسَ لَهُ جَزَاءٌ إِلَّا الْجَنَّةُ",
+      latin: "Al-‘umratu ilal-‘umrati kaffāratun limā bainahumā, wal-ḥajjul-mabrūru laisa lahū jazā’un illal-jannah.",
+      arti: "Antara umroh yang satu dengan umroh berikutnya adalah penghapus dosa di antara keduanya, dan haji yang mabrur tidak ada balasan baginya kecuali surga.",
+      source: "HR. Al-Bukhari no. 1773 & Muslim no. 1349, dari Abu Hurairah"
+    },
+    {
+      title: "Menghilangkan kefakiran & dosa",
+      ar: "تَابِعُوا بَيْنَ الْحَجِّ وَالْعُمْرَةِ، فَإِنَّهُمَا يَنْفِيَانِ الْفَقْرَ وَالذُّنُوبَ، كَمَا يَنْفِي الْكِيرُ خَبَثَ الْحَدِيدِ وَالذَّهَبِ وَالْفِضَّةِ",
+      latin: "Tābi‘ū bainal-ḥajji wal-‘umrah, fa innahumā yanfiyānil-faqra wadz-dzunūb, kamā yanfil-kīru khabatsal-ḥadīdi wadz-dzahabi wal-fiḍḍah.",
+      arti: "Iringilah antara haji dan umroh, karena keduanya menghilangkan kefakiran dan dosa-dosa sebagaimana alat pandai besi menghilangkan karat besi, emas, dan perak.",
+      source: "HR. At-Tirmidzi no. 810 & An-Nasa'i no. 2631, dari Ibnu Mas'ud (hasan shahih)"
+    },
+    {
+      title: "Jihad tanpa peperangan bagi wanita",
+      ar: "عَلَيْهِنَّ جِهَادٌ لَا قِتَالَ فِيهِ: الْحَجُّ وَالْعُمْرَةُ",
+      latin: "‘Alaihinna jihādun lā qitāla fīh: al-ḥajju wal-‘umrah.",
+      arti: "(Aisyah bertanya: apakah wanita wajib berjihad?) Beliau menjawab: “Ya, mereka wajib berjihad tanpa peperangan, yaitu haji dan umroh.”",
+      source: "HR. Ibnu Majah no. 2901, dari Aisyah (shahih)"
+    }
+  ],
+
+  /* ---------- TATA CARA (STEPPER) ---------- */
+  tataCara: [
+    {
+      step: "Ihram di Miqat",
+      icon: "🕋",
+      points: [
+        "Sebelum miqat: mandi seperti mandi junub, merapikan kuku, kumis, bulu ketiak & kemaluan, memakai wewangian di badan (bukan di kain ihram, khusus laki-laki).",
+        "Laki-laki memakai 2 helai kain ihram (izar & rida') tanpa jahitan yang membentuk tubuh; wanita memakai pakaian yang menutup aurat, tanpa cadar dan sarung tangan.",
+        "Miqat jamaah Indonesia: Yalamlam (dari arah Yaman/udara) atau Dzulhulaifah/Bir Ali bila dari Madinah.",
+        "Berniat di miqat dengan mengucapkan: «Labbaikallāhumma ‘umratan». Bagi yang khawatir terhalang (sakit/lansia) boleh menambah isytirath.",
+        "Perbanyak talbiyah sejak ihram hingga mulai tawaf; laki-laki mengeraskan suara, wanita cukup terdengar dirinya."
+      ]
+    },
+    {
+      step: "Tawaf 7 Putaran",
+      icon: "🔄",
+      points: [
+        "Harus suci dari hadats (berwudhu) dan menutup aurat.",
+        "Laki-laki melakukan idhthiba' (bahu kanan terbuka) selama tawaf umroh.",
+        "Mulai dari Hajar Aswad (garis/lampu hijau), Ka'bah di sisi kiri badan, berputar 7 kali.",
+        "Setiap melewati Hajar Aswad: istilam/isyarat dengan tangan kanan sambil bertakbir.",
+        "Laki-laki berlari kecil (raml) pada 3 putaran pertama bila memungkinkan.",
+        "Antara Rukun Yamani dan Hajar Aswad membaca «Rabbanā ātinā…». Di luar itu tidak ada doa khusus per putaran: bacalah zikir, doa, atau Al-Qur'an.",
+        "Selesai tawaf: tutup kembali bahu kanan, shalat 2 rakaat di belakang Maqam Ibrahim (bila memungkinkan), lalu minum air Zamzam."
+      ]
+    },
+    {
+      step: "Sa'i Shafa – Marwah",
+      icon: "⛰️",
+      points: [
+        "Mendekati Shafa membaca ayat «Innaṣ-ṣafā wal-marwata…» dan «Abda'u bimā bada'allāhu bih» (hanya sekali di awal).",
+        "Naik ke Shafa, menghadap kiblat, membaca zikir tauhid 3 kali dan berdoa di antaranya sambil mengangkat tangan.",
+        "Berjalan ke Marwah; laki-laki berlari kecil di antara dua lampu hijau.",
+        "Shafa → Marwah dihitung 1, Marwah → Shafa dihitung 2, dst. Perjalanan ke-7 berakhir di Marwah.",
+        "Di Marwah melakukan seperti di Shafa (kecuali setelah perjalanan ketujuh)."
+      ]
+    },
+    {
+      step: "Tahallul",
+      icon: "✂️",
+      points: [
+        "Laki-laki: mencukur gundul (lebih utama, didoakan Nabi ﷺ 3 kali) atau memendekkan rambut secara merata.",
+        "Wanita: memotong ujung rambut sepanjang satu ruas jari.",
+        "Setelah tahallul, semua larangan ihram kembali halal. Selesai rangkaian ibadah umroh. Alhamdulillah."
+      ]
+    }
+  ],
+
+  /* ---------- ZIKIR & DOA UMROH (urut sesuai rangkaian) ---------- */
+  doaUmroh: [
+    {
+      id: "safar",
+      title: "Doa Safar (naik kendaraan)",
+      when: "Saat kendaraan mulai berangkat",
+      ar: "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ. اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى. اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ. اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+      latin: "Allāhu akbar, Allāhu akbar, Allāhu akbar. Subḥānal-ladzī sakhkhara lanā hādzā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nas’aluka fī safarinā hādzal-birra wat-taqwā, wa minal-‘amali mā tarḍā. Allāhumma hawwin ‘alainā safaranā hādzā waṭwi ‘annā bu‘dah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl. Allāhumma innī a‘ūdzu bika min wa‘tsā’is-safar, wa ka’ābatil-manẓar, wa sū’il-munqalabi fil-māli wal-ahl.",
+      arti: "Allah Maha Besar (3x). Maha Suci Allah yang telah menundukkan kendaraan ini untuk kami, padahal sebelumnya kami tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Rabb kami. Ya Allah, kami memohon kepada-Mu dalam perjalanan ini kebaikan dan ketakwaan, serta amal yang Engkau ridhai. Ya Allah, mudahkanlah perjalanan kami ini dan dekatkanlah jaraknya. Ya Allah, Engkaulah teman dalam perjalanan dan pengganti (penjaga) bagi keluarga. Ya Allah, aku berlindung kepada-Mu dari kelelahan perjalanan, pemandangan yang menyedihkan, dan kepulangan yang buruk pada harta dan keluarga.",
+      source: "HR. Muslim no. 1342, dari Ibnu Umar"
+    },
+    {
+      id: "singgah",
+      title: "Doa Singgah di Suatu Tempat / Hotel",
+      when: "Saat tiba dan menempati hotel/tempat baru",
+      ar: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      latin: "A‘ūdzu bikalimātillāhit-tāmmāti min syarri mā khalaq.",
+      arti: "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang Dia ciptakan.",
+      source: "HR. Muslim no. 2708, dari Khaulah binti Hakim"
+    },
+    {
+      id: "niat",
+      title: "Niat Umroh (Ihram)",
+      when: "Di miqat, setelah memakai pakaian ihram",
+      ar: "لَبَّيْكَ اللَّهُمَّ عُمْرَةً",
+      latin: "Labbaikallāhumma ‘umratan.",
+      arti: "Aku penuhi panggilan-Mu ya Allah, untuk melaksanakan umroh.",
+      source: "Berdasarkan talbiyah Nabi ﷺ: «Labbaika ‘umratan wa ḥajjan» – HR. Muslim no. 1251, dari Anas",
+      note: "Niat tempatnya di hati; lafaz ini adalah talbiyah pembuka ihram yang diajarkan, bukan lafaz niat yang dikarang."
+    },
+    {
+      id: "isytirath",
+      title: "Isytirath (Persyaratan) bagi yang Khawatir Terhalang",
+      when: "Diucapkan setelah niat, bagi yang sakit/lansia/khawatir tidak bisa menyelesaikan",
+      ar: "اللَّهُمَّ مَحِلِّي حَيْثُ حَبَسْتَنِي",
+      latin: "Allāhumma maḥillī ḥaitsu ḥabastanī.",
+      arti: "Ya Allah, tempat tahallulku adalah di mana Engkau menahanku.",
+      source: "HR. Al-Bukhari no. 5089 & Muslim no. 1207, dari Aisyah (kisah Dhuba'ah binti Az-Zubair)",
+      note: "Bila benar-benar terhalang, ia boleh bertahallul tanpa membayar dam."
+    },
+    {
+      id: "talbiyah",
+      title: "Talbiyah",
+      when: "Diperbanyak sejak ihram hingga akan memulai tawaf",
+      ar: "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+      latin: "Labbaikallāhumma labbaik, labbaika lā syarīka laka labbaik, innal-ḥamda wan-ni‘mata laka wal-mulk, lā syarīka lak.",
+      arti: "Aku penuhi panggilan-Mu ya Allah, aku penuhi panggilan-Mu. Aku penuhi panggilan-Mu, tiada sekutu bagi-Mu, aku penuhi panggilan-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan adalah milik-Mu. Tiada sekutu bagi-Mu.",
+      source: "HR. Al-Bukhari no. 1549 & Muslim no. 1184, dari Ibnu Umar",
+      repeat: "Diperbanyak"
+    },
+    {
+      id: "masuk-masjid",
+      title: "Doa Masuk Masjid (Masjidil Haram / Nabawi)",
+      when: "Masuk dengan kaki kanan",
+      ar: "أَعُوذُ بِاللَّهِ الْعَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+      latin: "A‘ūdzu billāhil-‘aẓīm, wa biwajhihil-karīm, wa sulṭānihil-qadīm, minasy-syaiṭānir-rajīm. Bismillāh, waṣ-ṣalātu was-salāmu ‘alā rasūlillāh. Allāhummaftaḥ lī abwāba raḥmatik.",
+      arti: "Aku berlindung kepada Allah Yang Maha Agung, dengan wajah-Nya yang mulia dan kekuasaan-Nya yang abadi, dari setan yang terkutuk. Dengan nama Allah, shalawat dan salam semoga tercurah kepada Rasulullah. Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.",
+      source: "HR. Abu Dawud no. 466 (shahih); HR. Muslim no. 713; HR. Ibnu Majah no. 771"
+    },
+    {
+      id: "lihat-kabah",
+      title: "Ketika Melihat Ka'bah",
+      when: "Saat pertama kali melihat Ka'bah, boleh mengangkat tangan",
+      ar: "اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، فَحَيِّنَا رَبَّنَا بِالسَّلَامِ",
+      latin: "Allāhumma antas-salām, wa minkas-salām, fa ḥayyinā rabbanā bis-salām.",
+      arti: "Ya Allah, Engkaulah As-Salam (Maha Sejahtera), dari-Mu kesejahteraan, maka hidupkanlah kami wahai Rabb kami dengan kesejahteraan.",
+      source: "Atsar Umar bin Al-Khaththab – HR. Al-Baihaqi 5/73, sanad hasan (Al-Albani, Manasik al-Hajj wal 'Umrah)",
+      note: "Tidak ada doa khusus yang shahih dari Nabi ﷺ saat melihat Ka'bah; ini adalah doa sahabat. Boleh berdoa dengan doa kebaikan apa saja."
+    },
+    {
+      id: "hajar-aswad",
+      title: "Saat Melewati Hajar Aswad",
+      when: "Setiap putaran tawaf, sambil istilam/isyarat dengan tangan kanan",
+      ar: "بِسْمِ اللَّهِ، وَاللَّهُ أَكْبَرُ",
+      latin: "Bismillāhi wallāhu akbar.",
+      arti: "Dengan nama Allah, dan Allah Maha Besar.",
+      source: "HR. Al-Baihaqi 5/79 dari Ibnu Umar (shahih); takbir saja: HR. Al-Bukhari no. 1613 dari Ibnu Abbas",
+      note: "Bila tidak bisa mencium/mengusap, cukup berisyarat dengan tangan kanan tanpa mencium tangan. Jangan berdesakan dan menyakiti jamaah lain."
+    },
+    {
+      id: "rukun-yamani",
+      title: "Antara Rukun Yamani & Hajar Aswad",
+      when: "Setiap putaran tawaf",
+      ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً، وَفِي الْآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ",
+      latin: "Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā ‘adzāban-nār.",
+      arti: "Wahai Rabb kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari siksa neraka.",
+      source: "QS. Al-Baqarah: 201; HR. Abu Dawud no. 1892, dari Abdullah bin As-Sa'ib (hasan)",
+      note: "Rukun Yamani cukup diusap dengan tangan kanan bila mudah, tanpa dicium dan tanpa isyarat bila tidak bisa."
+    },
+    {
+      id: "maqam",
+      title: "Menuju Maqam Ibrahim",
+      when: "Setelah tawaf, sebelum shalat 2 rakaat",
+      ar: "وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى",
+      latin: "Wattakhidzū min maqāmi Ibrāhīma muṣallā.",
+      arti: "Dan jadikanlah sebagian Maqam Ibrahim sebagai tempat shalat.",
+      source: "QS. Al-Baqarah: 125; HR. Muslim no. 1218, dari Jabir",
+      note: "Rakaat pertama membaca Al-Fatihah & Al-Kafirun, rakaat kedua Al-Fatihah & Al-Ikhlas. Boleh shalat di mana saja di Masjidil Haram bila padat."
+    },
+    {
+      id: "zamzam",
+      title: "Minum Air Zamzam",
+      when: "Setelah shalat 2 rakaat tawaf",
+      ar: "مَاءُ زَمْزَمَ لِمَا شُرِبَ لَهُ",
+      latin: "Mā’u zamzama limā syuriba lah.",
+      arti: "Air Zamzam itu sesuai dengan niat orang yang meminumnya.",
+      source: "HR. Ibnu Majah no. 3062 & Ahmad 3/357, dari Jabir (shahih menurut Al-Albani)",
+      note: "Boleh berdoa dengan doa apa saja. Di antara doa yang dinukil dari Ibnu Abbas (HR. Ad-Daruquthni): «Allāhumma innī as’aluka ‘ilman nāfi‘ā, wa rizqan wāsi‘ā, wa syifā’an min kulli dā’» — Ya Allah, aku memohon ilmu yang bermanfaat, rezeki yang luas, dan kesembuhan dari segala penyakit."
+    },
+    {
+      id: "mendekati-shafa",
+      title: "Mendekati Bukit Shafa (awal Sa'i)",
+      when: "Hanya sekali, sebelum naik Shafa pada awal sa'i",
+      ar: "إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ. أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ",
+      latin: "Innaṣ-ṣafā wal-marwata min sya‘ā’irillāh. Abda’u bimā bada’allāhu bih.",
+      arti: "Sesungguhnya Shafa dan Marwah termasuk syiar-syiar Allah. Aku memulai dengan apa yang Allah mulai.",
+      source: "QS. Al-Baqarah: 158; HR. Muslim no. 1218, dari Jabir"
+    },
+    {
+      id: "shafa-marwah",
+      title: "Zikir di Atas Shafa & Marwah",
+      when: "Menghadap kiblat, dibaca 3 kali, berdoa bebas di antara bacaan",
+      ar: "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ. لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+      latin: "Allāhu akbar, Allāhu akbar, Allāhu akbar. Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ‘alā kulli syai’in qadīr. Lā ilāha illallāhu waḥdah, anjaza wa‘dah, wa naṣara ‘abdah, wa hazamal-aḥzāba waḥdah.",
+      arti: "Allah Maha Besar (3x). Tiada sesembahan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Maha Kuasa atas segala sesuatu. Tiada sesembahan yang berhak disembah selain Allah semata, yang menepati janji-Nya, menolong hamba-Nya, dan mengalahkan golongan-golongan (musuh) sendirian.",
+      source: "HR. Muslim no. 1218, dari Jabir",
+      repeat: "3 kali, diselingi doa"
+    },
+    {
+      id: "lampu-hijau",
+      title: "Di Antara Dua Lampu Hijau (Sa'i)",
+      when: "Laki-laki berlari kecil; boleh membaca doa ini",
+      ar: "رَبِّ اغْفِرْ وَارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَكْرَمُ",
+      latin: "Rabbighfir warḥam, innaka antal-a‘azzul-akram.",
+      arti: "Wahai Rabbku, ampunilah dan rahmatilah, sesungguhnya Engkau Maha Perkasa lagi Maha Mulia.",
+      source: "Atsar Ibnu Mas'ud & Ibnu Umar – HR. Ibnu Abi Syaibah no. 15790, shahih (Al-Albani, Manasik al-Hajj wal 'Umrah)",
+      note: "Ini doa sahabat. Selain itu boleh membaca zikir, doa, atau Al-Qur'an apa saja selama sa'i."
+    },
+    {
+      id: "keluar-masjid",
+      title: "Doa Keluar Masjid",
+      when: "Keluar dengan kaki kiri",
+      ar: "بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+      latin: "Bismillāh, waṣ-ṣalātu was-salāmu ‘alā rasūlillāh. Allāhumma innī as’aluka min faḍlik.",
+      arti: "Dengan nama Allah, shalawat dan salam semoga tercurah kepada Rasulullah. Ya Allah, aku memohon karunia-Mu.",
+      source: "HR. Muslim no. 713; HR. Ibnu Majah no. 773"
+    }
+  ],
+
+  /* ---------- ZIKIR UMUM (cocok saat tawaf, sa'i & menunggu) ---------- */
+  zikir: [
+    {
+      id: "baqiyat",
+      title: "Kalimat yang Paling Dicintai Allah",
+      ar: "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
+      latin: "Subḥānallāh, wal-ḥamdu lillāh, wa lā ilāha illallāh, wallāhu akbar.",
+      arti: "Maha Suci Allah, segala puji bagi Allah, tiada sesembahan yang berhak disembah selain Allah, dan Allah Maha Besar.",
+      source: "HR. Muslim no. 2137, dari Samurah bin Jundub"
+    },
+    {
+      id: "tasbih-tahmid",
+      title: "Ringan di Lisan, Berat di Timbangan",
+      ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+      latin: "Subḥānallāhi wa biḥamdih, subḥānallāhil-‘aẓīm.",
+      arti: "Maha Suci Allah dan segala puji bagi-Nya, Maha Suci Allah Yang Maha Agung.",
+      source: "HR. Al-Bukhari no. 6406 & Muslim no. 2694, dari Abu Hurairah"
+    },
+    {
+      id: "tahlil",
+      title: "Tahlil",
+      ar: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+      latin: "Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ‘alā kulli syai’in qadīr.",
+      arti: "Tiada sesembahan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Maha Kuasa atas segala sesuatu.",
+      source: "HR. Al-Bukhari no. 6403 & Muslim no. 2691, dari Abu Hurairah",
+      repeat: "Keutamaan besar bila dibaca 100x sehari"
+    },
+    {
+      id: "hauqalah",
+      title: "Simpanan Surga",
+      ar: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      latin: "Lā ḥaula wa lā quwwata illā billāh.",
+      arti: "Tiada daya dan kekuatan kecuali dengan pertolongan Allah.",
+      source: "HR. Al-Bukhari no. 4205 & Muslim no. 2704, dari Abu Musa Al-Asy'ari"
+    },
+    {
+      id: "istighfar",
+      title: "Istighfar",
+      ar: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+      latin: "Astaghfirullāha wa atūbu ilaih.",
+      arti: "Aku memohon ampun kepada Allah dan bertaubat kepada-Nya.",
+      source: "HR. Al-Bukhari no. 6307, dari Abu Hurairah (Nabi ﷺ beristighfar lebih dari 70x sehari)"
+    },
+    {
+      id: "shalawat",
+      title: "Shalawat Ibrahimiyah",
+      ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      latin: "Allāhumma ṣalli ‘alā Muḥammadin wa ‘alā āli Muḥammad, kamā ṣallaita ‘alā Ibrāhīma wa ‘alā āli Ibrāhīm, innaka ḥamīdum majīd. Allāhumma bārik ‘alā Muḥammadin wa ‘alā āli Muḥammad, kamā bārakta ‘alā Ibrāhīma wa ‘alā āli Ibrāhīm, innaka ḥamīdum majīd.",
+      arti: "Ya Allah, limpahkanlah shalawat kepada Muhammad dan keluarga Muhammad, sebagaimana Engkau limpahkan shalawat kepada Ibrahim dan keluarga Ibrahim, sesungguhnya Engkau Maha Terpuji lagi Maha Mulia. Ya Allah, berkahilah Muhammad dan keluarga Muhammad, sebagaimana Engkau memberkahi Ibrahim dan keluarga Ibrahim, sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.",
+      source: "HR. Al-Bukhari no. 3370, dari Ka'ab bin 'Ujrah"
+    }
+  ],
+
+  /* ---------- DOA PILIHAN DARI AL-QUR'AN & HADITS NABI ﷺ ---------- */
+  doaPilihan: [
+    {
+      id: "sayyidul-istighfar",
+      title: "Sayyidul Istighfar (Penghulu Istighfar)",
+      ar: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      latin: "Allāhumma anta rabbī lā ilāha illā ant, khalaqtanī wa ana ‘abduk, wa ana ‘alā ‘ahdika wa wa‘dika mastaṭa‘t, a‘ūdzu bika min syarri mā ṣana‘t, abū’u laka bini‘matika ‘alayya, wa abū’u bidzanbī, faghfir lī, fa innahū lā yaghfirudz-dzunūba illā ant.",
+      arti: "Ya Allah, Engkau Rabbku, tiada sesembahan yang berhak disembah selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku berada di atas perjanjian dan janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan yang aku perbuat. Aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku, maka ampunilah aku, sesungguhnya tidak ada yang mengampuni dosa selain Engkau.",
+      source: "HR. Al-Bukhari no. 6306, dari Syaddad bin Aus"
+    },
+    {
+      id: "zhalamtu",
+      title: "Mohon Ampunan atas Kezhaliman Diri",
+      ar: "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+      latin: "Allāhumma innī ẓalamtu nafsī ẓulman katsīrā, wa lā yaghfirudz-dzunūba illā ant, faghfir lī maghfiratan min ‘indik, warḥamnī, innaka antal-ghafūrur-raḥīm.",
+      arti: "Ya Allah, sesungguhnya aku telah banyak menzhalimi diriku sendiri, dan tidak ada yang mengampuni dosa-dosa kecuali Engkau. Maka ampunilah aku dengan ampunan dari sisi-Mu dan rahmatilah aku, sesungguhnya Engkau Maha Pengampun lagi Maha Penyayang.",
+      source: "HR. Al-Bukhari no. 834 & Muslim no. 2705, dari Abu Bakar Ash-Shiddiq"
+    },
+    {
+      id: "dzanbi-kullahu",
+      title: "Ampunan Seluruh Dosa",
+      ar: "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ",
+      latin: "Allāhummaghfir lī dzanbī kullah, diqqahū wa jillah, wa awwalahū wa ākhirah, wa ‘alāniyatahū wa sirrah.",
+      arti: "Ya Allah, ampunilah seluruh dosaku, yang kecil maupun yang besar, yang awal maupun yang akhir, yang terang-terangan maupun yang tersembunyi.",
+      source: "HR. Muslim no. 483, dari Abu Hurairah"
+    },
+    {
+      id: "hamm-hazan",
+      title: "Berlindung dari Gelisah, Sedih & Lilitan Utang",
+      ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",
+      latin: "Allāhumma innī a‘ūdzu bika minal-hammi wal-ḥazan, wal-‘ajzi wal-kasal, wal-jubni wal-bukhl, wa ḍala‘id-dain, wa ghalabatir-rijāl.",
+      arti: "Ya Allah, aku berlindung kepada-Mu dari rasa gelisah dan sedih, dari lemah dan malas, dari sifat pengecut dan kikir, dari lilitan utang dan penindasan orang.",
+      source: "HR. Al-Bukhari no. 6369, dari Anas bin Malik"
+    },
+    {
+      id: "ashlih",
+      title: "Perbaikan Agama, Dunia & Akhirat",
+      ar: "اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ",
+      latin: "Allāhumma aṣliḥ lī dīniyal-ladzī huwa ‘iṣmatu amrī, wa aṣliḥ lī dunyāyal-latī fīhā ma‘āsyī, wa aṣliḥ lī ākhiratil-latī fīhā ma‘ādī, waj‘alil-ḥayāta ziyādatan lī fī kulli khair, waj‘alil-mauta rāḥatan lī min kulli syarr.",
+      arti: "Ya Allah, perbaikilah agamaku yang merupakan penjaga urusanku, perbaikilah duniaku yang menjadi tempat hidupku, perbaikilah akhiratku yang menjadi tempat kembaliku. Jadikanlah hidup ini sebagai tambahan bagiku dalam setiap kebaikan, dan jadikanlah kematian sebagai istirahat bagiku dari segala keburukan.",
+      source: "HR. Muslim no. 2720, dari Abu Hurairah"
+    },
+    {
+      id: "huda",
+      title: "Petunjuk, Takwa, Kesucian & Kecukupan",
+      ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى، وَالتُّقَى، وَالْعَفَافَ، وَالْغِنَى",
+      latin: "Allāhumma innī as’alukal-hudā, wat-tuqā, wal-‘afāfa, wal-ghinā.",
+      arti: "Ya Allah, aku memohon kepada-Mu petunjuk, ketakwaan, kesucian diri, dan kecukupan.",
+      source: "HR. Muslim no. 2721, dari Ibnu Mas'ud"
+    },
+    {
+      id: "ilmin-la-yanfa",
+      title: "Kesucian Jiwa & Berlindung dari Ilmu Tak Bermanfaat",
+      ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَالْهَرَمِ وَعَذَابِ الْقَبْرِ. اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا",
+      latin: "Allāhumma innī a‘ūdzu bika minal-‘ajzi wal-kasal, wal-jubni wal-bukhl, wal-harami wa ‘adzābil-qabr. Allāhumma āti nafsī taqwāhā, wa zakkihā anta khairu man zakkāhā, anta waliyyuhā wa maulāhā. Allāhumma innī a‘ūdzu bika min ‘ilmin lā yanfa‘, wa min qalbin lā yakhsya‘, wa min nafsin lā tasyba‘, wa min da‘watin lā yustajābu lahā.",
+      arti: "Ya Allah, aku berlindung kepada-Mu dari lemah dan malas, pengecut dan kikir, pikun dan siksa kubur. Ya Allah, berikanlah ketakwaan pada jiwaku dan sucikanlah ia, Engkaulah sebaik-baik yang menyucikannya, Engkaulah Pelindung dan Penguasanya. Ya Allah, aku berlindung kepada-Mu dari ilmu yang tidak bermanfaat, hati yang tidak khusyuk, jiwa yang tidak pernah puas, dan doa yang tidak dikabulkan.",
+      source: "HR. Muslim no. 2722, dari Zaid bin Arqam"
+    },
+    {
+      id: "qunut",
+      title: "Doa Petunjuk & Penjagaan",
+      ar: "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+      latin: "Allāhummahdinī fīman hadait, wa ‘āfinī fīman ‘āfait, wa tawallanī fīman tawallait, wa bārik lī fīmā a‘ṭait, wa qinī syarra mā qaḍait, fa innaka taqḍī wa lā yuqḍā ‘alaik, wa innahū lā yadzillu man wālait, wa lā ya‘izzu man ‘ādait, tabārakta rabbanā wa ta‘ālait.",
+      arti: "Ya Allah, berilah aku petunjuk bersama orang-orang yang Engkau beri petunjuk, berilah aku keselamatan bersama orang-orang yang Engkau beri keselamatan, uruslah aku bersama orang-orang yang Engkau urus, berkahilah apa yang Engkau berikan kepadaku, lindungilah aku dari keburukan takdir-Mu. Sesungguhnya Engkau yang memutuskan dan tidak ada yang memutuskan atas-Mu. Tidak akan hina orang yang Engkau bela, dan tidak akan mulia orang yang Engkau musuhi. Maha Suci Engkau wahai Rabb kami dan Maha Tinggi.",
+      source: "HR. Abu Dawud no. 1425, At-Tirmidzi no. 464 & Ahmad no. 1718, dari Al-Hasan bin Ali"
+    },
+    {
+      id: "afiyah",
+      title: "Memohon Maaf & Keselamatan",
+      ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي. اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+      latin: "Allāhumma innī as’alukal-‘afwa wal-‘āfiyata fid-dunyā wal-ākhirah. Allāhumma innī as’alukal-‘afwa wal-‘āfiyata fī dīnī wa dunyāya wa ahlī wa mālī. Allāhummastur ‘aurātī, wa āmin rau‘ātī. Allāhummaḥfaẓnī min baini yadayya, wa min khalfī, wa ‘an yamīnī, wa ‘an syimālī, wa min fauqī, wa a‘ūdzu bi‘aẓamatika an ughtāla min taḥtī.",
+      arti: "Ya Allah, aku memohon kepada-Mu maaf dan keselamatan di dunia dan akhirat. Ya Allah, aku memohon maaf dan keselamatan dalam agamaku, duniaku, keluargaku, dan hartaku. Ya Allah, tutupilah auratku (aib-aibku) dan tenteramkanlah rasa takutku. Ya Allah, jagalah aku dari depan, belakang, kanan, kiri, dan atasku. Aku berlindung dengan keagungan-Mu agar tidak dibinasakan dari bawahku.",
+      source: "HR. Abu Dawud no. 5074 & Ibnu Majah no. 3871, dari Ibnu Umar (shahih)"
+    },
+    {
+      id: "musharrif",
+      title: "Keteguhan Hati",
+      ar: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ. اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",
+      latin: "Yā muqallibal-qulūb tsabbit qalbī ‘alā dīnik. Allāhumma muṣarrifal-qulūb ṣarrif qulūbanā ‘alā ṭā‘atik.",
+      arti: "Wahai Dzat yang membolak-balikkan hati, teguhkanlah hatiku di atas agama-Mu. Ya Allah, Dzat yang mengarahkan hati, arahkanlah hati kami untuk taat kepada-Mu.",
+      source: "HR. At-Tirmidzi no. 2140 dari Anas (shahih); HR. Muslim no. 2654 dari Abdullah bin Amr"
+    },
+    {
+      id: "zawal",
+      title: "Berlindung dari Hilangnya Nikmat",
+      ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ",
+      latin: "Allāhumma innī a‘ūdzu bika min zawāli ni‘matik, wa taḥawwuli ‘āfiyatik, wa fujā’ati niqmatik, wa jamī‘i sakhaṭik.",
+      arti: "Ya Allah, aku berlindung kepada-Mu dari hilangnya nikmat-Mu, berubahnya keselamatan dari-Mu, datangnya siksa-Mu secara tiba-tiba, dan dari segala kemurkaan-Mu.",
+      source: "HR. Muslim no. 2739, dari Abdullah bin Umar"
+    },
+    {
+      id: "syarri-ma-amiltu",
+      title: "Berlindung dari Keburukan Amal",
+      ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ، وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ",
+      latin: "Allāhumma innī a‘ūdzu bika min syarri mā ‘amiltu, wa min syarri mā lam a‘mal.",
+      arti: "Ya Allah, aku berlindung kepada-Mu dari keburukan apa yang telah aku kerjakan dan dari keburukan apa yang belum aku kerjakan.",
+      source: "HR. Muslim no. 2716, dari Aisyah"
+    },
+    {
+      id: "jahdil-bala",
+      title: "Berlindung dari Musibah Berat",
+      ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلَاءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الْأَعْدَاءِ",
+      latin: "Allāhumma innī a‘ūdzu bika min jahdil-balā’, wa darakisy-syaqā’, wa sū’il-qaḍā’, wa syamātatil-a‘dā’.",
+      arti: "Ya Allah, aku berlindung kepada-Mu dari beratnya musibah, datangnya kesengsaraan, buruknya takdir, dan kegembiraan musuh atas penderitaan (kami).",
+      source: "HR. Al-Bukhari no. 6347 & Muslim no. 2707, dari Abu Hurairah"
+    },
+    {
+      id: "kifayah",
+      title: "Kecukupan Rezeki yang Halal",
+      ar: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+      latin: "Allāhummakfinī biḥalālika ‘an ḥarāmik, wa aghninī bifaḍlika ‘amman siwāk.",
+      arti: "Ya Allah, cukupkanlah aku dengan yang halal dari-Mu sehingga tidak butuh yang haram, dan cukupkanlah aku dengan karunia-Mu sehingga tidak butuh kepada selain-Mu.",
+      source: "HR. At-Tirmidzi no. 3563, dari Ali bin Abi Thalib (hasan)"
+    },
+    {
+      id: "afini",
+      title: "Kesehatan Badan, Pendengaran & Penglihatan",
+      ar: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",
+      latin: "Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā ant. Allāhumma innī a‘ūdzu bika minal-kufri wal-faqr, Allāhumma innī a‘ūdzu bika min ‘adzābil-qabr, lā ilāha illā ant.",
+      arti: "Ya Allah, sehatkanlah badanku. Ya Allah, sehatkanlah pendengaranku. Ya Allah, sehatkanlah penglihatanku. Tiada sesembahan yang berhak disembah selain Engkau. Ya Allah, aku berlindung kepada-Mu dari kekufuran dan kefakiran. Ya Allah, aku berlindung kepada-Mu dari siksa kubur. Tiada sesembahan yang berhak disembah selain Engkau.",
+      source: "HR. Abu Dawud no. 5090, dari Abu Bakrah (hasan)"
+    },
+    {
+      id: "la-tuzigh",
+      title: "Doa Al-Qur'an: Jangan Sesatkan Hati Kami",
+      ar: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ",
+      latin: "Rabbanā lā tuzigh qulūbanā ba‘da idz hadaitanā wa hab lanā min ladunka raḥmah, innaka antal-wahhāb.",
+      arti: "Wahai Rabb kami, janganlah Engkau condongkan hati kami kepada kesesatan setelah Engkau beri kami petunjuk, dan karuniakanlah kepada kami rahmat dari sisi-Mu. Sesungguhnya Engkaulah Maha Pemberi.",
+      source: "QS. Ali 'Imran: 8"
+    },
+    {
+      id: "jannah",
+      title: "Memohon Surga, Berlindung dari Neraka",
+      ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ، وَأَعُوذُ بِكَ مِنَ النَّارِ",
+      latin: "Allāhumma innī as’alukal-jannah, wa a‘ūdzu bika minan-nār.",
+      arti: "Ya Allah, aku memohon surga kepada-Mu dan aku berlindung kepada-Mu dari neraka.",
+      source: "HR. Abu Dawud no. 792, dari sebagian sahabat Nabi ﷺ (shahih)"
+    }
+  ],
+
+  /* ---------- AMALAN SESUAI HADITS NABI ---------- */
+  amalan: [
+    { title: "Mandi sebelum ihram", desc: "Mandi seperti mandi junub sebelum berihram, termasuk bagi wanita haid/nifas.", source: "HR. At-Tirmidzi no. 830 (Zaid bin Tsabit); HR. Muslim no. 1209 (Asma' binti 'Umais)" },
+    { title: "Merapikan diri sebelum ihram", desc: "Memotong kuku, mencukur bulu kemaluan, mencabut bulu ketiak, merapikan kumis (laki-laki membiarkan jenggot).", source: "HR. Al-Bukhari no. 5889 & Muslim no. 257 (perkara fitrah)" },
+    { title: "Memakai wewangian di badan", desc: "Khusus laki-laki, di badan sebelum niat ihram — bukan pada kain ihram.", source: "HR. Al-Bukhari no. 1539 & Muslim no. 1189, dari Aisyah" },
+    { title: "Ihram dengan kain putih & sandal", desc: "Laki-laki memakai izar dan rida' (sebaiknya putih bersih) serta sandal.", source: "HR. Ahmad no. 4899 dari Ibnu Umar; HR. Abu Dawud no. 4061 (anjuran pakaian putih)" },
+    { title: "Memperbanyak talbiyah", desc: "Laki-laki mengeraskan suara talbiyah sejak ihram hingga mulai tawaf; wanita cukup lirih.", source: "HR. Abu Dawud no. 1814 & At-Tirmidzi no. 829, dari As-Sa'ib bin Khallad" },
+    { title: "Idhthiba' saat tawaf (laki-laki)", desc: "Membuka bahu kanan dengan meletakkan kain di bawah ketiak kanan, hanya selama tawaf umroh. Ditutup kembali saat shalat.", source: "HR. Abu Dawud no. 1883 & 1884, dari Ibnu Abbas dan Ya'la bin Umayyah" },
+    { title: "Raml (berlari kecil) 3 putaran pertama", desc: "Laki-laki berjalan cepat dengan langkah pendek pada putaran 1–3 tawaf, bila memungkinkan tanpa menyakiti orang lain.", source: "HR. Al-Bukhari no. 1604 & Muslim no. 1262, dari Ibnu Umar" },
+    { title: "Istilam Hajar Aswad & Rukun Yamani", desc: "Mencium/mengusap Hajar Aswad atau berisyarat bila sulit; mengusap Rukun Yamani bila mudah.", source: "HR. Al-Bukhari no. 1597, 1606 & Muslim no. 1267, 1270" },
+    { title: "Shalat 2 rakaat di belakang Maqam Ibrahim", desc: "Rakaat pertama Al-Kafirun, kedua Al-Ikhlas. Boleh di bagian mana saja dari masjid bila padat.", source: "HR. Muslim no. 1218, dari Jabir" },
+    { title: "Minum air Zamzam", desc: "Minum sepuasnya dan berdoa dengan kebaikan dunia & akhirat.", source: "HR. Muslim no. 1218; HR. Ibnu Majah no. 3062" },
+    { title: "Kembali ke Hajar Aswad sebelum sa'i", desc: "Beristilam ke Hajar Aswad (bila mudah) sebelum menuju Shafa.", source: "HR. Muslim no. 1218, dari Jabir" },
+    { title: "Berdoa di Shafa & Marwah", desc: "Naik ke bukit, menghadap kiblat, mengangkat tangan, berzikir dan berdoa 3 kali.", source: "HR. Muslim no. 1218, dari Jabir" },
+    { title: "Berlari kecil di antara lampu hijau", desc: "Khusus laki-laki, di antara dua tanda hijau ketika sa'i.", source: "HR. Muslim no. 1218; HR. An-Nasa'i no. 2980" },
+    { title: "Mencukur gundul bagi laki-laki", desc: "Lebih utama daripada memendekkan; Nabi ﷺ mendoakan rahmat untuk yang menggundul 3 kali.", source: "HR. Al-Bukhari no. 1727 & Muslim no. 1301, dari Ibnu Umar" },
+    { title: "Memperbanyak shalat di Masjidil Haram", desc: "Shalat di Masjidil Haram lebih utama dari 100.000 shalat di masjid lainnya.", source: "HR. Ibnu Majah no. 1406 & Ahmad no. 14694, dari Jabir (shahih)" },
+    { title: "Shalat di Masjid Nabawi & Raudhah", desc: "Shalat di Masjid Nabawi lebih baik dari 1.000 shalat di masjid lain, kecuali Masjidil Haram. Antara rumah dan mimbar beliau adalah taman surga.", source: "HR. Al-Bukhari no. 1190 & 1196, dari Abu Hurairah" },
+    { title: "Shalat di Masjid Quba", desc: "Berwudhu di rumah/hotel lalu shalat di Masjid Quba pahalanya seperti umroh.", source: "HR. Ibnu Majah no. 1412 & An-Nasa'i no. 699, dari Sahl bin Hunaif (shahih)" },
+    { title: "Menjaga lisan & akhlak", desc: "Tidak berkata kotor, berbuat fasik, atau berbantah-bantahan; bersabar dan saling membantu sesama jamaah.", source: "QS. Al-Baqarah: 197" }
+  ],
+
+  /* ---------- LARANGAN ---------- */
+  larangan: [
+    {
+      group: "Larangan bagi laki-laki saat ihram",
+      items: [
+        { title: "Memakai pakaian berjahit yang membentuk tubuh", desc: "Seperti baju, kaos, celana, jubah, peci, sorban, kaos kaki dan khuff (sepatu yang menutup mata kaki). Bila tidak mendapat kain ihram atau sandal, boleh memakai celana/khuff.", source: "HR. Al-Bukhari no. 1542 & Muslim no. 1177, dari Ibnu Umar" },
+        { title: "Menutup kepala dengan sesuatu yang menempel", desc: "Seperti peci, topi, sorban, atau kain ihram. Berteduh dengan payung, tenda, atau atap kendaraan dibolehkan.", source: "HR. Al-Bukhari no. 1542; HR. Muslim no. 1298 (berteduh)" }
+      ]
+    },
+    {
+      group: "Larangan bagi wanita saat ihram",
+      items: [
+        { title: "Memakai niqab/cadar dan sarung tangan", desc: "Wajah dan telapak tangan dibiarkan terbuka. Namun bila berpapasan dengan laki-laki asing, wanita boleh menjulurkan kerudung untuk menutup wajahnya.", source: "HR. Al-Bukhari no. 1838 dari Ibnu Umar; HR. Abu Dawud no. 1833 dari Aisyah" }
+      ]
+    },
+    {
+      group: "Larangan bagi laki-laki & wanita saat ihram",
+      items: [
+        { title: "Mencukur/mencabut rambut", desc: "Termasuk rambut di seluruh badan. Rambut yang rontok tanpa sengaja (misal saat mandi/menggaruk) tidak mengapa.", source: "QS. Al-Baqarah: 196" },
+        { title: "Memotong kuku", desc: "Diqiyaskan dengan mencukur rambut menurut kesepakatan ulama. Kuku yang patah dan mengganggu boleh dibuang.", source: "Ijma' ulama (Ibnul Mundzir, Al-Ijma')" },
+        { title: "Memakai wewangian setelah niat ihram", desc: "Pada badan, pakaian, makanan, atau minuman. Bekas wewangian di badan sebelum ihram tidak mengapa.", source: "HR. Al-Bukhari no. 1542 & Muslim no. 1206" },
+        { title: "Berburu hewan darat", desc: "Termasuk membantu atau menunjukkan hewan buruan. Hewan laut dan hewan ternak tidak termasuk.", source: "QS. Al-Ma'idah: 95–96" },
+        { title: "Akad nikah dan melamar", desc: "Orang yang berihram tidak boleh menikah, menikahkan, atau melamar.", source: "HR. Muslim no. 1409, dari Utsman bin Affan" },
+        { title: "Jima' dan pendahuluannya", desc: "Berhubungan suami istri, bercumbu dengan syahwat. Jima' sebelum tahallul membatalkan umroh.", source: "QS. Al-Baqarah: 197" },
+        { title: "Rafats, fusuq & jidal", desc: "Berkata kotor/porno, berbuat maksiat, dan berbantah-bantahan yang tidak bermanfaat.", source: "QS. Al-Baqarah: 197" }
+      ]
+    },
+    {
+      group: "Larangan di Tanah Haram (berihram maupun tidak)",
+      items: [
+        { title: "Memotong pohon & mencabut tumbuhan liar", desc: "Tumbuhan yang tumbuh sendiri di Tanah Haram Makkah tidak boleh dipotong (kecuali idzkhir).", source: "HR. Al-Bukhari no. 1587 & Muslim no. 1353, dari Ibnu Abbas" },
+        { title: "Berburu & mengusir hewan buruan", desc: "Dilarang membunuh maupun mengusir hewan buruan di Tanah Haram.", source: "HR. Al-Bukhari no. 1587 & Muslim no. 1353" },
+        { title: "Mengambil barang temuan (luqathah)", desc: "Tidak boleh dipungut kecuali untuk diumumkan/diserahkan kepada petugas.", source: "HR. Al-Bukhari no. 112 & Muslim no. 1355, dari Abu Hurairah" },
+        { title: "Menyakiti jamaah lain", desc: "Berdesakan, mendorong, atau menyakiti orang lain demi mengejar amalan yang dianjurkan (seperti mencium Hajar Aswad) bertentangan dengan tujuan ibadah.", source: "QS. Al-Ahzab: 58; HR. Ahmad no. 190 (nasihat Nabi ﷺ kepada Umar)" }
+      ]
+    }
+  ],
+
+  /* ---------- YANG DIBOLEHKAN ---------- */
+  boleh: [
+    "Memakai jam tangan, kacamata, cincin, ikat pinggang/tas pinggang, dan sandal.",
+    "Berteduh di bawah payung, tenda, atau atap kendaraan; membawa barang di atas kepala.",
+    "Mandi, membasahi kepala, dan mengganti/mencuci kain ihram.",
+    "Membalut luka dengan perban dan memakai obat yang tidak mengandung wewangian.",
+    "Orang yang melanggar karena lupa atau tidak tahu hukumnya tidak terkena denda; segera hentikan begitu ingat/tahu."
+  ]
+};
+
+/* ---------- TEMPAT PENTING & SEJARAHNYA (Makkah & Madinah) ---------- */
+window.UMROH_CONTENT.tempat = {
+  Makkah: [
+    {
+      name: "Masjidil Haram & Ka'bah", icon: "🕋", lat: 21.4225, lng: 39.8262,
+      history: "Ka'bah adalah rumah ibadah pertama yang dibangun untuk manusia. Pondasinya ditinggikan oleh Nabi Ibrahim dan putranya Nabi Ismail 'alaihimas salam atas perintah Allah. Ka'bah pernah direnovasi kaum Quraisy ketika Nabi ﷺ berusia 35 tahun, dan beliau sendiri yang meletakkan Hajar Aswad ke tempatnya sehingga perselisihan antar kabilah terhindarkan. Setelah Fathu Makkah (8 H), Nabi ﷺ membersihkan Ka'bah dari 360 berhala.",
+      virtue: "Shalat di Masjidil Haram lebih utama dari 100.000 shalat di masjid lainnya.",
+      dalil: "QS. Ali 'Imran: 96; QS. Al-Baqarah: 127; HR. Ibnu Majah no. 1406"
+    },
+    {
+      name: "Hajar Aswad", icon: "⚫", lat: 21.42245, lng: 39.82625,
+      history: "Batu hitam di sudut tenggara Ka'bah, titik awal dan akhir setiap putaran tawaf. Umar bin Al-Khaththab berkata ketika menciumnya: «Aku tahu engkau hanyalah batu yang tidak memberi mudarat dan manfaat. Seandainya aku tidak melihat Nabi ﷺ menciummu, aku tidak akan menciummu.»",
+      virtue: "Disyariatkan mencium, mengusap, atau berisyarat kepadanya saat tawaf — tanpa berdesakan dan menyakiti orang lain.",
+      dalil: "HR. Al-Bukhari no. 1597 & Muslim no. 1270"
+    },
+    {
+      name: "Maqam Ibrahim", icon: "👣", lat: 21.42263, lng: 39.82633,
+      history: "Batu tempat Nabi Ibrahim berpijak ketika meninggikan dinding Ka'bah; bekas telapak kakinya masih terlihat. Kini berada dalam kubah kaca berlapis emas di depan pintu Ka'bah.",
+      virtue: "Dianjurkan shalat dua rakaat di belakangnya setelah tawaf, sebagaimana perintah Allah.",
+      dalil: "QS. Al-Baqarah: 125; HR. Muslim no. 1218"
+    },
+    {
+      name: "Hijr Ismail (Hathim)", icon: "🌙", lat: 21.42275, lng: 39.82610,
+      history: "Area setengah lingkaran berpagar rendah di sisi utara Ka'bah. Sebagiannya termasuk bagian Ka'bah yang tidak ikut dibangun kembali oleh Quraisy karena kekurangan dana yang halal.",
+      virtue: "Shalat di dalamnya sama dengan shalat di dalam Ka'bah. Tawaf harus di luarnya.",
+      dalil: "HR. Al-Bukhari no. 1584 & Muslim no. 1333; HR. Abu Dawud no. 2028 (shahih)"
+    },
+    {
+      name: "Multazam", icon: "🤲", lat: 21.42240, lng: 39.82640,
+      history: "Bagian dinding Ka'bah antara Hajar Aswad dan pintu Ka'bah, sekitar dua meter.",
+      virtue: "Sebagian sahabat menempelkan dada, wajah, dan tangan di sana sambil berdoa. Lakukan bila longgar, tanpa berdesakan.",
+      dalil: "HR. Abu Dawud no. 1899 & Ibnu Majah no. 2962 (dinilai hasan oleh sebagian ulama)"
+    },
+    {
+      name: "Sumur Zamzam", icon: "💧", lat: 21.42215, lng: 39.82665,
+      history: "Mata air yang Allah pancarkan untuk Nabi Ismail kecil dan ibunya, Hajar, ketika kehausan di lembah tandus Makkah. Kini sumurnya berada di bawah area tawaf, airnya disalurkan ke seluruh masjid.",
+      virtue: "Air terbaik di muka bumi; makanan yang mengenyangkan dan obat bagi penyakit.",
+      dalil: "HR. Al-Bukhari no. 3364; HR. Muslim no. 2473; HR. Ath-Thabarani (Shahih al-Jami' 3322)"
+    },
+    {
+      name: "Bukit Shafa & Marwah", icon: "⛰️", lat: 21.42350, lng: 39.82750,
+      history: "Dua bukit kecil tempat Hajar berlari bolak-balik tujuh kali mencari air dan pertolongan untuk Ismail. Allah menjadikan perjalanan itu syiar ibadah sa'i. Jaraknya sekitar 400 meter, kini berada di dalam bangunan masjid bertingkat.",
+      virtue: "Termasuk syiar-syiar Allah; sa'i di antara keduanya adalah rukun umroh.",
+      dalil: "QS. Al-Baqarah: 158; HR. Al-Bukhari no. 3364"
+    },
+    {
+      name: "Jabal Nur & Gua Hira", icon: "🏔️", lat: 21.4576, lng: 39.8590,
+      history: "Gunung sekitar 4 km dari Masjidil Haram. Di Gua Hira Nabi ﷺ menyendiri beribadah sebelum kenabian, dan di sanalah wahyu pertama turun: «Iqra' bismi rabbikal-ladzī khalaq».",
+      virtue: "Tempat bersejarah, bukan tempat ibadah khusus. Tidak ada tuntunan shalat atau berdoa khusus di sana; mendakinya hanya sebatas ziarah sejarah.",
+      dalil: "QS. Al-'Alaq: 1–5; HR. Al-Bukhari no. 3"
+    },
+    {
+      name: "Jabal Tsur", icon: "🪨", lat: 21.3778, lng: 39.8497,
+      history: "Gunung di selatan Makkah. Nabi ﷺ dan Abu Bakar bersembunyi tiga malam di guanya ketika hijrah ke Madinah. Saat kaum musyrikin berada di mulut gua, Nabi ﷺ menenangkan Abu Bakar: «Jangan bersedih, sesungguhnya Allah bersama kita.»",
+      virtue: "Tempat bersejarah, tidak ada ibadah khusus di sana.",
+      dalil: "QS. At-Taubah: 40; HR. Al-Bukhari no. 3653"
+    },
+    {
+      name: "Padang Arafah & Jabal Rahmah", icon: "🏜️", lat: 21.3549, lng: 39.9841,
+      history: "Tempat wukuf, puncak ibadah haji pada 9 Dzulhijjah. Di sini Nabi ﷺ menyampaikan khutbah haji wada' dan turun ayat penyempurnaan agama.",
+      virtue: "Bagi jamaah umroh hanya ziarah sejarah. Tidak ada tuntunan memanjat Jabal Rahmah atau berdoa khusus di atasnya.",
+      dalil: "QS. Al-Ma'idah: 3; HR. Muslim no. 1218; HR. At-Tirmidzi no. 889 (Al-hajju 'Arafah)"
+    },
+    {
+      name: "Mina & Muzdalifah", icon: "⛺", lat: 21.4133, lng: 39.8933,
+      history: "Lembah antara Makkah dan Arafah, tempat bermalam dan melempar jumrah saat haji. Di Mina Nabi Ibrahim diuji dengan perintah menyembelih Ismail. Muzdalifah adalah tempat bermalam setelah wukuf.",
+      virtue: "Syiar haji; bagi jamaah umroh dikunjungi sebagai ziarah sejarah (city tour).",
+      dalil: "QS. Al-Baqarah: 198 & 203; QS. Ash-Shaffat: 102–107"
+    },
+    {
+      name: "Masjid Aisyah (Tan'im)", icon: "🕌", lat: 21.4672, lng: 39.7820,
+      history: "Batas Tanah Haram terdekat dari Masjidil Haram (± 7,5 km). Nabi ﷺ memerintahkan Abdurrahman bin Abi Bakr mengantar Aisyah ke Tan'im untuk berihram umroh setelah haji.",
+      virtue: "Miqat bagi penduduk atau orang yang sudah berada di Makkah dan ingin berumroh. Para ulama berbeda pendapat tentang anjuran mengulang-ulang umroh dari sini.",
+      dalil: "HR. Al-Bukhari no. 1556 & Muslim no. 1211"
+    }
+  ],
+  Madinah: [
+    {
+      name: "Masjid Nabawi", icon: "🕌", lat: 24.4672, lng: 39.6111,
+      history: "Dibangun Nabi ﷺ bersama para sahabat setibanya hijrah di Madinah (1 H) di atas tanah milik dua anak yatim yang dibeli beliau. Awalnya berdinding bata tanah, bertiang batang kurma, dan beratap pelepah kurma. Kini menjadi salah satu masjid terbesar di dunia.",
+      virtue: "Shalat di dalamnya lebih baik dari 1.000 shalat di masjid lain kecuali Masjidil Haram. Salah satu dari tiga masjid yang boleh dituju dengan safar ibadah.",
+      dalil: "HR. Al-Bukhari no. 1190 & 1189; HR. Muslim no. 1394 & 1397"
+    },
+    {
+      name: "Raudhah", icon: "🟩", lat: 24.46713, lng: 39.61125,
+      history: "Area antara rumah (kini makam) Nabi ﷺ dan mimbar beliau, ditandai karpet hijau. Masuknya kini diatur dengan izin/jadwal melalui aplikasi resmi Nusuk.",
+      virtue: "«Antara rumahku dan mimbarku adalah salah satu taman dari taman-taman surga.» Perbanyak shalat dan doa di sana dengan tertib.",
+      dalil: "HR. Al-Bukhari no. 1196 & Muslim no. 1391"
+    },
+    {
+      name: "Makam Nabi ﷺ, Abu Bakar & Umar", icon: "🤍", lat: 24.46726, lng: 39.61147,
+      history: "Nabi ﷺ wafat pada Rabi'ul Awwal 11 H dan dimakamkan di kamar Aisyah, tempat beliau wafat. Kemudian Abu Bakar dan Umar dimakamkan di sisi beliau.",
+      virtue: "Tuntunan: ucapkan salam «Assalāmu ‘alaika yā Rasūlallāh», lalu salam kepada Abu Bakar dan Umar, dengan suara pelan dan sopan. Berdoa menghadap kiblat, bukan menghadap kubur; tidak mengusap dinding/pagar.",
+      dalil: "HR. Abu Dawud no. 2041 (shalawat & salam sampai kepada beliau); praktik Ibnu Umar – Muwaththa' Malik"
+    },
+    {
+      name: "Pemakaman Baqi' (Baqi'ul Gharqad)", icon: "🪦", lat: 24.4673, lng: 39.6164,
+      history: "Pemakaman utama Madinah sejak masa Nabi ﷺ, di sisi timur Masjid Nabawi. Di sini dimakamkan ribuan sahabat, di antaranya Utsman bin Affan, istri-istri Nabi ﷺ (kecuali Khadijah dan Maimunah), putri beliau Fathimah, dan putra beliau Ibrahim.",
+      virtue: "Nabi ﷺ sering menziarahinya dan mendoakan penghuninya. Bacalah doa ziarah kubur: «Assalāmu ‘alaikum dāra qaumin mu’minīn…».",
+      dalil: "HR. Muslim no. 974 & 975"
+    },
+    {
+      name: "Masjid Quba", icon: "🕌", lat: 24.4393, lng: 39.6173,
+      history: "Masjid pertama dalam Islam, dibangun Nabi ﷺ saat singgah di Quba dalam perjalanan hijrah sebelum memasuki Madinah. Nabi ﷺ biasa mendatanginya setiap hari Sabtu, berjalan kaki atau berkendara.",
+      virtue: "Siapa berwudhu di rumahnya lalu shalat di Masjid Quba, pahalanya seperti umroh.",
+      dalil: "QS. At-Taubah: 108; HR. Al-Bukhari no. 1193; HR. Ibnu Majah no. 1412 (shahih)"
+    },
+    {
+      name: "Jabal Uhud & Makam Syuhada", icon: "⛰️", lat: 24.5016, lng: 39.6122,
+      history: "Lokasi Perang Uhud (3 H). Kaum muslimin semula unggul, namun pasukan pemanah meninggalkan pos di Jabal Rumat sehingga keadaan berbalik. 70 sahabat gugur syahid, di antaranya paman Nabi ﷺ, Hamzah bin Abdil Muthalib, yang dimakamkan di kaki bukit ini.",
+      virtue: "«Uhud adalah gunung yang mencintai kita dan kita mencintainya.» Dianjurkan menziarahi dan mendoakan para syuhada.",
+      dalil: "QS. Ali 'Imran: 121–175; HR. Al-Bukhari no. 4083 & Muslim no. 1365"
+    },
+    {
+      name: "Masjid Qiblatain", icon: "🧭", lat: 24.4842, lng: 39.5791,
+      history: "Masjid dua kiblat. Di sinilah, menurut riwayat sejarah, sebagian sahabat sedang shalat menghadap Baitul Maqdis lalu berpindah menghadap Ka'bah di tengah shalat ketika turun perintah perubahan kiblat (2 H).",
+      virtue: "Tempat bersejarah; tidak ada keutamaan shalat khusus selain sebagai masjid pada umumnya.",
+      dalil: "QS. Al-Baqarah: 144; HR. Al-Bukhari no. 403 & Muslim no. 526 (kisah perpindahan kiblat)"
+    },
+    {
+      name: "Khandaq & Masjid Sab'ah", icon: "🛡️", lat: 24.4802, lng: 39.5965,
+      history: "Lokasi Perang Khandaq/Ahzab (5 H). Atas usulan Salman Al-Farisi, kaum muslimin menggali parit di utara Madinah untuk menahan pasukan sekutu yang berjumlah sekitar 10.000 orang. Allah mengirim angin kencang hingga mereka mundur.",
+      virtue: "Tempat bersejarah; masjid-masjid kecil di sana tidak memiliki keutamaan khusus.",
+      dalil: "QS. Al-Ahzab: 9–27; HR. Al-Bukhari no. 4101"
+    },
+    {
+      name: "Miqat Dzulhulaifah (Bir Ali)", icon: "🧳", lat: 24.4136, lng: 39.5431,
+      history: "Miqat penduduk Madinah dan jamaah yang berangkat umroh dari Madinah, sekitar 10 km dari Masjid Nabawi. Nabi ﷺ berihram dari sini pada haji wada'.",
+      virtue: "Tempat memulai ihram (niat umroh) bagi yang datang dari arah Madinah.",
+      dalil: "HR. Al-Bukhari no. 1524 & Muslim no. 1181"
+    }
+  ]
+};
