@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin Travel • Panduan Umroh</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#54218A">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin">
+  <div class="pita-demo hidden" id="demoBar" role="status">MODE DEMO ADMIN — data contoh di memori, perubahan TIDAK disimpan</div>
+
+  <div id="bootView" class="boot"><div class="spinner" aria-hidden="true"></div><p class="muted">Memeriksa sesi…</p></div>
+
+  <section id="loginView" class="login-wrap hidden" aria-label="Masuk admin">
+    <div class="login-card">
+      <div class="login-head"><span class="login-ico" aria-hidden="true">🕋</span><h1>Admin Travel</h1><p class="muted small">Panel pengelolaan Panduan Umroh</p></div>
+      <div id="loginBox"></div>
+      <p class="small center"><a href="/">← Kembali ke portal jamaah</a></p>
+    </div>
+  </section>
+
+  <div id="adminView" class="ad-shell hidden">
+    <aside class="ad-side" id="sideNav" aria-label="Menu admin">
+      <div class="ad-side-head">
+        <span class="ad-logo" aria-hidden="true">🕋</span>
+        <div class="grow"><b>Admin Travel</b><small data-travel-name></small></div>
+        <button class="icon-btn ad-close" id="sideClose" aria-label="Tutup menu">✕</button>
+      </div>
+      <div id="travelSwitch" class="travel-switch"></div>
+      <nav class="ad-links" id="sideLinks"></nav>
+      <button class="ad-logout" id="logoutSide" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg> Keluar
+      </button>
+    </aside>
+    <div class="scrim hidden" id="scrim"></div>
+    <div class="ad-main">
+      <header class="ad-header">
+        <button class="icon-btn" id="menuBtn" aria-label="Buka menu" aria-controls="sideNav">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a class="ad-brand" href="#/"><b>Admin Travel</b><small data-travel-name></small></a>
+        <button class="icon-btn" id="logoutBtn" aria-label="Keluar">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>
+        </button>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <noscript><div class="notice">Aktifkan JavaScript untuk membuka panel admin.</div></noscript>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

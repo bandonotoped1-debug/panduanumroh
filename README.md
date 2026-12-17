@@ -1,152 +1,152 @@
-# Aplikasi Panduan Umroh (PWA + Supabase)
+# Panduan Umroh — PWA Multi-Travel
 
-Aplikasi web panduan umroh sesuai **Al-Qur'an dan hadits Nabi Muhammad ﷺ**. Tampilannya responsif dan nyaman dibuka di HP, bisa dipasang ke layar utama (PWA), dan terhubung ke **Supabase** untuk database, login admin, dan penyimpanan file. Satu kode bisa dipakai banyak travel: cukup ganti nama travel dan unggah logo lewat panel admin.
+Aplikasi web (PWA) panduan umroh **sesuai tuntunan Al-Qur'an & hadits Nabi Muhammad ﷺ** dengan dua portal:
 
----
+| Portal | Alamat | Tema | Login |
+|---|---|---|---|
+| **Jamaah** | `/` atau `/travel/<slug>/` | Emerald `#087A4B` + Gold `#D5A43B` | Tidak perlu |
+| **Admin Travel** | `/admin/` | Deep Purple `#54218A` + `#F1EAFE` | Email & kata sandi (Supabase Auth) |
 
-## 1. Fitur
+Teknologi: HTML5, CSS3, JavaScript ES Modules (tanpa build), Supabase JS v2 dari CDN, PWA (manifest + service worker), Leaflet (lokal di `vendor/`), hosting Vercel.
 
-### Halaman Jamaah (`/index.html`)
-| Menu | Isi |
-|---|---|
-| Identitas travel | Logo & nama travel dari database. Bila logo belum ada atau gagal dimuat, tampil inisial nama |
-| Waktu Sholat Saudi | Jadwal Makkah/Madinah/Jeddah metode Umm al-Qura, dihitung di HP (tanpa internet). Jam Saudi & jam Indonesia, selisih jam bisa diatur (WIB +4, WITA +5, WIT +6, atau kustom per ½ jam), koreksi menit per waktu sholat, hitung mundur sholat berikutnya |
-| Tata Cara Umroh | Stepper Ihram, Tawaf, Sa'i, Tahallul + keutamaan umroh |
-| Zikir & Doa | Doa umroh berurutan, zikir umum, doa pilihan. Arab berharakat lengkap, latin, arti, dan sumber hadits/ayat. Ada pencarian |
-| Amalan Umroh | Amalan yang dianjurkan sesuai hadits Nabi ﷺ beserta dalilnya |
-| Larangan Ihram | Larangan bagi laki-laki, wanita, keduanya, di Tanah Haram, beserta yang dibolehkan |
-| Peta Interaktif | Peta Makkah & Madinah (Leaflet + OpenStreetMap, dimuat hanya saat dibuka): penanda tempat penting, hotel rombongan, pin darurat, tombol lokasi saya, rute Google Maps |
-| Tempat Bersejarah | Tempat penting di Makkah & Madinah: sejarah, keutamaan, dalil, tombol peta & rute |
-| Barang Bawaan | Checklist perlengkapan yang perlu dibawa (Laki-laki / Wanita) dengan jumlah, centang tersimpan di HP, dan progres |
-| Hitung Tawaf & Sa'i | Tombol besar, cincin progres, arah Shafa ↔ Marwah, batal 1, reset dengan konfirmasi, getar, doa terkait. Tersimpan di localStorage |
-| Jadwal Perjalanan | Itinerary per hari dari Supabase, hari ini disorot |
-| Hotel & Peta | Hotel Makkah/Madinah, patokan, rute Google Maps, peta tertanam, **pin darurat/titik kumpul** dari GPS (disimpan di HP) |
-| Paket & Perlengkapan | Data dari Supabase, keranjang, ringkasan, **pesan via WhatsApp** dengan pesan otomatis |
-| Buku Panduan | Baca/unduh PDF dari Supabase Storage |
-| Ukuran teks | Tombol A− / A / A+ di header (6 tingkat), tersimpan di localStorage |
-
-### Panel Admin (`/kelola/`)
-Tidak ada tautan ke panel ini dari halaman jamaah. Halaman ini dilindungi **Supabase Auth (email & password)** dan **daftar admin** (`admin_users`).
-- Ringkasan & rekap jamaah
-- Identitas travel: nama, tagline, nomor WhatsApp pemesanan, kontak, alamat, unggah/ganti/hapus logo
-- CRUD Paket Umroh (dengan foto), Perlengkapan (dengan foto & status stok), Hotel (isi koordinat otomatis dari link Google Maps), Jadwal/Itinerary, Buku Panduan (unggah PDF)
-- CRUD Data Jamaah: pencarian, filter status, rekap, **ekspor CSV**
+> **Status koneksi:** selama `config.js` masih berisi placeholder, aplikasi berjalan dalam **MODE DEMO** (pita kuning di atas layar, data contoh, perubahan admin tidak disimpan). Aplikasi baru benar-benar terhubung ke Supabase setelah langkah *Setup Supabase* di bawah selesai dan diuji.
 
 ---
 
-## 2. Struktur File
+## Fitur
+
+**Portal jamaah**
+- Beranda sesuai desain: header (logo, nama travel, tagline, menu), hero Ka'bah + badge “Panduan Lengkap”, ukuran teks **A− / A Normal / A+ / A++** (tersimpan di HP), 12 menu grid 3 kolom, “Fitur Lainnya”, bottom nav (Beranda, Panduan, Counter, Itinerary, Profil); sidebar permanen di desktop.
+- Zikir & doa (Arab berharakat — font Amiri, latin, terjemahan, rujukan), amalan sesuai hadits, larangan ihram, tata cara, materi tambahan dari travel. Konten dari database (`guide_categories`, `guide_contents`) dengan cadangan konten bawaan.
+- Counter tawaf & sa'i (tersimpan di HP). Sa'i mulai di Shafa: ganjil Shafa→Marwah, genap Marwah→Shafa, ke-7 berakhir di Marwah. Tidak ada bacaan khusus per putaran.
+- Paket umroh (foto, durasi, tanggal, fasilitas, harga, detail, pesan WhatsApp).
+- Perlengkapan (foto, deskripsi, harga, stok, tambah ke pesanan, ringkasan, kirim WhatsApp berisi item & jumlah).
+- Hotel dipisah Makkah/Madinah (alamat, patokan, Google Maps, rute) + pin darurat/titik kumpul (tersimpan di HP) + peta interaktif + tempat bersejarah.
+- Buku panduan PDF (baca, buka, unduh), itinerary timeline (tanggal, jam, kegiatan, lokasi, catatan).
+- Data Jamaah (Saya): jamaah memasukkan **kode akses + 4 digit terakhir HP**, lalu fungsi `jamaah_lookup` mengembalikan data miliknya saja. Tidak disimpan di HP.
+- Waktu sholat Saudi (Umm al-Qura, offline) dengan selisih jam WIB/WITA/WIT yang bisa diatur, checklist barang bawaan.
+
+**Portal admin**
+- Login/logout, cek sesi & hak admin (`is_travel_admin`) sebelum setiap operasi database, plus RLS di database.
+- Dashboard: “Selamat Datang, Admin”, statistik Jamaah/Paket/Hotel, kartu Menu Manajemen.
+- Pengaturan travel (nama, logo, tagline, WA, telepon, email, alamat, deskripsi) + link portal jamaah.
+- CRUD: Paket, Perlengkapan, Hotel (koordinat otomatis dari link Google Maps), Itinerary, Buku Panduan (unggah/ganti/hapus PDF), Data Jamaah (cari, filter, rekap, ekspor CSV, kode akses otomatis), Kategori & Isi Panduan.
+- Toast sukses/gagal, konfirmasi hapus, validasi form, skeleton, empty state, pesan galat bila server tidak tersedia.
+
+---
+
+## Struktur folder
 
 ```
-umroh-app/
-├── index.html              ← Halaman jamaah (PWA)
-├── kelola/
-│   └── index.html          ← Panel admin (tersembunyi, wajib login)
-├── css/
-│   ├── style.css           ← Gaya bersama (ramah lansia, kontras tinggi)
-│   └── admin.css           ← Tambahan gaya panel admin
-├── js/
-│   ├── config.js           ← ⚠️ ISI SUPABASE_URL & SUPABASE_ANON_KEY DI SINI
-│   ├── common.js           ← Koneksi Supabase, identitas travel, toast, cache
-│   ├── content.js          ← Konten doa, zikir, amalan, larangan, tempat bersejarah
-│   ├── prayer.js           ← Perhitungan waktu sholat Umm al-Qura (offline)
-│   ├── app.js              ← Logika halaman jamaah
-│   └── admin.js            ← Logika panel admin (CRUD)
-├── sql/
-│   └── schema.sql          ← Skrip lengkap: tabel, RLS, storage bucket & policy
-├── icons/                  ← Ikon PWA 192/512/maskable
-├── vendor/leaflet/         ← Pustaka peta Leaflet 1.9.4 (BSD-2)
-├── manifest.webmanifest    ← Manifest PWA
-├── sw.js                   ← Service worker (offline & cache ringan)
-├── vercel.json             ← Header untuk hosting Vercel
-└── README.md
+index.html                 Portal jamaah (SPA, router hash #/...)
+admin/index.html           Portal admin
+config.js                  SUPABASE_URL, SUPABASE_ANON_KEY, slug default, nama bucket
+manifest.webmanifest       Manifest PWA default
+service-worker.js          Cache shell & aset, offline fallback (tanpa admin/data pribadi)
+offline.html               Halaman offline
+sw.js                      Pembersih service worker versi lama
+api/manifest.js            Manifest per travel (fungsi Vercel)
+vercel.json                Rewrite /travel/<slug>/, header keamanan & cache
+assets/css/style.css       Gaya dasar bersama
+assets/css/jamaah.css      Tata letak & komponen jamaah
+assets/css/admin.css       Tata letak & komponen admin
+assets/js/supabase-client.js  Inisialisasi Supabase + slug travel aktif
+assets/js/data.js          Data publik per travel, cache ringan, mode demo
+assets/js/jamaah.js        Shell jamaah, router, beranda, kontak
+assets/js/guide.js         Panduan, doa, amalan, larangan, buku, barang bawaan
+assets/js/counter.js       Counter tawaf & sa'i
+assets/js/packages.js      Paket umroh
+assets/js/equipment.js     Perlengkapan & keranjang WhatsApp
+assets/js/hotels.js        Hotel, pin darurat, peta interaktif, tempat bersejarah
+assets/js/itinerary.js     Itinerary timeline
+assets/js/profile.js       Data Jamaah (Saya)
+assets/js/prayer.js        Waktu sholat Saudi
+assets/js/auth.js          Login admin & cek hak admin
+assets/js/admin-db.js      Lapisan data admin (Supabase / demo memori)
+assets/js/admin.js         Dashboard, pengaturan, CRUD
+assets/js/content-default.js  Konten panduan bawaan
+assets/js/demo-data.js     Data contoh MODE DEMO
+assets/js/labels.js, icons.js, utils.js
+assets/images/hero.svg     Ilustrasi hero
+supabase/schema.sql        Tabel, indeks, trigger, fungsi, RLS
+supabase/storage-policies.sql  Bucket & policy Storage
+supabase/seed-guide.sql    Konten panduan global (dibuat dari content-default.js)
+tools/gen-seed-guide.mjs   Generator seed-guide.sql
+vendor/leaflet/            Pustaka peta (lokal)
 ```
 
 ---
 
-## 3. Setup Supabase (± 10 menit)
+## Setup Supabase
 
-1. **Buat proyek** di [supabase.com](https://supabase.com) → *New project*. Pilih region terdekat, misalnya Singapore.
-2. **Jalankan skrip SQL**: buka *SQL Editor* → *New query*, tempel **seluruh** isi `sql/schema.sql`, lalu klik **Run**. Skrip ini membuat:
-   - Tabel `travel_settings`, `umrah_packages`, `equipment_items`, `hotels`, `itinerary`, `guide_books`, `jamaah`, `admin_users`
-   - **Row Level Security**: data publik bisa dibaca (SELECT) oleh siapa saja. Tambah/ubah/hapus dan semua akses ke `jamaah` hanya untuk admin yang login
-   - **Storage bucket** `travel-assets` (logo), `product-images` (foto paket/barang), `guide-books` (PDF), semuanya bisa dibaca publik, dengan batas ukuran & tipe file. Hanya admin yang boleh mengunggah, mengganti, atau menghapus
-3. **Buat akun admin**: *Authentication → Users → Add user → Create new user*. Isi email & password, lalu centang **Auto Confirm User**.
-4. **Daftarkan akun itu sebagai admin**: di SQL Editor jalankan (ganti emailnya):
-   ```sql
-   insert into public.admin_users (user_id, email)
-   select id, email from auth.users where email = 'admin@travelanda.com'
-   on conflict (user_id) do nothing;
-   ```
-5. **Matikan pendaftaran umum** (disarankan): *Authentication → Sign In / Providers → Email* → nonaktifkan **Allow new users to sign up**. Admin baru cukup ditambahkan lewat langkah 3–4.
-6. **Ambil kunci API**: *Project Settings → API*. Salin **Project URL** dan **anon public key**.
-7. **Isi `js/config.js`**:
+1. Buat project di [supabase.com](https://supabase.com).
+2. Buka **SQL Editor**, jalankan berurutan:
+   1. `supabase/schema.sql`
+   2. `supabase/storage-policies.sql`
+   3. `supabase/seed-guide.sql` (konten doa/amalan/larangan global, opsional tetapi disarankan)
+3. **Authentication → Providers → Email**: aktifkan. Matikan *Allow new users to sign up* agar orang lain tidak bisa mendaftar sendiri (akun admin dibuat manual).
+4. **Buat admin pertama**
+   1. *Authentication → Users → Add user*: isi email & kata sandi, centang **Auto Confirm User**.
+   2. Di SQL Editor buat travel dan jadikan akun tadi owner:
+      ```sql
+      select public.create_travel('haramainku', 'Haramainku Travel', 'admin@contoh.com');
+      ```
+   3. Menambah admin lain: buat akunnya dulu, lalu
+      ```sql
+      select public.grant_travel_access('haramainku', 'staf@contoh.com', 'admin');
+      ```
+      Mencabut: `select public.revoke_travel_access('haramainku', 'staf@contoh.com');`
+   > Login saja **tidak** memberi hak admin. Hanya akun yang tercatat di `travel_members` (peran owner/admin) yang bisa mengelola data travel tersebut.
+5. **Project Settings → API**: salin *Project URL* dan kunci **anon / publishable**, isi ke `config.js`:
    ```js
-   SUPABASE_URL: "https://abcdxyz.supabase.co",
-   SUPABASE_ANON_KEY: "eyJhbGciOi...",
+   SUPABASE_URL: "https://xxxx.supabase.co",
+   SUPABASE_ANON_KEY: "eyJ...",
+   DEFAULT_TRAVEL_SLUG: "haramainku",
    ```
-   > Anon key aman ditaruh di browser karena data dilindungi RLS. **Jangan pernah** memakai `service_role` key di aplikasi ini.
+   ⚠️ **Jangan pernah** memasukkan `service_role` key ke frontend atau repo.
+6. (Opsional, untuk nama travel di manifest per travel) Vercel → Project → Settings → Environment Variables: `SUPABASE_URL` dan `SUPABASE_ANON_KEY` (kunci anon yang sama).
+7. Commit & push → Vercel deploy otomatis. Uji: buka `/admin/`, login, isi Pengaturan Travel, tambah paket/hotel/jamaah, lalu cek di `/travel/haramainku/`.
 
-### Kenapa ada tabel `admin_users`?
-Bila RLS hanya memeriksa "sudah login", siapa pun yang berhasil membuat akun di proyek Supabase Anda (pendaftaran terbuka secara default) bisa ikut mengubah data dan membaca data pribadi jamaah. Fungsi `is_admin()` memastikan hanya akun yang Anda daftarkan yang mendapat akses tulis dan akses data jamaah.
+### Keamanan yang diterapkan
+- RLS aktif di semua tabel. Anon hanya membaca data publik travel yang aktif (paket/perlengkapan/buku yang aktif, hotel, itinerary, konten terbit, pengaturan).
+- Tabel `jamaah` tidak punya policy anon dan hak SELECT anon dicabut. Jamaah melihat datanya lewat RPC `jamaah_lookup` (kode akses + 4 digit HP, kolom terbatas).
+- Admin hanya bisa mengubah data `travel_id` miliknya; slug & status aktif travel hanya bisa diubah lewat SQL.
+- Storage: file disimpan di folder `<travel_id>/...`; unggah/ubah/hapus hanya oleh admin travel pemilik folder; isi bucket tidak bisa di-list publik.
+- Service worker tidak meng-cache halaman/skrip admin, `/api/`, REST/Auth/RPC Supabase, maupun data pribadi.
+- Skema sudah diuji di PostgreSQL 16 dengan simulasi peran `anon`/`authenticated` (anon ditolak membaca jamaah, pengguna biasa bukan admin, admin A tidak bisa menyentuh data travel B, unggah ke folder travel lain ditolak).
 
 ---
 
-## 4. Menguji Secara Lokal
+## Multi-travel
 
-Service worker dan modul browser butuh server HTTP, jadi file tidak bisa dibuka langsung dengan klik ganda (`file://`). Pilih salah satu cara:
+- URL per travel: `https://domain-anda/travel/<slug>/` (contoh `/travel/haramainku/`).
+- `https://domain-anda/` memakai `DEFAULT_TRAVEL_SLUG` dari `config.js`. Bisa juga `/?travel=<slug>` (berguna saat uji lokal).
+- Admin yang mengelola lebih dari satu travel akan melihat pilihan travel di sidebar.
+
+### Manifest per travel & batasannya
+- `/travel/<slug>/manifest.webmanifest` dilayani `api/manifest.js` dengan `start_url`/`scope` travel tersebut dan nama travel (bila env Vercel diisi). Jadi aplikasi yang dipasang dari link travel akan terbuka di travel itu.
+- Ikon PWA tetap ikon umum aplikasi (logo travel tidak dijadikan ikon karena harus PNG persegi 192/512 px). Nama di layar HP mengikuti nama travel.
+- Satu service worker melayani semua travel. Data publik setiap travel di-cache terpisah per slug.
+
+---
+
+## Menjalankan lokal
 
 ```bash
-# Python (sudah ada di macOS/Linux)
 cd umroh-app
 python3 -m http.server 8080
-
-# atau Node.js
-npx serve .
+# buka http://localhost:8080/            (portal jamaah)
+#      http://localhost:8080/?travel=haramainku
+#      http://localhost:8080/admin/      (portal admin)
 ```
+Rewrite `/travel/<slug>/` hanya aktif di Vercel; secara lokal gunakan `?travel=<slug>`.
 
-Lalu buka:
-- Halaman jamaah: <http://localhost:8080/>
-- Panel admin: <http://localhost:8080/kelola/>
-
-**Uji di HP** (satu jaringan Wi-Fi): buka `http://IP-KOMPUTER:8080`. Fitur PWA "Pasang aplikasi" dan GPS (pin darurat) di HP butuh **HTTPS**, jadi uji keduanya setelah deploy ke Vercel/Netlify.
-
-Daftar periksa:
-1. Login di `/kelola/` → isi **Identitas Travel** + unggah logo → buka `/` lalu cek header berganti
-2. Tambah paket/perlengkapan/hotel/jadwal/buku → cek tampil di halaman jamaah
-3. Pilih item → **Pesan via WhatsApp** → pesan terisi otomatis
-4. Counter: tambah 3 putaran → muat ulang halaman → hitungan tetap 3
-5. Ubah ukuran teks → tutup & buka lagi → ukuran tetap
-6. Mode pesawat → halaman yang pernah dibuka tetap tampil (data dari cache)
+Setelah mengubah `assets/js/content-default.js`, buat ulang seed: `node tools/gen-seed-guide.mjs`.
 
 ---
 
-## 5. Deploy
+## Catatan konten
 
-### Vercel
-Proyek ini statis (tanpa build). Hubungkan repo GitHub di Vercel → *Framework Preset: Other* → *Build Command* kosong → *Output Directory* `.` → Deploy. Setiap `git push` akan otomatis memperbarui situs.
-
-> `js/config.js` berisi anon key yang memang publik, jadi aman di-commit. Bila tetap ingin memisahkan per travel, gunakan satu branch/proyek Vercel per travel.
-
-### Agar panel admin lebih tersembunyi
-Ganti nama folder `kelola/` menjadi nama lain yang sulit ditebak, misalnya `panel-x7q2/`. Path relatif `../` di dalamnya tetap berfungsi. Lalu ganti juga teks `/kelola/` di `sw.js` dan `vercel.json`. Keamanan utama tetap dari login dan RLS.
-
-### Identitas PWA per travel
-Nama & logo travel diterapkan otomatis (judul tab, ikon iOS, dan manifest dinamis di Chrome/Android). Untuk hasil paling konsisten di semua perangkat, ubah juga `name`/`short_name` di `manifest.webmanifest` dan ganti file di `icons/` dengan logo travel (PNG 192×192 & 512×512).
-
-### Memperbarui aplikasi
-Setelah mengubah file, naikkan `VERSION` di `sw.js` (mis. `v1.0.1`) agar HP jamaah mengambil versi terbaru.
-
----
-
-## 6. Tentang Konten
-
-- Disusun dari *Manasik Umroh* (HaramainKU), *29 Doa Nabi yang Shahih* (Syaikh 'Abdul Muhsin al-'Abbad), dan *Doa-doa Pilihan* (Ust. Firanda Andirja), dengan rujukan kitab hadits induk.
-- Setiap doa memuat **teks Arab berharakat, latin, arti, dan sumber**. Doa yang berasal dari sahabat (atsar) diberi keterangan.
-- Ditegaskan bahwa **tidak ada doa khusus per putaran** tawaf/sa'i.
-- Waktu sholat dihitung secara astronomis (Umm al-Qura). Selisih 1–2 menit dengan jadwal masjid bisa dikoreksi di menu Waktu Sholat.
-- **Mohon konten ditashih oleh ustadz/pembimbing travel Anda** sebelum dipakai jamaah. Konten ada di `js/content.js` dan mudah diubah.
-
----
-
-## 7. Teknologi
-HTML, CSS, JavaScript murni · [Supabase JS v2](https://supabase.com/docs/reference/javascript) via CDN · Font Arab *Scheherazade New* (Google Fonts) · Service Worker & Web App Manifest · tanpa framework dan tanpa proses build.
+- Istilah yang dipakai: **“sesuai hadits Nabi Muhammad ﷺ”** / “dianjurkan”.
+- Teks Arab ditulis ulang lengkap dengan harakat dari kitab hadits induk, disertai rujukan. Mohon **ditashih** ustadz/pembimbing travel sebelum dipublikasikan.
+- Tidak ada doa khusus per putaran tawaf/sa'i. Admin yang menambah konten wajib mencantumkan rujukan dalil untuk doa & amalan.

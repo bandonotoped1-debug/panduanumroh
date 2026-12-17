@@ -1,0 +1,235 @@
+/* Panduan ibadah: zikir & doa, amalan sesuai hadits, larangan ihram, tata cara,
+   kategori tambahan dari travel, buku panduan PDF, dan checklist barang bawaan.
+   Sumber: tabel guide_categories + guide_contents (global & milik travel).
+   Bila database belum terhubung / belum berisi, memakai konten bawaan aplikasi. */
+import { esc, cache, store, toast, safeUrl, tglPendek, confirmSheet, openSheet, skeletonCards, emptyBox, errorBox, pageHead, doaCard } from "./utils.js";
+import { ctx, loadInto } from "./data.js";
+import { CONTENT } from "./content-default.js";
+import { LABELS } from "./labels.js";
+
+/* ---------- Konten dari database (sekali per sesi, cache ringan untuk offline) ---------- */
+let guidePromise = null;
+export function loadGuideDb() {
+  if (guidePromise) return guidePromise;
+  guidePromise = (async () => {
+    if (ctx.demo || !ctx.travel) return null;
+    const key = "guide:" + ctx.slug;
+    const c = cache.get(key);
+    if (!ctx.client) return c ? c.v : null;
+    try {
+      const f = `travel_id.is.null,travel_id.eq.${ctx.travel.id}`;
+      const [cats, items] = await Promise.all([
+        ctx.client.from("guide_categories").select("*").or(f).eq("is_published", true).order("sort_order"),
+        ctx.client.from("guide_contents").select("*").or(f).eq("is_published", true).order("sort_order")
+      ]);
+      if (cats.error) throw cats.error;
+      if (items.error) throw items.error;
+      const v = { cats: cats.data || [], items: items.data || [] };
+      cache.set(key, v);
+      return v;
+    } catch (e) {
+      console.warn("Konten panduan dari database gagal dimuat:", e.message);
+      guidePromise = null;
+      return c ? c.v : null;
+    }
+  })();
+  return guidePromise;
+}
+
+const toDoa = (r) => ({ id: r.id, title: r.title, ar: r.arabic, latin: r.latin, arti: r.translation, source: r.reference, note: r.body || r.note, when: r.when_text, repeat: r.repeat_text });
+
+/** Kategori (dengan isinya) dari DB untuk satu jenis; null bila tidak ada → pakai bawaan */
+async function dbKind(kind) {
+  const g = await loadGuideDb();
+  if (!g) return null;
+  // Kategori milik travel menimpa kategori global dengan slug yang sama
+  const bySlug = new Map();
+  g.cats.filter((c) => c.kind === kind).forEach((c) => { if (!bySlug.has(c.slug) || c.travel_id) bySlug.set(c.slug, c); });
+  const cats = [...bySlug.values()].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
+    .map((c) => ({ ...c, items: g.items.filter((i) => i.category_id === c.id) }))
+    .filter((c) => c.items.length);
+  return cats.length ? cats : null;
+}
+
+/* ---------- Hub panduan ---------- */
+function panduan(app) {
+  const tiles = [
+    ["#/doa", "📿", "Zikir & Doa", "Arab • latin • arti"],
+    ["#/amalan", "✨", LABELS.amalan, "Berdasarkan dalil"],
+    ["#/larangan", "⛔", "Larangan Ihram", "& yang dibolehkan"],
+    ["#/tatacara", "🕋", "Tata Cara Umroh", "Langkah demi langkah"],
+    ["#/sholat", "🕰️", "Waktu Sholat Saudi", "Makkah & Madinah"],
+    ["#/tempat", "🏛️", "Tempat Bersejarah", "Makkah & Madinah"],
+    ["#/peta", "🧭", "Peta Interaktif", "Penanda & rute"],
+    ["#/bawaan", "✅", "Barang Bawaan", "Checklist laki-laki & wanita"],
+    ["#/buku", "📘", "Buku Panduan", "Baca / unduh PDF"]
+  ];
+  app.innerHTML = `${pageHead("Panduan Ibadah", LABELS.tagline)}
+    <div class="list-cards" id="hub">${tiles.map(hubCard).join("")}</div>
+    <div id="extraCats"></div>`;
+  loadGuideDb().then((g) => {
+    if (!g || !app.isConnected) return;
+    const extra = g.cats.filter((c) => !["doa", "amalan", "larangan"].includes(c.kind));
+    if (!extra.length) return;
+    const el = app.querySelector("#extraCats");
+    if (el) el.innerHTML = `<h3 class="section-title">Materi dari Travel</h3><div class="list-cards">${extra.map((c) => hubCard([`#/kategori/${encodeURIComponent(c.id)}`, c.icon || "📄", c.name, c.description || "Materi tambahan"])).join("")}</div>`;
+  });
+}
+const hubCard = ([h, i, t, s]) => `<a class="link-card" href="${h}"><span class="lc-ico">${esc(i)}</span><span class="lc-txt"><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="chev">›</span></a>`;
+
+/* ---------- Zikir & Doa ---------- */
+async function doa(app, sub) {
+  app.innerHTML = `${pageHead("Zikir & Doa Umroh", "Teks Arab berharakat, latin, terjemahan & rujukan")}<div id="doaWrap">${skeletonCards(3)}</div>`;
+  const token = ctx.routeToken;
+  const db = await dbKind("doa");
+  if (token !== ctx.routeToken) return;
+  const tabs = db
+    ? db.map((c) => ({ key: c.slug, name: c.name, items: c.items.map(toDoa) }))
+    : [
+        { key: "umroh", name: "Doa Umroh", items: CONTENT.doaUmroh },
+        { key: "zikir", name: "Zikir", items: CONTENT.zikir },
+        { key: "pilihan", name: "Doa Pilihan", items: CONTENT.doaPilihan }
+      ];
+  const active = tabs.find((t) => t.key === sub) || tabs[0];
+  const all = tabs.flatMap((t) => t.items);
+  app.querySelector("#doaWrap").innerHTML = `
+    <div class="chips" role="tablist">${tabs.map((t) => `<a class="chip ${t === active ? "active" : ""}" role="tab" aria-selected="${t === active}" href="#/doa/${encodeURIComponent(t.key)}">${esc(t.name)}</a>`).join("")}</div>
+    <div class="notice">Tidak ada doa khusus untuk setiap putaran tawaf maupun sa'i. Selain bacaan di tempat yang dicontohkan Nabi ﷺ, perbanyak zikir, doa, dan bacaan Al-Qur'an yang Anda hafal, dengan bahasa apa pun.</div>
+    <input type="search" class="search" id="doaSearch" placeholder="🔎 Cari doa (mis. talbiyah, zamzam, ampunan)…" aria-label="Cari doa">
+    <div id="doaList" class="masonry">${active.items.map(doaCard).join("")}</div>`;
+  const list = app.querySelector("#doaList");
+  app.querySelector("#doaSearch").addEventListener("input", (e) => {
+    const q = e.target.value.toLowerCase().trim();
+    const res = (q ? all : active.items).filter((d) => !q || [d.title, d.latin, d.arti, d.when].join(" ").toLowerCase().includes(q));
+    list.innerHTML = res.length ? res.map(doaCard).join("") : emptyBox("🔎", "Doa tidak ditemukan.");
+  });
+}
+
+/* ---------- Amalan sesuai hadits ---------- */
+async function amalan(app) {
+  app.innerHTML = `${pageHead(LABELS.amalanFull, "Setiap amalan disertai rujukan dalilnya")}<div id="amWrap">${skeletonCards(3)}</div>`;
+  const token = ctx.routeToken;
+  const db = await dbKind("amalan");
+  if (token !== ctx.routeToken) return;
+  const items = db ? db.flatMap((c) => c.items).map((r) => ({ title: r.title, desc: r.body || r.translation, source: r.reference, ar: r.arabic })) : CONTENT.amalan;
+  app.querySelector("#amWrap").innerHTML = `<div class="card">${items.map((s, i) => `
+    <div class="list-item"><div class="list-num">${i + 1}</div>
+      <div><h4>${esc(s.title)}</h4>${s.ar ? `<p class="arab sm" lang="ar" dir="rtl">${esc(s.ar)}</p>` : ""}<p>${esc(s.desc)}</p>${s.source ? `<p class="sumber flat">📚 ${esc(s.source)}</p>` : ""}</div>
+    </div>`).join("")}</div>`;
+}
+
+/* ---------- Larangan ihram ---------- */
+async function larangan(app) {
+  app.innerHTML = `${pageHead("Larangan Saat Umroh", "Berlaku sejak niat ihram di miqat sampai tahallul")}<div id="lgWrap">${skeletonCards(3)}</div>`;
+  const token = ctx.routeToken;
+  const db = await dbKind("larangan");
+  if (token !== ctx.routeToken) return;
+  let groups = CONTENT.larangan;
+  if (db) {
+    const m = new Map();
+    db.flatMap((c) => c.items).forEach((r) => {
+      const g = r.section || "Larangan ihram";
+      if (!m.has(g)) m.set(g, []);
+      m.get(g).push({ title: r.title, desc: r.body || r.translation, source: r.reference });
+    });
+    groups = [...m].map(([group, items]) => ({ group, items }));
+  }
+  let n = 0;
+  app.querySelector("#lgWrap").innerHTML = `
+    <div class="notice">Yang melanggar karena <b>lupa atau tidak tahu</b> tidak terkena denda, namun wajib segera menghentikannya begitu ingat/tahu.</div>
+    ${groups.map((g) => `<div class="card"><h3>${esc(g.group)}</h3>${g.items.map((it) => `
+      <div class="list-item"><div class="list-num danger">${++n}</div>
+        <div><h4>${esc(it.title)}</h4><p>${esc(it.desc)}</p>${it.source ? `<p class="sumber flat">📚 ${esc(it.source)}</p>` : ""}</div></div>`).join("")}</div>`).join("")}
+    <div class="card"><h3>✅ Yang Dibolehkan Saat Ihram</h3>
+      <ul class="plain-list">${CONTENT.boleh.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`;
+}
+
+/* ---------- Tata cara ---------- */
+function tatacara(app) {
+  app.innerHTML = `${pageHead("Tata Cara Umroh", "Rukun: ihram, tawaf, sa'i • Wajib: ihram dari miqat & tahallul")}
+    <div class="card stepper">${CONTENT.tataCara.map((s, i) => `
+      <div class="step"><div class="step-dot">${i + 1}</div>
+        <div class="step-body"><h3>${s.icon} ${esc(s.step)}</h3><ul>${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join("")}
+    </div>
+    <div class="btn-row"><a class="btn" href="#/doa">📿 Lihat Doa-doanya</a><a class="btn outline" href="#/counter">🔄 Buka Counter</a></div>
+    <h3 class="section-title">🌟 Keutamaan Umroh</h3>
+    <div class="masonry">${CONTENT.keutamaan.map((k) => doaCard(k)).join("")}</div>`;
+}
+
+/* ---------- Kategori tambahan dari travel ---------- */
+async function kategori(app, id) {
+  app.innerHTML = `${pageHead("Materi Panduan")}<div id="ktWrap">${skeletonCards(2)}</div>`;
+  const token = ctx.routeToken;
+  const g = await loadGuideDb();
+  if (token !== ctx.routeToken) return;
+  const cat = g && g.cats.find((c) => String(c.id) === id);
+  const el = app.querySelector("#ktWrap");
+  if (!cat) { el.innerHTML = emptyBox("📄", "Materi tidak ditemukan atau belum dipublikasikan."); return; }
+  app.querySelector(".page-title h2").textContent = cat.name;
+  const items = g.items.filter((i) => i.category_id === cat.id).map(toDoa);
+  el.innerHTML = items.length ? `<div class="masonry">${items.map(doaCard).join("")}</div>` : emptyBox("📄", "Belum ada isi pada materi ini.");
+}
+
+/* ---------- Buku panduan PDF ---------- */
+function buku(app) {
+  app.innerHTML = `${pageHead("Buku Panduan", "Baca langsung, buka di tab baru, atau unduh PDF")}<div id="list" class="grid-cards">${skeletonCards(2)}</div>`;
+  const list = app.querySelector("#list");
+  loadInto("guide_books", { active: true, order: [["sort_order", true], ["created_at", false]] }, (rows) => {
+    if (rows === null) { list.innerHTML = errorBox(); return; }
+    if (!rows.length) { list.innerHTML = emptyBox("📘", "Belum ada buku panduan yang diunggah travel."); return; }
+    list.innerHTML = rows.map((b, i) => {
+      const url = safeUrl(b.file_url);
+      const size = b.file_size ? ` • ${(b.file_size / 1048576).toFixed(1)} MB` : "";
+      const dl = url ? url + (url.includes("?") ? "&" : "?") + "download=" + encodeURIComponent((b.title || "buku-panduan").replace(/[^\w\- ]+/g, "") + ".pdf") : "";
+      return `<article class="card"><div class="card-row">
+        <div class="book-cover" aria-hidden="true">📘<small>PDF</small></div>
+        <div class="grow"><h3>${esc(b.title)}</h3>
+          ${b.description ? `<p class="muted small">${esc(b.description)}</p>` : ""}
+          <p class="small muted">Diunggah ${esc(tglPendek(b.created_at))}${size}</p>
+          ${url ? `<div class="btn-row"><button class="btn sm" data-read="${i}">📖 Baca</button><a class="btn sm outline" href="${esc(url)}" target="_blank" rel="noopener">↗ Buka</a><a class="btn sm outline" href="${esc(dl)}" download>⬇️ Unduh</a></div>` : `<p class="small muted">File belum tersedia.</p>`}
+        </div></div></article>`;
+    }).join("");
+    list.querySelectorAll("[data-read]").forEach((btn) => (btn.onclick = () => {
+      const b = rows[Number(btn.dataset.read)];
+      const url = safeUrl(b.file_url);
+      openSheet(b.title, `<div class="pdf-frame"><iframe src="${esc(url)}#view=FitH" title="${esc(b.title)}" loading="lazy"></iframe></div>
+        <p class="small muted">PDF tidak tampil di HP Anda? Gunakan tombol <b>Buka</b> atau <b>Unduh</b>.</p>
+        <div class="btn-row"><a class="btn outline" href="${esc(url)}" target="_blank" rel="noopener">↗ Buka di Tab Baru</a></div>`, { wide: true });
+    }));
+  });
+}
+
+/* ---------- Checklist barang bawaan (localStorage "bawaan:<kelompok>") ---------- */
+function bawaan(app, sub) {
+  const groups = Object.keys(CONTENT.bawaan);
+  const g = groups.includes(sub) ? sub : store.get("bawaanGroup", groups[0]);
+  const grp = groups.includes(g) ? g : groups[0];
+  store.set("bawaanGroup", grp);
+  const key = "bawaan:" + grp;
+  const data = CONTENT.bawaan[grp];
+  app.innerHTML = `${pageHead("Barang Bawaan", "Centang yang sudah disiapkan • tersimpan di HP ini")}
+    <div class="seg">${groups.map((x) => `<a class="seg-btn ${x === grp ? "active" : ""}" href="#/bawaan/${x}">${x === "Wanita" ? "🧕" : "👳"} ${x}</a>`).join("")}</div>
+    <div class="card"><div class="row-between"><b>Sudah disiapkan</b><b id="bwCount"></b></div><div class="progress"><div id="bwBar"></div></div></div>
+    <div class="card" id="bwList"></div>
+    <div class="notice info">🧺 ${esc(data.note)}</div>
+    <div class="btn-row"><a class="btn outline" href="#/perlengkapan">🎒 Beli perlengkapan di travel</a><button class="btn danger" id="bwReset">⟲ Hapus semua centang</button></div>`;
+  const draw = () => {
+    const st = store.get(key, {});
+    const done = data.items.filter((_, i) => st[i]).length;
+    app.querySelector("#bwCount").textContent = `${done} / ${data.items.length}`;
+    app.querySelector("#bwBar").style.width = (done / data.items.length) * 100 + "%";
+    app.querySelector("#bwList").innerHTML = data.items.map(([n, q], i) => `
+      <label class="check-item ${st[i] ? "done" : ""}"><input type="checkbox" data-i="${i}" ${st[i] ? "checked" : ""}>
+        <span class="ci-name">${esc(n)}</span><span class="ci-qty">${esc(q)}</span></label>`).join("");
+    app.querySelectorAll("#bwList input").forEach((c) => (c.onchange = () => {
+      const s2 = store.get(key, {}); s2[c.dataset.i] = c.checked; store.set(key, s2);
+      if (navigator.vibrate) navigator.vibrate(20);
+      draw();
+      if (data.items.every((_, i) => s2[i])) toast("Alhamdulillah, semua barang sudah siap!", "ok");
+    }));
+  };
+  draw();
+  app.querySelector("#bwReset").onclick = () => confirmSheet("Hapus semua centang?", `Checklist ${grp} akan dikosongkan kembali.`, "Ya, Hapus", () => { localStorage.removeItem(key); draw(); toast("Checklist dikosongkan", "ok"); });
+}
+
+export const pages = { panduan, doa, amalan, larangan, tatacara, kategori, buku, bawaan };

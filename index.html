@@ -4,58 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Panduan Umroh</title>
-  <meta name="description" content="Panduan umroh sesuai Al-Qur'an dan hadits Nabi Muhammad ﷺ: doa, zikir, amalan sesuai hadits Nabi, larangan, counter tawaf & sa'i, jadwal, hotel, dan paket umroh.">
-  <meta name="theme-color" content="#0b5d3b">
+  <meta name="description" content="Panduan umroh lengkap sesuai tuntunan Al-Qur'an & hadits Nabi Muhammad ﷺ: zikir & doa, tata cara, counter tawaf & sa'i, waktu sholat Saudi, paket, hotel, dan itinerary.">
+  <meta name="theme-color" content="#087A4B">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Panduan Umroh">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="Umroh">
+  <link rel="manifest" id="manifestLink" href="/manifest.webmanifest">
+  <script>
+    /* Manifest per travel: /travel/<slug>/ → /travel/<slug>/manifest.webmanifest (fungsi Vercel /api/manifest) */
+    (function () { var m = location.pathname.match(/^\/travel\/([a-z0-9-]+)/i); if (m) document.getElementById("manifestLink").href = "/travel/" + m[1].toLowerCase() + "/manifest.webmanifest"; })();
+  </script>
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/jamaah.css">
+  <link rel="modulepreload" href="/assets/js/jamaah.js">
 </head>
-<body data-page="jamaah">
-  <header class="app-header">
-    <a class="brand" href="#/">
-      <div class="brand-logo" data-brand-logo><span class="skeleton" style="width:100%;height:100%"></span></div>
-      <div class="brand-text">
-        <div class="brand-name" data-brand-name>Memuat…</div>
-        <div class="brand-tagline" data-brand-tagline></div>
+<body>
+  <a class="sr-only" href="#app">Lewati ke konten</a>
+  <div class="pita-demo hidden" id="demoBar" role="status">MODE DEMO — data contoh, belum terhubung ke Supabase</div>
+  <div class="offline-bar hidden" id="offlineBar" role="status">📶 Anda sedang offline — panduan, doa & counter tetap bisa dipakai</div>
+
+  <div class="shell">
+    <aside class="side-nav" id="sideNav" aria-label="Navigasi">
+      <div class="side-head">
+        <span class="logo-box" data-brand-logo></span>
+        <div><b data-brand-name>Panduan Umroh</b><small data-brand-tagline></small></div>
+        <button class="icon-btn side-close" id="sideClose" aria-label="Tutup menu">✕</button>
       </div>
-    </a>
-    <div class="fontctl" role="group" aria-label="Ukuran teks">
-      <button type="button" data-font="-" aria-label="Perkecil teks">A−</button>
-      <button type="button" data-font="0" aria-label="Ukuran teks normal">A</button>
-      <button type="button" data-font="+" aria-label="Perbesar teks">A+</button>
+      <nav class="side-links" id="sideLinks"></nav>
+    </aside>
+    <div class="scrim hidden" id="scrim"></div>
+
+    <div class="main">
+      <header class="app-header">
+        <a class="brand" href="#/" aria-label="Beranda">
+          <span class="logo-box" data-brand-logo></span>
+          <span><b data-brand-name>Panduan Umroh</b><small data-brand-tagline>Sesuai Tuntunan Al-Qur'an &amp; Hadits Nabi ﷺ</small></span>
+        </a>
+        <button class="icon-btn" id="menuBtn" aria-label="Buka menu" aria-controls="sideNav">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </header>
+      <main id="app" tabindex="-1">
+        <noscript><div class="notice">Aktifkan JavaScript untuk menggunakan aplikasi ini.</div></noscript>
+      </main>
     </div>
-  </header>
-  <div class="offline-bar hidden" id="offlineBar">Anda sedang offline — menampilkan data tersimpan</div>
 
-  <main id="app" tabindex="-1"></main>
-
-  <div id="cartBar" class="cart-bar hidden" role="button" tabindex="0">
-    <span style="font-size:1.4rem">🛒</span>
-    <div class="info" id="cartInfo"></div>
-    <span class="btn sm gold">Lihat &amp; Pesan</span>
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi bawah"></nav>
+    <button class="cart-bar hidden" id="cartBar" type="button"><span>🛒 <span id="cartInfo"></span></span><span>Lihat Pesanan ›</span></button>
   </div>
 
-  <nav class="bottom-nav" aria-label="Navigasi utama">
-    <a href="#/" data-nav="home"><span class="ico">🏠</span>Beranda</a>
-    <a href="#/doa" data-nav="doa"><span class="ico">📿</span>Doa</a>
-    <a href="#/counter" data-nav="counter"><span class="ico">🔄</span>Hitung</a>
-    <a href="#/paket" data-nav="paket"><span class="ico">🧳</span>Paket</a>
-    <a href="#/hotel" data-nav="hotel"><span class="ico">📍</span>Hotel</a>
-  </nav>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/config.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/content.js"></script>
-  <script src="js/prayer.js"></script>
-  <script src="js/app.js"></script>
+  <script type="module" src="/assets/js/jamaah.js"></script>
 </body>
 </html>

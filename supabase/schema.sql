@@ -1,0 +1,463 @@
+-- =====================================================================
+-- PANDUAN UMROH — SKEMA DATABASE MULTI-TRAVEL (Supabase / PostgreSQL)
+-- Jalankan berurutan di Supabase SQL Editor:
+--   1) supabase/schema.sql            (file ini)
+--   2) supabase/storage-policies.sql
+--   3) supabase/seed-guide.sql        (konten panduan global, opsional)
+-- Aman dijalankan ulang (idempotent) untuk fungsi, trigger & policy.
+--
+-- Prinsip keamanan:
+--   • RLS aktif di SEMUA tabel.
+--   • Pengunjung anonim hanya membaca data publik travel yang aktif.
+--   • Data jamaah TIDAK dapat dibaca anon. Jamaah melihat datanya sendiri
+--     lewat fungsi jamaah_lookup (kode akses + 4 digit HP).
+--   • Pengguna authenticated biasa BUKAN admin: hak admin hanya dari
+--     tabel travel_members (peran owner/admin) via is_travel_admin().
+--   • Admin hanya mengelola data travel miliknya sendiri.
+-- =====================================================================
+
+create extension if not exists pgcrypto;
+
+-- ---------------------------------------------------------------------
+-- Fungsi umum: updated_at otomatis
+-- ---------------------------------------------------------------------
+create or replace function public.set_updated_at() returns trigger
+language plpgsql as $$
+begin
+  new.updated_at := now();
+  return new;
+end $$;
+
+-- ---------------------------------------------------------------------
+-- TABEL
+-- ---------------------------------------------------------------------
+create table if not exists public.travels (
+  id          uuid primary key default gen_random_uuid(),
+  slug        text not null unique check (slug ~ '^[a-z0-9-]{2,50}$'),
+  name        text not null check (char_length(name) between 2 and 120),
+  is_active   boolean not null default true,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+
+create table if not exists public.travel_members (
+  id          uuid primary key default gen_random_uuid(),
+  travel_id   uuid not null references public.travels(id) on delete cascade,
+  user_id     uuid not null references auth.users(id) on delete cascade,
+  role        text not null default 'admin' check (role in ('owner', 'admin')),
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  unique (travel_id, user_id)
+);
+create index if not exists travel_members_user_idx on public.travel_members (user_id);
+create index if not exists travel_members_travel_idx on public.travel_members (travel_id);
+
+create table if not exists public.travel_settings (
+  id              uuid primary key default gen_random_uuid(),
+  travel_id       uuid not null unique references public.travels(id) on delete cascade,
+  logo_url        text,
+  tagline         text check (char_length(tagline) <= 160),
+  whatsapp_number text check (whatsapp_number ~ '^[0-9+ -]{8,20}$'),
+  phone           text check (char_length(phone) <= 30),
+  email           text check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
+  address         text,
+  description     text,
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now()
+);
+
+create table if not exists public.umrah_packages (
+  id              uuid primary key default gen_random_uuid(),
+  travel_id       uuid not null references public.travels(id) on delete cascade,
+  name            text not null check (char_length(name) between 2 and 160),
+  image_url       text,
+  price           numeric(14, 0) check (price >= 0),
+  duration_days   integer check (duration_days between 1 and 90),
+  departure_date  date,
+  facilities      text,
+  description     text,
+  is_active       boolean not null default true,
+  sort_order      integer not null default 0,
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now()
+);
+create index if not exists umrah_packages_travel_idx on public.umrah_packages (travel_id, is_active, sort_order);
+
+create table if not exists public.equipment_items (
+  id            uuid primary key default gen_random_uuid(),
+  travel_id     uuid not null references public.travels(id) on delete cascade,
+  name          text not null check (char_length(name) between 2 and 160),
+  image_url     text,
+  icon          text check (char_length(icon) <= 16),
+  description   text,
+  price         numeric(14, 0) check (price >= 0),
+  stock         integer not null default 0 check (stock >= 0),
+  stock_status  text not null default 'tersedia' check (stock_status in ('tersedia', 'habis')),
+  is_active     boolean not null default true,
+  sort_order    integer not null default 0,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+create index if not exists equipment_items_travel_idx on public.equipment_items (travel_id, is_active, sort_order);
+
+create table if not exists public.hotels (
+  id          uuid primary key default gen_random_uuid(),
+  travel_id   uuid not null references public.travels(id) on delete cascade,
+  name        text not null check (char_length(name) between 2 and 160),
+  city        text not null default 'Makkah' check (city in ('Makkah', 'Madinah')),
+  address     text,
+  landmark    text,
+  latitude    numeric(9, 6) check (latitude between -90 and 90),
+  longitude   numeric(9, 6) check (longitude between -180 and 180),
+  maps_url    text check (maps_url ~* '^https?://'),
+  notes       text,
+  sort_order  integer not null default 0,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+create index if not exists hotels_travel_idx on public.hotels (travel_id, city, sort_order);
+
+create table if not exists public.itinerary (
+  id             uuid primary key default gen_random_uuid(),
+  travel_id      uuid not null references public.travels(id) on delete cascade,
+  activity_date  date,
+  start_time     time,
+  day_number     integer check (day_number between 1 and 90),
+  title          text not null check (char_length(title) between 2 and 200),
+  description    text,
+  location       text,
+  notes          text,
+  sort_order     integer not null default 0,
+  created_at     timestamptz not null default now(),
+  updated_at     timestamptz not null default now()
+);
+create index if not exists itinerary_travel_idx on public.itinerary (travel_id, activity_date, start_time);
+
+create table if not exists public.guide_books (
+  id           uuid primary key default gen_random_uuid(),
+  travel_id    uuid not null references public.travels(id) on delete cascade,
+  title        text not null check (char_length(title) between 2 and 200),
+  description  text,
+  file_url     text not null check (file_url ~* '^https?://'),
+  file_path    text,
+  file_size    bigint check (file_size >= 0),
+  is_active    boolean not null default true,
+  sort_order   integer not null default 0,
+  created_at   timestamptz not null default now(),   -- tanggal unggah
+  updated_at   timestamptz not null default now()
+);
+create index if not exists guide_books_travel_idx on public.guide_books (travel_id, is_active, sort_order);
+
+-- Kategori & isi panduan: travel_id NULL = konten global (bawaan, dikelola pengelola sistem)
+create table if not exists public.guide_categories (
+  id            uuid primary key default gen_random_uuid(),
+  travel_id     uuid references public.travels(id) on delete cascade,
+  slug          text not null check (slug ~ '^[a-z0-9-]{2,40}$'),
+  name          text not null check (char_length(name) between 2 and 80),
+  kind          text not null default 'artikel' check (kind in ('doa', 'amalan', 'larangan', 'artikel')),
+  icon          text check (char_length(icon) <= 16),
+  description   text,
+  sort_order    integer not null default 0,
+  is_published  boolean not null default true,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+create unique index if not exists guide_categories_slug_uq
+  on public.guide_categories (coalesce(travel_id, '00000000-0000-0000-0000-000000000000'::uuid), slug);
+create index if not exists guide_categories_travel_idx on public.guide_categories (travel_id, sort_order);
+
+create table if not exists public.guide_contents (
+  id            uuid primary key default gen_random_uuid(),
+  travel_id     uuid references public.travels(id) on delete cascade,
+  category_id   uuid not null references public.guide_categories(id) on delete cascade,
+  title         text not null check (char_length(title) between 2 and 200),
+  arabic        text,
+  latin         text,
+  translation   text,
+  body          text,
+  reference     text,
+  section       text,
+  when_text     text,
+  repeat_text   text,
+  sort_order    integer not null default 0,
+  is_published  boolean not null default true,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+create index if not exists guide_contents_travel_idx on public.guide_contents (travel_id, category_id, sort_order);
+create index if not exists guide_contents_category_idx on public.guide_contents (category_id);
+
+create table if not exists public.jamaah (
+  id                uuid primary key default gen_random_uuid(),
+  travel_id         uuid not null references public.travels(id) on delete cascade,
+  full_name         text not null check (char_length(full_name) between 2 and 120),
+  phone             text not null check (phone ~ '^[0-9+ -]{8,20}$'),
+  identity_number   text check (char_length(identity_number) <= 40),
+  gender            text check (gender in ('L', 'P')),
+  package_id        uuid references public.umrah_packages(id) on delete set null,
+  room_number       text check (char_length(room_number) <= 20),
+  payment_status    text not null default 'Belum Bayar' check (payment_status in ('Belum Bayar', 'DP', 'Cicilan', 'Lunas')),
+  document_status   text not null default 'Belum Lengkap' check (document_status in ('Belum Lengkap', 'Sebagian', 'Lengkap')),
+  departure_status  text not null default 'Terdaftar' check (departure_status in ('Terdaftar', 'Siap Berangkat', 'Berangkat', 'Selesai', 'Batal')),
+  access_code       text not null check (access_code ~ '^[A-Z0-9]{6,16}$'),
+  notes             text,
+  created_at        timestamptz not null default now(),
+  updated_at        timestamptz not null default now(),
+  unique (travel_id, access_code)
+);
+create index if not exists jamaah_travel_idx on public.jamaah (travel_id, full_name);
+create index if not exists jamaah_package_idx on public.jamaah (package_id);
+
+-- ---------------------------------------------------------------------
+-- TRIGGER updated_at
+-- ---------------------------------------------------------------------
+do $$
+declare t text;
+begin
+  foreach t in array array['travels','travel_members','travel_settings','umrah_packages','equipment_items','hotels','itinerary','guide_books','guide_categories','guide_contents','jamaah'] loop
+    execute format('drop trigger if exists trg_%1$s_updated on public.%1$I', t);
+    execute format('create trigger trg_%1$s_updated before update on public.%1$I for each row execute function public.set_updated_at()', t);
+  end loop;
+end $$;
+
+-- ---------------------------------------------------------------------
+-- FUNGSI KEAMANAN
+-- ---------------------------------------------------------------------
+-- Apakah pengguna login saat ini admin (owner/admin) dari travel tsb?
+create or replace function public.is_travel_admin(p_travel_id uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.travel_members m
+    where m.travel_id = p_travel_id and m.user_id = auth.uid() and m.role in ('owner', 'admin')
+  );
+$$;
+
+-- Versi aman untuk Storage: nama folder pertama harus UUID travel
+create or replace function public.storage_travel_admin(p_folder text) returns boolean
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if p_folder is null or p_folder !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
+    return false;
+  end if;
+  return public.is_travel_admin(p_folder::uuid);
+end $$;
+
+-- Apakah travel aktif (untuk akses baca publik)
+create or replace function public.travel_is_active(p_travel_id uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.travels t where t.id = p_travel_id and t.is_active);
+$$;
+
+revoke all on function public.is_travel_admin(uuid) from public;
+revoke all on function public.storage_travel_admin(text) from public;
+revoke all on function public.travel_is_active(uuid) from public;
+grant execute on function public.is_travel_admin(uuid) to authenticated;
+grant execute on function public.storage_travel_admin(text) to authenticated;
+grant execute on function public.travel_is_active(uuid) to anon, authenticated;
+
+-- Isi panduan milik travel hanya boleh di kategori global / kategori travel yg sama.
+-- Paket jamaah harus milik travel yang sama.
+create or replace function public.check_same_travel() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare v uuid;
+begin
+  if tg_table_name = 'guide_contents' then
+    select travel_id into v from public.guide_categories where id = new.category_id;
+    if not found then raise exception 'Kategori tidak ditemukan'; end if;
+    if v is not null and v is distinct from new.travel_id then
+      raise exception 'Kategori bukan milik travel ini';
+    end if;
+  elsif tg_table_name = 'jamaah' and new.package_id is not null then
+    select travel_id into v from public.umrah_packages where id = new.package_id;
+    if v is distinct from new.travel_id then raise exception 'Paket bukan milik travel ini'; end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists trg_guide_contents_same_travel on public.guide_contents;
+create trigger trg_guide_contents_same_travel before insert or update on public.guide_contents
+  for each row execute function public.check_same_travel();
+drop trigger if exists trg_jamaah_same_travel on public.jamaah;
+create trigger trg_jamaah_same_travel before insert or update on public.jamaah
+  for each row execute function public.check_same_travel();
+
+-- ---------------------------------------------------------------------
+-- RPC: jamaah melihat datanya sendiri (tanpa login)
+-- Butuh slug travel + kode akses + 4 digit terakhir nomor HP.
+-- Hanya mengembalikan kolom terbatas, tidak pernah data jamaah lain.
+-- ---------------------------------------------------------------------
+create or replace function public.jamaah_lookup(p_slug text, p_code text, p_phone_last4 text)
+returns table (full_name text, package_name text, departure_date date, payment_status text,
+               document_status text, departure_status text, room_number text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if p_slug is null or p_code is null or char_length(p_code) < 6 or p_phone_last4 !~ '^[0-9]{4}$' then
+    return;
+  end if;
+  return query
+    select j.full_name, p.name, p.departure_date, j.payment_status, j.document_status, j.departure_status, j.room_number
+    from public.jamaah j
+    join public.travels t on t.id = j.travel_id and t.is_active and t.slug = lower(p_slug)
+    left join public.umrah_packages p on p.id = j.package_id
+    where j.access_code = upper(p_code)
+      and right(regexp_replace(j.phone, '\D', '', 'g'), 4) = p_phone_last4
+    limit 1;
+end $$;
+revoke all on function public.jamaah_lookup(text, text, text) from public;
+grant execute on function public.jamaah_lookup(text, text, text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- FUNGSI PENGELOLA SISTEM (hanya dari SQL Editor, TIDAK bisa dipanggil dari aplikasi)
+-- ---------------------------------------------------------------------
+-- Membuat travel baru + pengaturan + owner (akun owner harus sudah dibuat di Authentication)
+create or replace function public.create_travel(p_slug text, p_name text, p_owner_email text)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare v_travel uuid; v_user uuid;
+begin
+  select id into v_user from auth.users where lower(email) = lower(p_owner_email);
+  if v_user is null then raise exception 'Akun % belum ada. Buat dulu di Authentication > Users.', p_owner_email; end if;
+  insert into public.travels (slug, name) values (lower(p_slug), p_name) returning id into v_travel;
+  insert into public.travel_settings (travel_id, tagline) values (v_travel, 'Umroh Nyaman Sesuai Tuntunan');
+  insert into public.travel_members (travel_id, user_id, role) values (v_travel, v_user, 'owner');
+  return v_travel;
+end $$;
+
+-- Memberi / mengubah hak admin akun lain pada travel (berdasarkan slug)
+create or replace function public.grant_travel_access(p_slug text, p_email text, p_role text default 'admin')
+returns void language plpgsql security definer set search_path = public as $$
+declare v_travel uuid; v_user uuid;
+begin
+  if p_role not in ('owner', 'admin') then raise exception 'Peran harus owner atau admin'; end if;
+  select id into v_travel from public.travels where slug = lower(p_slug);
+  if v_travel is null then raise exception 'Travel % tidak ditemukan', p_slug; end if;
+  select id into v_user from auth.users where lower(email) = lower(p_email);
+  if v_user is null then raise exception 'Akun % belum ada', p_email; end if;
+  insert into public.travel_members (travel_id, user_id, role) values (v_travel, v_user, p_role)
+  on conflict (travel_id, user_id) do update set role = excluded.role;
+end $$;
+
+-- Mencabut hak admin
+create or replace function public.revoke_travel_access(p_slug text, p_email text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  delete from public.travel_members m
+  using public.travels t, auth.users u
+  where m.travel_id = t.id and m.user_id = u.id and t.slug = lower(p_slug) and lower(u.email) = lower(p_email);
+end $$;
+
+revoke all on function public.create_travel(text, text, text) from public, anon, authenticated;
+revoke all on function public.grant_travel_access(text, text, text) from public, anon, authenticated;
+revoke all on function public.revoke_travel_access(text, text) from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- HAK AKSES TABEL (lapisan tambahan di samping RLS)
+-- ---------------------------------------------------------------------
+revoke all on public.jamaah from anon;
+revoke insert, update, delete on public.travels from anon, authenticated;
+grant update (name) on public.travels to authenticated;          -- admin hanya boleh ubah nama
+revoke insert, update, delete on public.travel_members from anon, authenticated;
+revoke insert, update, delete on public.travel_settings, public.umrah_packages, public.equipment_items,
+  public.hotels, public.itinerary, public.guide_books, public.guide_categories, public.guide_contents from anon;
+
+-- ---------------------------------------------------------------------
+-- ROW LEVEL SECURITY
+-- ---------------------------------------------------------------------
+alter table public.travels          enable row level security;
+alter table public.travel_members   enable row level security;
+alter table public.travel_settings  enable row level security;
+alter table public.umrah_packages   enable row level security;
+alter table public.equipment_items  enable row level security;
+alter table public.hotels           enable row level security;
+alter table public.itinerary        enable row level security;
+alter table public.guide_books      enable row level security;
+alter table public.guide_categories enable row level security;
+alter table public.guide_contents   enable row level security;
+alter table public.jamaah           enable row level security;
+
+-- Hapus policy lama agar file ini bisa dijalankan ulang
+do $$
+declare r record;
+begin
+  for r in select policyname, tablename from pg_policies where schemaname = 'public'
+    and tablename in ('travels','travel_members','travel_settings','umrah_packages','equipment_items','hotels','itinerary','guide_books','guide_categories','guide_contents','jamaah')
+  loop
+    execute format('drop policy if exists %I on public.%I', r.policyname, r.tablename);
+  end loop;
+end $$;
+
+-- travels
+create policy "publik baca travel aktif" on public.travels
+  for select to anon, authenticated using (is_active);
+create policy "admin baca travel sendiri" on public.travels
+  for select to authenticated using (public.is_travel_admin(id));
+create policy "admin ubah nama travel sendiri" on public.travels
+  for update to authenticated using (public.is_travel_admin(id)) with check (public.is_travel_admin(id));
+
+-- travel_members (dikelola lewat SQL; pengguna hanya melihat keanggotaannya)
+create policy "lihat keanggotaan sendiri" on public.travel_members
+  for select to authenticated using (user_id = auth.uid() or public.is_travel_admin(travel_id));
+
+-- travel_settings
+create policy "publik baca pengaturan travel aktif" on public.travel_settings
+  for select to anon, authenticated using (public.travel_is_active(travel_id));
+create policy "admin kelola pengaturan" on public.travel_settings
+  for all to authenticated using (public.is_travel_admin(travel_id)) with check (public.is_travel_admin(travel_id));
+
+-- Paket, perlengkapan, buku: publik hanya yang aktif
+create policy "publik baca paket aktif" on public.umrah_packages
+  for select to anon, authenticated using (is_active and public.travel_is_active(travel_id));
+create policy "admin kelola paket" on public.umrah_packages
+  for all to authenticated using (public.is_travel_admin(travel_id)) with check (public.is_travel_admin(travel_id));
+
+create policy "publik baca perlengkapan aktif" on public.equipment_items
+  for select to anon, authenticated using (is_active and public.travel_is_active(travel_id));
+create policy "admin kelola perlengkapan" on public.equipment_items
+  for all to authenticated using (public.is_travel_admin(travel_id)) with check (public.is_travel_admin(travel_id));
+
+create policy "publik baca buku aktif" on public.guide_books
+  for select to anon, authenticated using (is_active and public.travel_is_active(travel_id));
+create policy "admin kelola buku" on public.guide_books
+  for all to authenticated using (public.is_travel_admin(travel_id)) with check (public.is_travel_admin(travel_id));
+
+-- Hotel & itinerary
+create policy "publik baca hotel" on public.hotels
+  for select to anon, authenticated using (public.travel_is_active(travel_id));
+create policy "admin kelola hotel" on public.hotels
+  for all to authenticated using (public.is_travel_admin(travel_id)) with check (public.is_travel_admin(travel_id));
+
+create policy "publik baca itinerary" on public.itinerary
+  for select to anon, authenticated using (public.travel_is_active(travel_id));
+create policy "admin kelola itinerary" on public.itinerary
+  for all to authenticated using (public.is_travel_admin(travel_id)) with check (public.is_travel_admin(travel_id));
+
+-- Konten panduan: global (travel_id NULL) hanya-baca dari aplikasi
+create policy "publik baca kategori terbit" on public.guide_categories
+  for select to anon, authenticated using (is_published and (travel_id is null or public.travel_is_active(travel_id)));
+create policy "admin baca semua kategori travel" on public.guide_categories
+  for select to authenticated using (travel_id is not null and public.is_travel_admin(travel_id));
+create policy "admin kelola kategori travel" on public.guide_categories
+  for all to authenticated using (travel_id is not null and public.is_travel_admin(travel_id))
+  with check (travel_id is not null and public.is_travel_admin(travel_id));
+
+create policy "publik baca isi terbit" on public.guide_contents
+  for select to anon, authenticated using (is_published and (travel_id is null or public.travel_is_active(travel_id)));
+create policy "admin baca semua isi travel" on public.guide_contents
+  for select to authenticated using (travel_id is not null and public.is_travel_admin(travel_id));
+create policy "admin kelola isi travel" on public.guide_contents
+  for all to authenticated using (travel_id is not null and public.is_travel_admin(travel_id))
+  with check (travel_id is not null and public.is_travel_admin(travel_id));
+
+-- Jamaah: TIDAK ADA akses anon. Hanya admin travel yang bersangkutan.
+create policy "admin kelola jamaah" on public.jamaah
+  for all to authenticated using (public.is_travel_admin(travel_id)) with check (public.is_travel_admin(travel_id));
+
+-- =====================================================================
+-- MEMBUAT TRAVEL & ADMIN PERTAMA (jalankan setelah membuat akun di
+-- Authentication > Users > Add user, centang "Auto Confirm User"):
+--
+--   select public.create_travel('haramainku', 'Haramainku Travel', 'admin@contoh.com');
+--
+-- Menambah admin lain untuk travel yang sama:
+--   select public.grant_travel_access('haramainku', 'staf@contoh.com', 'admin');
+-- Mencabut:
+--   select public.revoke_travel_access('haramainku', 'staf@contoh.com');
+-- =====================================================================

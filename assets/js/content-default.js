@@ -11,7 +11,7 @@
    pembimbing travel Anda.
    ===================================================================== */
 
-window.UMROH_CONTENT = {
+export const CONTENT = {
   /* ---------- KEUTAMAAN UMROH ---------- */
   keutamaan: [
     {
@@ -498,7 +498,7 @@ window.UMROH_CONTENT = {
 };
 
 /* ---------- TEMPAT PENTING & SEJARAHNYA (Makkah & Madinah) ---------- */
-window.UMROH_CONTENT.tempat = {
+CONTENT.tempat = {
   Makkah: [
     {
       name: "Masjidil Haram & Ka'bah", icon: "🕋", lat: 21.4225, lng: 39.8262,
@@ -632,7 +632,7 @@ window.UMROH_CONTENT.tempat = {
 };
 
 /* ---------- PERLENGKAPAN YANG PERLU DIBAWA (checklist) ---------- */
-window.UMROH_CONTENT.bawaan = {
+CONTENT.bawaan = {
   "Laki-laki": {
     note: "Baju dan sejenisnya, bila kurang, bisa di-laundry di sana.",
     items: [
