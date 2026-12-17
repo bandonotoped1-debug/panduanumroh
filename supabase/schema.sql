@@ -467,3 +467,131 @@ create policy "admin kelola jamaah" on public.jamaah
 -- Mencabut:
 --   select public.revoke_travel_access('haramainku', 'staf@contoh.com');
 -- =====================================================================
+
+-- =====================================================================
+-- LOGIN MANDIRI JAMAAH (sesi bertoken, tanpa akun email)
+--   • Jamaah masuk dengan slug travel + kode akses + 4 digit akhir HP.
+--   • Server membuat token acak; yang disimpan di DB hanya hash SHA-256-nya.
+--   • HP jamaah hanya menyimpan token (bukan data pribadi).
+--   • Salah 5 kali → kode akses dikunci 15 menit.
+--   • Sesi berlaku 90 hari; otomatis dihapus bila admin mengganti kode
+--     akses / nomor HP jamaah.
+-- =====================================================================
+create table if not exists public.jamaah_sessions (
+  id          uuid primary key default gen_random_uuid(),
+  jamaah_id   uuid not null references public.jamaah(id) on delete cascade,
+  token_hash  text not null unique,
+  created_at  timestamptz not null default now(),
+  last_used   timestamptz not null default now(),
+  expires_at  timestamptz not null default now() + interval '90 days'
+);
+create index if not exists jamaah_sessions_jamaah_idx on public.jamaah_sessions (jamaah_id);
+
+create table if not exists public.jamaah_login_attempts (
+  attempt_key   text primary key,
+  fails         integer not null default 0,
+  locked_until  timestamptz,
+  updated_at    timestamptz not null default now()
+);
+
+alter table public.jamaah_sessions enable row level security;
+alter table public.jamaah_login_attempts enable row level security;
+-- Tidak ada policy: tabel ini hanya diakses lewat fungsi di bawah.
+revoke all on public.jamaah_sessions, public.jamaah_login_attempts from anon, authenticated;
+
+create or replace function public.jamaah_login(p_slug text, p_code text, p_phone_last4 text)
+returns table (token text, expires_at timestamptz)
+language plpgsql volatile security definer set search_path = public, extensions as $$
+declare
+  v_key text := lower(coalesce(p_slug, '')) || ':' || upper(coalesce(p_code, ''));
+  v_att public.jamaah_login_attempts%rowtype;
+  v_jid uuid;
+  v_tok text;
+  v_exp timestamptz := now() + interval '90 days';
+begin
+  if p_slug is null or p_code is null or char_length(p_code) < 6 or char_length(p_code) > 16
+     or p_phone_last4 is null or p_phone_last4 !~ '^[0-9]{4}$' then
+    return;
+  end if;
+  select * into v_att from public.jamaah_login_attempts a where a.attempt_key = v_key;
+  if found and v_att.locked_until is not null and v_att.locked_until > now() then
+    raise exception 'TERKUNCI' using hint = 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.';
+  end if;
+
+  select j.id into v_jid
+  from public.jamaah j
+  join public.travels t on t.id = j.travel_id and t.is_active and t.slug = lower(p_slug)
+  where j.access_code = upper(p_code)
+    and right(regexp_replace(j.phone, '\D', '', 'g'), 4) = p_phone_last4
+  limit 1;
+
+  if v_jid is null then
+    insert into public.jamaah_login_attempts as a (attempt_key, fails, updated_at) values (v_key, 1, now())
+    on conflict (attempt_key) do update set
+      fails = case when a.locked_until is not null and a.locked_until <= now() then 1 else a.fails + 1 end,
+      locked_until = case when (case when a.locked_until is not null and a.locked_until <= now() then 1 else a.fails + 1 end) >= 5
+                          then now() + interval '15 minutes' else null end,
+      updated_at = now();
+    return;
+  end if;
+
+  delete from public.jamaah_login_attempts a where a.attempt_key = v_key;
+  delete from public.jamaah_sessions s where s.expires_at < now();
+  v_tok := encode(gen_random_bytes(32), 'hex');
+  insert into public.jamaah_sessions (jamaah_id, token_hash, expires_at)
+  values (v_jid, encode(digest(v_tok, 'sha256'), 'hex'), v_exp);
+  token := v_tok; expires_at := v_exp;
+  return next;
+end $$;
+
+create or replace function public.jamaah_profile(p_token text)
+returns table (travel_slug text, full_name text, phone_masked text, gender text,
+               package_name text, departure_date date, duration_days integer, facilities text,
+               room_number text, payment_status text, document_status text, departure_status text,
+               updated_at timestamptz)
+language plpgsql volatile security definer set search_path = public, extensions as $$
+declare v_sid uuid; v_jid uuid;
+begin
+  if p_token is null or p_token !~ '^[0-9a-f]{64}$' then return; end if;
+  select s.id, s.jamaah_id into v_sid, v_jid from public.jamaah_sessions s
+  where s.token_hash = encode(digest(p_token, 'sha256'), 'hex') and s.expires_at > now();
+  if v_sid is null then return; end if;
+  update public.jamaah_sessions set last_used = now() where id = v_sid;
+  return query
+    select t.slug, j.full_name,
+           repeat('•', greatest(char_length(regexp_replace(j.phone, '\D', '', 'g')) - 4, 0)) || right(regexp_replace(j.phone, '\D', '', 'g'), 4),
+           j.gender, p.name, p.departure_date, p.duration_days, p.facilities,
+           j.room_number, j.payment_status, j.document_status, j.departure_status, j.updated_at
+    from public.jamaah j
+    join public.travels t on t.id = j.travel_id and t.is_active
+    left join public.umrah_packages p on p.id = j.package_id
+    where j.id = v_jid;
+end $$;
+
+create or replace function public.jamaah_logout(p_token text)
+returns void language plpgsql volatile security definer set search_path = public, extensions as $$
+begin
+  if p_token is null or p_token !~ '^[0-9a-f]{64}$' then return; end if;
+  delete from public.jamaah_sessions where token_hash = encode(digest(p_token, 'sha256'), 'hex');
+end $$;
+
+-- Ganti kode akses / nomor HP → semua sesi jamaah tsb berakhir
+create or replace function public.jamaah_end_sessions() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.access_code is distinct from old.access_code or new.phone is distinct from old.phone then
+    delete from public.jamaah_sessions where jamaah_id = new.id;
+  end if;
+  return new;
+end $$;
+drop trigger if exists trg_jamaah_end_sessions on public.jamaah;
+create trigger trg_jamaah_end_sessions after update on public.jamaah
+  for each row execute function public.jamaah_end_sessions();
+
+revoke all on function public.jamaah_login(text, text, text) from public;
+revoke all on function public.jamaah_profile(text) from public;
+revoke all on function public.jamaah_logout(text) from public;
+revoke execute on function public.jamaah_end_sessions() from public, anon, authenticated;
+grant execute on function public.jamaah_login(text, text, text) to anon, authenticated;
+grant execute on function public.jamaah_profile(text) to anon, authenticated;
+grant execute on function public.jamaah_logout(text) to anon, authenticated;

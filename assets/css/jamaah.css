@@ -288,3 +288,19 @@ details.card.more-box > summary { border: 0; background: var(--primary-soft); ma
 /* Judul tahap pada daftar doa umroh */
 .stage-title { margin: 1.4rem 0 .6rem; padding: .55rem .9rem; border-left: 5px solid var(--gold, #D5A43B); background: #FBF6EA; border-radius: 10px; font-size: 1.15rem; color: var(--primary, #087A4B); }
 .stage-title:first-child { margin-top: .4rem; }
+
+/* Masuk jamaah & profil (ramah lansia) */
+.me-greet { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: inherit; border: 2px solid var(--gold, #D5A43B); background: #FFFBF1; min-height: 72px; }
+.me-greet .lc-ico { font-size: 1.8rem; }
+.me-greet .lc-txt { flex: 1; display: flex; flex-direction: column; }
+.me-greet .lc-txt b { font-size: 1.15rem; color: var(--primary, #087A4B); }
+.login-jamaah .big-input { font-size: 1.35rem; min-height: 58px; letter-spacing: .08em; text-align: center; }
+.check-row { display: flex; gap: .7rem; align-items: flex-start; margin: .4rem 0 1rem; font-size: 1.05rem; cursor: pointer; }
+.check-row input { width: 26px; height: 26px; margin-top: 2px; accent-color: var(--primary, #087A4B); flex: none; }
+.big-btn { min-height: 60px; font-size: 1.25rem; }
+.me-sub { margin: 1.2rem 0 .2rem; font-size: 1.1rem; color: var(--primary, #087A4B); }
+.big-num { font-size: 1.5rem; color: var(--primary, #087A4B); }
+.status-list { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .6rem; }
+.status-list li { border: 1px solid var(--line, #e5e7eb); border-radius: 12px; padding: .7rem .9rem; }
+.st-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.05rem; }
+.st-head { flex-wrap: wrap; } .st-head .badge { white-space: nowrap; }

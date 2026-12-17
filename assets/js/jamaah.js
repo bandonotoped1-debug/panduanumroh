@@ -14,7 +14,7 @@ import { pages as packagePages } from "./packages.js";
 import { pages as equipmentPages, updateCartBar, openCart } from "./equipment.js";
 import { pages as hotelPages } from "./hotels.js";
 import { pages as itineraryPages } from "./itinerary.js";
-import { pages as profilePages } from "./profile.js";
+import { pages as profilePages, getToken, currentJamaah } from "./profile.js";
 
 const app = document.getElementById("app");
 
@@ -48,7 +48,7 @@ const MAIN_MENU = [
   ["#/counter/tawaf", "tawaf", "Counter Tawaf"],
   ["#/counter/sai", "sai", "Counter Sa'i"],
   ["#/itinerary", "calendar", "Itinerary Perjalanan"],
-  ["#/profil", "idcard", "Data Jamaah (Saya)"],
+  ["#/profil", "idcard", "Masuk Jamaah / Profil"],
   ["#/kontak", "phone", "Hubungi Travel"]
 ];
 const MORE_MENU = [
@@ -112,6 +112,7 @@ function home() {
         <p>${esc(LABELS.heroSub)}</p>
       </div>
     </section>
+    <a class="card me-greet" href="#/profil" id="meGreet"><span class="lc-ico">🪪</span><span class="lc-txt"><b>Masuk Jamaah</b><small>Lihat data paket, kamar & status Anda</small></span><span class="chev">›</span></a>
     ${fontControl()}
     <a class="card next-prayer" href="#/sholat" id="nextPrayer" aria-label="Waktu sholat berikutnya"></a>
     <h2 class="section-title">Yang Sering Dipakai</h2>
@@ -128,6 +129,14 @@ function home() {
   app.querySelectorAll("[data-font]").forEach((b) => (b.onclick = () => applyFont(b.dataset.font, true)));
   mountNextPrayer(app.querySelector("#nextPrayer"));
   renderInstallCard();
+  if (getToken()) {
+    const routeTok = ctx.routeToken;
+    currentJamaah().then((me) => {
+      const el = app.querySelector("#meGreet");
+      if (!me || !el || routeTok !== ctx.routeToken) return;
+      el.innerHTML = `<span class="lc-ico">👤</span><span class="lc-txt"><small>Assalamu'alaikum,</small><b>${esc(me.full_name)}</b><small>${esc(me.room_number ? "Kamar " + me.room_number + " • " : "")}Lihat profil saya</small></span><span class="chev">›</span>`;
+    });
+  }
 }
 
 /* ---------- Hubungi travel ---------- */

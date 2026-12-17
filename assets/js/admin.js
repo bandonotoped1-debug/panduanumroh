@@ -127,7 +127,7 @@ const MODULES = [
       { k: "payment_status", label: "Status pembayaran", type: "select", options: PAY.map((x) => [x, x]), def: "Belum Bayar" },
       { k: "document_status", label: "Status dokumen", type: "select", options: DOCS.map((x) => [x, x]), def: "Belum Lengkap" },
       { k: "departure_status", label: "Status keberangkatan", type: "select", options: DEPART.map((x) => [x, x]), def: "Terdaftar" },
-      { k: "access_code", label: "Kode akses jamaah", type: "code", required: true, hint: "Berikan ke jamaah untuk membuka menu Data Jamaah (Saya)." },
+      { k: "access_code", label: "Kode akses jamaah", type: "code", required: true, hint: "Berikan ke jamaah untuk Masuk Jamaah (bersama 4 angka terakhir nomor HP-nya). Mengganti kode akan mengeluarkan jamaah dari semua HP." },
       { k: "notes", label: "Catatan internal (tidak tampil ke jamaah)", type: "textarea", full: true }
     ],
     card: (r, ctx) => ({ title: r.full_name, ico: r.gender === "P" ? "🧕" : "👳", sub: [r.phone, ctx.pkgName(r.package_id)].filter(Boolean).join(" • "), right: r.access_code ? `<code>${esc(r.access_code)}</code>` : "", badges: [[r.payment_status || "-", statusCls(r.payment_status)], [r.document_status || "-", statusCls(r.document_status)], [r.departure_status || "-", statusCls(r.departure_status)]] })
