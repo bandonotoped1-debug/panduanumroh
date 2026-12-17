@@ -284,3 +284,13 @@ main { max-width: 760px; margin: 0 auto; padding: 1rem .9rem calc(96px + env(saf
 .ptable tr.now td { background: var(--gold-soft); font-weight: 800; }
 .ptable tr.now td:first-child { border-left: 4px solid var(--gold); }
 .next-prayer { display: block; text-decoration: none; color: inherit; border-color: #ecd9ae; }
+
+/* ---------- Checklist barang bawaan ---------- */
+.progress { height: 12px; background: var(--green-soft); border-radius: 999px; overflow: hidden; margin-top: .5rem; }
+.progress > div { height: 100%; width: 0; background: var(--green); transition: width .25s ease; }
+.check-item { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .45rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.check-item:last-child { border-bottom: 0; }
+.check-item input { width: 28px; height: 28px; flex: none; accent-color: var(--green); }
+.ci-name { flex: 1; font-weight: 600; }
+.ci-qty { flex: none; font-size: .88rem; font-weight: 700; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: .15rem .6rem; }
+.check-item.done .ci-name { text-decoration: line-through; color: var(--ink-2); }

@@ -16,6 +16,7 @@ Aplikasi web panduan umroh sesuai **Al-Qur'an dan hadits Nabi Muhammad ﷺ**. Ta
 | Amalan Umroh | Amalan yang dianjurkan sesuai hadits Nabi ﷺ beserta dalilnya |
 | Larangan Ihram | Larangan bagi laki-laki, wanita, keduanya, di Tanah Haram, beserta yang dibolehkan |
 | Tempat Bersejarah | Tempat penting di Makkah & Madinah: sejarah, keutamaan, dalil, tombol peta & rute |
+| Barang Bawaan | Checklist perlengkapan yang perlu dibawa (Laki-laki / Wanita) dengan jumlah, centang tersimpan di HP, dan progres |
 | Hitung Tawaf & Sa'i | Tombol besar, cincin progres, arah Shafa ↔ Marwah, batal 1, reset dengan konfirmasi, getar, doa terkait. Tersimpan di localStorage |
 | Jadwal Perjalanan | Itinerary per hari dari Supabase, hari ini disorot |
 | Hotel & Peta | Hotel Makkah/Madinah, patokan, rute Google Maps, peta tertanam, **pin darurat/titik kumpul** dari GPS (disimpan di HP) |

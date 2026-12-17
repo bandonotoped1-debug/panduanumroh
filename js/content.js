@@ -630,3 +630,32 @@ window.UMROH_CONTENT.tempat = {
     }
   ]
 };
+
+/* ---------- PERLENGKAPAN YANG PERLU DIBAWA (checklist) ---------- */
+window.UMROH_CONTENT.bawaan = {
+  "Laki-laki": {
+    note: "Baju dan sejenisnya, bila kurang, bisa di-laundry di sana.",
+    items: [
+      ["Celana panjang berbahan kain", "6–8 buah"], ["Baju koko", "5–6 buah"], ["Peci (dipakai di luar ihram)", "3 buah"],
+      ["Masker", "1 lusin"], ["Kain ihram + sabuknya", "1 paket"], ["Kaos yang nyaman", "5–6 buah"],
+      ["Pakaian dalam", "Secukupnya"], ["Kacamata hitam", "1 buah"], ["Jaket", "1 buah"], ["Sandal", "1 buah"],
+      ["Kaos kaki", "2–3 buah"], ["Obat-obatan (vitamin C, minyak angin, obat radang)", "Secukupnya"],
+      ["HP & charger", "1 buah"], ["Colokan steker kaki 3", "1 buah"], ["Powerbank", "1 buah"],
+      ["Baterai alkaline A2", "4–6 buah"], ["Al-Qur'an saku", "1 buah"], ["Sajadah", "1 buah"],
+      ["Tumbler / botol termos", "1 buah"], ["Buku catatan / alat tulis", "1 buah"], ["Alat mandi lengkap", "1 paket"],
+      ["Alat cukur, gunting kuku", "1 buah"], ["Hand sanitizer", "1 botol"], ["Payung lipat", "1 buah"]
+    ]
+  },
+  "Wanita": {
+    note: "Gamis atau abaya, kaos, dan sejenisnya, bila kurang, bisa dicuci di sana.",
+    items: [
+      ["Gamis atau abaya", "6–8 buah"], ["Jilbab lebar", "6–8 buah"], ["Pakaian dalam", "Secukupnya"],
+      ["Pakaian tidur", "2 buah"], ["Masker", "1 lusin"], ["Kacamata hitam", "1 buah"], ["Jaket", "1 buah"],
+      ["Sandal", "1 buah"], ["Kaos kaki", "2–3 buah"], ["Obat-obatan (vitamin C, minyak angin, obat radang)", "Secukupnya"],
+      ["HP & charger", "1 buah"], ["Colokan steker kaki 3", "1 buah"], ["Powerbank", "1 buah"],
+      ["Baterai alkaline A2", "4–6 buah"], ["Al-Qur'an saku", "1 buah"], ["Sajadah", "1 buah"],
+      ["Tumbler / botol termos", "1 buah"], ["Buku catatan / alat tulis", "1 buah"], ["Alat mandi lengkap", "1 paket"],
+      ["Gunting kuku / gunting", "1 buah"], ["Pantyliner", "1 bungkus"], ["Hand sanitizer", "1 botol"], ["Payung lipat", "1 buah"]
+    ]
+  }
+};

@@ -112,7 +112,8 @@
       ["#/jadwal", "🗓️", "Jadwal Perjalanan", "Itinerary harian"],
       ["#/hotel", "📍", "Hotel & Peta", "Rute & pin darurat"],
       ["#/paket", "🧳", "Paket Umroh", "Pesan via WhatsApp"],
-      ["#/perlengkapan", "🎒", "Perlengkapan", "Ihram, mukena, dll."],
+      ["#/bawaan", "✅", "Barang Bawaan", "Checklist laki-laki & wanita"],
+      ["#/perlengkapan", "🎒", "Toko Perlengkapan", "Ihram, mukena, dll."],
       ["#/tempat", "🗺️", "Tempat Bersejarah", "Makkah & Madinah"],
       ["#/buku", "📘", "Buku Panduan", "Baca / unduh PDF"]
     ];
@@ -261,6 +262,42 @@
     document.getElementById("pDate").onchange = (e) => { if (e.target.value) { dateStr = e.target.value; draw(); } };
     document.getElementById("adjReset").onclick = () => { const c = prayerCfg(); c.adj = {}; savePrayerCfg(c); draw(); toast("Koreksi menit direset", "ok"); };
     draw(); tick(); startTimer(() => { tick(); if (new Date().getSeconds() === 0) draw(); }, 1000);
+  };
+
+  /* ---------------- CHECKLIST BARANG BAWAAN ---------------- */
+  pages.bawaan = (sub) => {
+    const groups = Object.keys(C.bawaan);
+    const g = groups.includes(sub) ? sub : (localStorage.getItem("bawaanGroup") || groups[0]);
+    localStorage.setItem("bawaanGroup", g);
+    const key = "bawaan:" + g;
+    const load = () => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
+    const data = C.bawaan[g];
+    app.innerHTML = `${pageHead("Perlengkapan yang Perlu Dibawa")}
+      <div class="chips">${groups.map((x) => `<a class="chip ${x === g ? "active" : ""}" href="#/bawaan/${x}">${x === "Wanita" ? "🧕" : "👳"} ${x}</a>`).join("")}</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-weight:800"><span>Sudah disiapkan</span><span id="bwCount"></span></div>
+        <div class="progress"><div id="bwBar"></div></div>
+      </div>
+      <div class="card" id="bwList"></div>
+      <div class="notice info">🧺 ${esc(data.note)}</div>
+      <div class="btn-row"><a class="btn outline" href="#/perlengkapan">🎒 Beli perlengkapan di travel</a><button class="btn danger" id="bwReset">⟲ Hapus semua centang</button></div>`;
+    const draw = () => {
+      const st = load();
+      const done = data.items.filter((_, i) => st[i]).length;
+      document.getElementById("bwCount").textContent = `${done} / ${data.items.length}`;
+      document.getElementById("bwBar").style.width = (done / data.items.length) * 100 + "%";
+      document.getElementById("bwList").innerHTML = data.items.map(([n, q], i) => `
+        <label class="check-item ${st[i] ? "done" : ""}"><input type="checkbox" data-i="${i}" ${st[i] ? "checked" : ""}>
+          <span class="ci-name">${esc(n)}</span><span class="ci-qty">${esc(q)}</span></label>`).join("");
+      document.querySelectorAll("#bwList input").forEach((c) => (c.onchange = () => {
+        const s2 = load(); s2[c.dataset.i] = c.checked; localStorage.setItem(key, JSON.stringify(s2));
+        if (navigator.vibrate) navigator.vibrate(20);
+        draw();
+        if (data.items.every((_, i) => s2[i])) toast("Alhamdulillah, semua barang sudah siap!", "ok");
+      }));
+    };
+    draw();
+    document.getElementById("bwReset").onclick = () => confirmSheet("Hapus semua centang?", `Checklist ${g} akan dikosongkan kembali.`, "Ya, Hapus", () => { localStorage.removeItem(key); draw(); toast("Checklist dikosongkan", "ok"); });
   };
 
   /* ---------------- TEMPAT BERSEJARAH ---------------- */
@@ -801,7 +838,7 @@
   /* ------------------------------------------------------------------
      ROUTER
      ------------------------------------------------------------------ */
-  const NAV_MAP = { home: "home", tatacara: "home", doa: "doa", amalan: "home", larangan: "home", counter: "counter", paket: "paket", perlengkapan: "paket", hotel: "hotel", buku: "home", jadwal: "home", sholat: "home", tempat: "home" };
+  const NAV_MAP = { home: "home", tatacara: "home", doa: "doa", amalan: "home", larangan: "home", counter: "counter", paket: "paket", perlengkapan: "paket", hotel: "hotel", buku: "home", jadwal: "home", sholat: "home", tempat: "home", bawaan: "home" };
   function route() {
     const [, name = "", sub = ""] = (location.hash || "#/").split("/");
     const key = pages[name] ? name : "home";
