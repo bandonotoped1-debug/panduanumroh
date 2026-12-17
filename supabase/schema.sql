@@ -22,7 +22,7 @@ create extension if not exists pgcrypto;
 -- Fungsi umum: updated_at otomatis
 -- ---------------------------------------------------------------------
 create or replace function public.set_updated_at() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   new.updated_at := now();
   return new;
@@ -251,6 +251,9 @@ $$;
 revoke all on function public.is_travel_admin(uuid) from public;
 revoke all on function public.storage_travel_admin(text) from public;
 revoke all on function public.travel_is_active(uuid) from public;
+-- Supabase memberi EXECUTE langsung ke anon/authenticated secara default → cabut eksplisit
+revoke execute on function public.is_travel_admin(uuid) from anon;
+revoke execute on function public.storage_travel_admin(text) from anon;
 grant execute on function public.is_travel_admin(uuid) to authenticated;
 grant execute on function public.storage_travel_admin(text) to authenticated;
 grant execute on function public.travel_is_active(uuid) to anon, authenticated;
@@ -279,6 +282,9 @@ create trigger trg_guide_contents_same_travel before insert or update on public.
 drop trigger if exists trg_jamaah_same_travel on public.jamaah;
 create trigger trg_jamaah_same_travel before insert or update on public.jamaah
   for each row execute function public.check_same_travel();
+-- Fungsi trigger tidak perlu bisa dipanggil lewat API
+revoke execute on function public.check_same_travel() from public, anon, authenticated;
+revoke execute on function public.set_updated_at() from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------
 -- RPC: jamaah melihat datanya sendiri (tanpa login)
