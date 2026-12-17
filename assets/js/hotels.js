@@ -5,7 +5,10 @@ import { ctx, loadInto, fetchPublic, cachedRows, onLeave } from "./data.js";
 import { CONTENT } from "./content-default.js";
 
 const CITIES = ["Makkah", "Madinah"];
-const CITY_VIEW = { Makkah: [21.4225, 39.8262], Madinah: [24.4672, 39.6111] };
+const CITY_VIEW = { Makkah: [21.4225, 39.8262], Madinah: [24.4672, 39.6111], Jeddah: [21.55, 39.15], Thaif: [21.35, 40.41] };
+/* Tab kota untuk tempat & peta (hotel tetap Makkah/Madinah) */
+const PLACE_CITIES = ["Makkah", "Madinah", "Jeddah", "Thaif"];
+const CITY_ICON = { Makkah: "🕋", Madinah: "🕌", Jeddah: "🌊", Thaif: "⛰️" };
 const hasCoord = (h) => h.latitude != null && h.longitude != null && h.latitude !== "" && h.longitude !== "";
 const distKm = (a, b) => {
   const R = 6371, dLat = ((b[0] - a[0]) * Math.PI) / 180, dLng = ((b[1] - a[1]) * Math.PI) / 180;
@@ -122,10 +125,10 @@ function loadLeaflet() {
 }
 
 function peta(app, sub) {
-  const city = CITIES.includes(sub) ? sub : "Makkah";
+  const city = PLACE_CITIES.includes(sub) ? sub : "Makkah";
   const layersOn = { tempat: true, hotel: true, pin: true };
   app.innerHTML = `${pageHead("Peta Interaktif", "Ketuk penanda untuk keterangan & rute")}
-    <div class="seg">${CITIES.map((c) => `<a class="seg-btn ${c === city ? "active" : ""}" href="#/peta/${c}">${c === "Madinah" ? "🕌" : "🕋"} ${c}</a>`).join("")}</div>
+    <div class="seg seg-4">${PLACE_CITIES.map((c) => `<a class="seg-btn ${c === city ? "active" : ""}" href="#/peta/${c}">${CITY_ICON[c]} ${c}</a>`).join("")}</div>
     <div class="grid-lg-map">
       <div>
         <div class="map-wrap">
@@ -224,9 +227,9 @@ function peta(app, sub) {
 
 /* ---------- Tempat bersejarah ---------- */
 function tempat(app, sub) {
-  const city = CITIES.includes(sub) ? sub : "Makkah";
+  const city = PLACE_CITIES.includes(sub) ? sub : "Makkah";
   app.innerHTML = `${pageHead("Tempat Bersejarah", "Sejarah singkat & dalilnya")}
-    <div class="seg">${CITIES.map((c) => `<a class="seg-btn ${c === city ? "active" : ""}" href="#/tempat/${c}">${c === "Madinah" ? "🕌" : "🕋"} ${c}</a>`).join("")}</div>
+    <div class="seg seg-4">${PLACE_CITIES.map((c) => `<a class="seg-btn ${c === city ? "active" : ""}" href="#/tempat/${c}">${CITY_ICON[c]} ${c}</a>`).join("")}</div>
     <a class="btn block" href="#/peta/${city}">🧭 Buka Peta Interaktif ${city}</a>
     <div class="notice info">Ziarah ke tempat bersejarah untuk mengambil pelajaran. Ibadah khusus hanya dilakukan di tempat yang dituntunkan Al-Qur'an dan hadits Nabi ﷺ.</div>
     <div class="masonry">${CONTENT.tempat[city].map((t, i) => `

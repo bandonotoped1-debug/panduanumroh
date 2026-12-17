@@ -8,8 +8,8 @@
    JANGAN PERNAH menaruh SERVICE_ROLE_KEY di file ini atau di frontend.
    ===================================================================== */
 export const CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT-REF.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR-SUPABASE-ANON-KEY",
+  SUPABASE_URL: "https://rdpxwyzpybcuwondbgyr.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_BsJU4z0hlOrmtrFVBIMp3g_Xv4ceV-o",
 
   // Travel yang tampil di halaman utama "/" (slug dari tabel travels).
   // Travel lain dibuka lewat URL /travel/<slug>/ atau ?travel=<slug>

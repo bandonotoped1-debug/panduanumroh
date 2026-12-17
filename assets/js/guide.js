@@ -36,7 +36,7 @@ export function loadGuideDb() {
   return guidePromise;
 }
 
-const toDoa = (r) => ({ id: r.id, title: r.title, ar: r.arabic, latin: r.latin, arti: r.translation, source: r.reference, note: r.body || r.note, when: r.when_text, repeat: r.repeat_text });
+const toDoa = (r) => ({ id: r.id, title: r.title, ar: r.arabic, latin: r.latin, arti: r.translation, source: r.reference, note: r.body || r.note, when: r.when_text, repeat: r.repeat_text, section: r.section });
 
 /** Kategori (dengan isinya) dari DB untuk satu jenis; null bila tidak ada → pakai bawaan */
 async function dbKind(kind) {
@@ -97,15 +97,23 @@ async function doa(app, sub) {
     <div class="notice">Tidak ada doa khusus untuk setiap putaran tawaf maupun sa'i. Selain bacaan di tempat yang dicontohkan Nabi ﷺ, perbanyak zikir, doa, dan bacaan Al-Qur'an yang Anda hafal, dengan bahasa apa pun.</div>
     <button class="btn gold block big-btn-soft" id="readerBtn">📖 Baca Satu per Satu (huruf besar)</button>
     <input type="search" class="search" id="doaSearch" placeholder="🔎 Cari doa, mis. talbiyah, zamzam" aria-label="Cari doa">
-    <div id="doaList" class="masonry">${active.items.map(doaCard).join("")}</div>`;
+    <div id="doaList">${byStage(active.items)}</div>`;
   const list = app.querySelector("#doaList");
   let shown = active.items;
   app.querySelector("#doaSearch").addEventListener("input", (e) => {
     const q = e.target.value.toLowerCase().trim();
     shown = (q ? all : active.items).filter((d) => !q || [d.title, d.latin, d.arti, d.when].join(" ").toLowerCase().includes(q));
-    list.innerHTML = shown.length ? shown.map(doaCard).join("") : emptyBox("🔎", "Doa tidak ditemukan.");
+    list.innerHTML = shown.length ? (q ? `<div class="masonry">${shown.map(doaCard).join("")}</div>` : byStage(shown)) : emptyBox("🔎", "Doa tidak ditemukan.");
   });
   app.querySelector("#readerBtn").onclick = () => shown.length ? openReader(shown, 0) : toast("Tidak ada doa untuk dibaca", "err");
+}
+
+/** Kelompokkan doa per tahap (bila punya section) */
+function byStage(items) {
+  if (!items.some((d) => d.section)) return `<div class="masonry">${items.map(doaCard).join("")}</div>`;
+  const groups = [];
+  items.forEach((d) => { const g = groups[groups.length - 1]; if (g && g.name === (d.section || "")) g.items.push(d); else groups.push({ name: d.section || "", items: [d] }); });
+  return groups.map((g) => `${g.name ? `<h3 class="stage-title">${esc(g.name)}</h3>` : ""}<div class="masonry">${g.items.map(doaCard).join("")}</div>`).join("");
 }
 
 /* ---------- Mode baca satu per satu (ramah lansia) ---------- */

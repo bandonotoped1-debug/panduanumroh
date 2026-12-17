@@ -659,3 +659,253 @@ CONTENT.bawaan = {
     ]
   }
 };
+
+/* =====================================================================
+   DOA PER TAHAP PERJALANAN UMROH (urut dari rumah sampai pulang)
+   Hanya doa yang shahih/hasan beserta rujukannya. Tidak ada doa khusus
+   per putaran tawaf/sa'i. Atsar sahabat diberi keterangan jelas.
+   ===================================================================== */
+const DOA_TAMBAHAN = {
+  "keluar-rumah": {
+    title: "Doa Keluar Rumah",
+    when: "Saat melangkah keluar rumah untuk berangkat",
+    ar: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+    latin: "Bismillāh, tawakkaltu ‘alallāh, wa lā ḥaula wa lā quwwata illā billāh.",
+    arti: "Dengan nama Allah, aku bertawakal kepada Allah. Tidak ada daya dan kekuatan kecuali dengan pertolongan Allah.",
+    source: "HR. Abu Dawud no. 5095 & At-Tirmidzi no. 3426, dari Anas bin Malik (shahih)"
+  },
+  "pamit": {
+    title: "Pamit kepada Keluarga (diucapkan yang berangkat)",
+    when: "Saat berpamitan kepada keluarga/kerabat yang ditinggal",
+    ar: "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ",
+    latin: "Astaudi‘ukumullāhal-ladzī lā taḍī‘u wadā’i‘uh.",
+    arti: "Aku titipkan kalian kepada Allah, yang tidak akan menyia-nyiakan titipan-Nya.",
+    source: "HR. Ibnu Majah no. 2825 & Ahmad 2/403, dari Abu Hurairah (shahih menurut Al-Albani)"
+  },
+  "doa-keluarga": {
+    title: "Doa Keluarga untuk Jamaah yang Berangkat",
+    when: "Diucapkan keluarga/kerabat yang mengantar",
+    ar: "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ. زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الْخَيْرَ حَيْثُمَا كُنْتَ",
+    latin: "Astaudi‘ullāha dīnaka, wa amānataka, wa khawātīma ‘amalik. Zawwadakallāhut-taqwā, wa ghafara dzanbaka, wa yassara lakal-khaira ḥaitsumā kunta.",
+    arti: "Aku titipkan kepada Allah agamamu, amanahmu, dan penutup amalmu. Semoga Allah membekalimu dengan takwa, mengampuni dosamu, dan memudahkan kebaikan bagimu di mana pun engkau berada.",
+    source: "HR. Abu Dawud no. 2600 & At-Tirmidzi no. 3443, dari Ibnu Umar (shahih); HR. At-Tirmidzi no. 3444, dari Anas (hasan)"
+  },
+  "naik-turun": {
+    title: "Takbir Saat Menanjak, Tasbih Saat Menurun",
+    when: "Sepanjang perjalanan: jalan naik/pesawat naik → takbir; jalan turun/pesawat turun → tasbih",
+    ar: "اللَّهُ أَكْبَرُ ... سُبْحَانَ اللَّهِ",
+    latin: "Allāhu akbar (saat naik) ... Subḥānallāh (saat turun).",
+    arti: "Allah Maha Besar ... Maha Suci Allah.",
+    note: "Jabir berkata: «Kami bila menanjak bertakbir, dan bila menurun bertasbih.»",
+    source: "HR. Al-Bukhari no. 2993, dari Jabir bin Abdillah"
+  },
+  "masuk-kota": {
+    title: "Doa Memasuki Kota (Madinah, Makkah, dll.)",
+    when: "Saat melihat/akan memasuki kota atau kampung tujuan",
+    ar: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الْأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّيَاطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ وَخَيْرَ أَهْلِهَا وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ أَهْلِهَا وَشَرِّ مَا فِيهَا",
+    latin: "Allāhumma rabbas-samāwātis-sab‘i wa mā aẓlalna, wa rabbal-araḍīnas-sab‘i wa mā aqlalna, wa rabbasy-syayāṭīni wa mā aḍlalna, wa rabbar-riyāḥi wa mā dzaraina. As’aluka khaira hādzihil-qaryati wa khaira ahlihā wa khaira mā fīhā, wa a‘ūdzu bika min syarrihā wa syarri ahlihā wa syarri mā fīhā.",
+    arti: "Ya Allah, Rabb tujuh langit dan apa yang dinaunginya, Rabb tujuh bumi dan apa yang dipikulnya, Rabb para setan dan siapa yang mereka sesatkan, Rabb angin dan apa yang diterbangkannya. Aku memohon kepada-Mu kebaikan kota ini, kebaikan penduduknya, dan kebaikan apa yang ada di dalamnya. Aku berlindung kepada-Mu dari keburukannya, keburukan penduduknya, dan keburukan apa yang ada di dalamnya.",
+    source: "HR. An-Nasa'i dalam 'Amalul Yaum wal Lailah no. 544 & Ibnu Hibban no. 2709, dari Shuhaib (dinilai hasan oleh Ibnu Hajar & Al-Albani)"
+  },
+  "shalat-tawaf": {
+    title: "Shalat 2 Rakaat Setelah Tawaf",
+    when: "Setelah tawaf, di belakang Maqam Ibrahim bila mudah (atau di mana saja di Masjidil Haram)",
+    ar: "قُلْ يَا أَيُّهَا الْكَافِرُونَ ... — قُلْ هُوَ اللَّهُ أَحَدٌ ...",
+    latin: "Rakaat 1: Al-Fātiḥah + Qul yā ayyuhal-kāfirūn. Rakaat 2: Al-Fātiḥah + Qul huwallāhu aḥad.",
+    arti: "Membaca surat Al-Kafirun pada rakaat pertama dan surat Al-Ikhlas pada rakaat kedua.",
+    note: "Tidak ada doa khusus yang shahih setelah shalat ini. Boleh berdoa dengan doa kebaikan apa saja, lalu menuju Zamzam.",
+    source: "HR. Muslim no. 1218, dari Jabir bin Abdillah (sifat umroh/haji Nabi ﷺ)"
+  },
+  "tahallul": {
+    title: "Tahallul: Mencukur atau Memendekkan Rambut",
+    when: "Setelah sa'i selesai di Marwah. Laki-laki mencukur gundul (lebih utama) atau memendekkan; wanita memotong ujung rambut kira-kira seruas jari",
+    ar: "اللَّهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ ... وَلِلْمُقَصِّرِينَ",
+    latin: "Allāhummaghfir lil-muḥalliqīn ... wa lil-muqaṣṣirīn.",
+    arti: "Ya Allah, ampunilah orang-orang yang mencukur rambutnya ... dan juga orang-orang yang memendekkannya.",
+    note: "Ini doa Nabi ﷺ untuk jamaah (beliau mengulang untuk yang mencukur 3 kali, lalu untuk yang memendekkan). Tidak ada lafaz doa khusus yang wajib dibaca saat mencukur. Dengan tahallul, selesailah umroh dan larangan ihram pun berakhir.",
+    source: "HR. Al-Bukhari no. 1728 & Muslim no. 1302, dari Abu Hurairah"
+  },
+  "salam-nabi": {
+    title: "Salam kepada Nabi ﷺ, Abu Bakar & Umar",
+    when: "Di Masjid Nabawi, saat melewati makam Nabi ﷺ dengan tenang dan suara pelan",
+    ar: "السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ، السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ، السَّلَامُ عَلَيْكَ يَا عُمَرُ",
+    latin: "Assalāmu ‘alaika yā Rasūlallāh. Assalāmu ‘alaika yā Abā Bakr. Assalāmu ‘alaika yā ‘Umar.",
+    arti: "Semoga keselamatan tercurah kepadamu wahai Rasulullah. Semoga keselamatan tercurah kepadamu wahai Abu Bakar. Semoga keselamatan tercurah kepadamu wahai Umar.",
+    note: "Ini adalah amalan sahabat Ibnu Umar (beliau mengucapkan «yā abatāh», wahai ayahku, untuk Umar). Berdoa tetap menghadap kiblat, bukan menghadap makam. Perbanyak shalawat kepada Nabi ﷺ.",
+    source: "Atsar Ibnu Umar – HR. Malik dalam Al-Muwaththa' no. 456 & Al-Baihaqi 5/245 (shahih)"
+  },
+  "ziarah-kubur": {
+    title: "Doa Ziarah Kubur (Baqi' & Syuhada Uhud)",
+    when: "Saat memasuki/melewati pemakaman Baqi', makam syuhada Uhud, atau Ma'la",
+    ar: "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
+    latin: "Assalāmu ‘alaikum ahlad-diyāri minal-mu’minīna wal-muslimīn, wa innā in syā’allāhu bikum lalāḥiqūn, as’alullāha lanā wa lakumul-‘āfiyah.",
+    arti: "Semoga keselamatan tercurah kepada kalian, wahai penghuni kubur dari kalangan mukminin dan muslimin. Sesungguhnya kami, insya Allah, akan menyusul kalian. Aku memohon kepada Allah keselamatan bagi kami dan bagi kalian.",
+    note: "Ziarah kubur untuk mendoakan mayit dan mengingat akhirat. Tidak meminta kepada penghuni kubur, tidak mengusap atau mengambil tanahnya.",
+    source: "HR. Muslim no. 975, dari Buraidah; lafaz semisal dari Aisyah untuk Baqi': HR. Muslim no. 974"
+  },
+  "pulang": {
+    title: "Doa Pulang dari Safar",
+    when: "Saat perjalanan pulang (setelah doa safar) dan ketika mendekati kampung halaman",
+    ar: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ تَائِبُونَ عَابِدُونَ سَاجِدُونَ لِرَبِّنَا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+    latin: "Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ‘alā kulli syai’in qadīr. Āyibūna tā’ibūna ‘ābidūna sājidūna lirabbinā ḥāmidūn. Ṣadaqallāhu wa‘dah, wa naṣara ‘abdah, wa hazamal-aḥzāba waḥdah.",
+    arti: "Tidak ada sesembahan yang benar selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Maha Kuasa atas segala sesuatu. Kami kembali, bertaubat, beribadah, bersujud, dan memuji Rabb kami. Allah telah menepati janji-Nya, menolong hamba-Nya, dan mengalahkan golongan-golongan musuh sendirian.",
+    note: "Nabi ﷺ bertakbir 3 kali di setiap tanjakan, lalu membaca zikir ini. Sesampai di kota, beliau memulai dengan shalat 2 rakaat di masjid (HR. Al-Bukhari no. 3088).",
+    source: "HR. Al-Bukhari no. 1797 & Muslim no. 1344, dari Ibnu Umar"
+  }
+};
+
+/* Urutan tampil & nama tahap */
+const TAHAP_DOA = [
+  ["1. Berangkat dari Rumah", ["keluar-rumah", "pamit", "doa-keluarga", "safar", "naik-turun", "singgah", "masuk-kota"]],
+  ["2. Miqat & Ihram", ["niat", "isytirath", "talbiyah"]],
+  ["3. Masuk Masjidil Haram", ["masuk-masjid", "lihat-kabah"]],
+  ["4. Tawaf", ["hajar-aswad", "rukun-yamani"]],
+  ["5. Setelah Tawaf", ["maqam", "shalat-tawaf", "zamzam"]],
+  ["6. Sa'i", ["mendekati-shafa", "shafa-marwah", "lampu-hijau"]],
+  ["7. Tahallul (Selesai Umroh)", ["tahallul", "keluar-masjid"]],
+  ["8. Di Madinah", ["salam-nabi", "ziarah-kubur"]],
+  ["9. Pulang ke Tanah Air", ["pulang"]]
+];
+{
+  const byId = new Map(CONTENT.doaUmroh.map((d) => [d.id, d]));
+  Object.entries(DOA_TAMBAHAN).forEach(([id, d]) => byId.set(id, { id, ...d }));
+  const ordered = [];
+  TAHAP_DOA.forEach(([section, ids]) => ids.forEach((id) => { const d = byId.get(id); if (d) { ordered.push({ ...d, section }); byId.delete(id); } }));
+  byId.forEach((d) => ordered.push({ ...d, section: "Lainnya" }));
+  CONTENT.doaUmroh = ordered;
+}
+
+/* =====================================================================
+   DESTINASI TAMBAHAN (Makkah, Madinah, Jeddah, Thaif)
+   ===================================================================== */
+CONTENT.tempat.Makkah.push(
+  {
+    name: "Masjid Ji'ranah", icon: "🕌", lat: 21.567, lng: 39.950,
+    history: "Terletak sekitar 25 km di timur laut Masjidil Haram. Setelah Perang Hunain (8 H), Nabi ﷺ membagikan harta rampasan perang di Ji'ranah, lalu berihram umroh dari sini pada malam hari dan kembali sebelum subuh.",
+    virtue: "Menjadi tempat ihram bagi yang sudah berada di Makkah dan ingin umroh lagi (keluar ke tanah halal), selain Tan'im.",
+    dalil: "HR. Al-Bukhari no. 1778 & Muslim no. 1253, dari Anas (empat umroh Nabi ﷺ, salah satunya dari Ji'ranah)"
+  },
+  {
+    name: "Pemakaman Ma'la (Jannatul Mu'alla)", icon: "🪦", lat: 21.4349, lng: 39.8303,
+    history: "Pemakaman tertua di Makkah, sekitar 1 km di utara Masjidil Haram. Di sini dimakamkan istri tercinta Nabi ﷺ, Khadijah binti Khuwailid, yang wafat sebelum hijrah pada tahun duka cita.",
+    virtue: "Boleh diziarahi untuk mendoakan kaum muslimin yang dimakamkan dan mengingat akhirat. Khadijah adalah wanita yang mendapat salam dari Allah melalui Jibril.",
+    dalil: "HR. Al-Bukhari no. 3820 & Muslim no. 2432 (keutamaan Khadijah); doa ziarah kubur: HR. Muslim no. 975"
+  },
+  {
+    name: "Masjid Jin", icon: "🕌", lat: 21.4334, lng: 39.8289,
+    history: "Berdekatan dengan pemakaman Ma'la. Menurut sejarah, di sekitar lokasi ini serombongan jin mendengarkan bacaan Al-Qur'an Nabi ﷺ lalu beriman. Peristiwanya diabadikan dalam Al-Qur'an.",
+    virtue: "Ziarah sejarah. Tidak ada shalat atau doa khusus di masjid ini selain amalan masjid pada umumnya.",
+    dalil: "QS. Al-Jinn: 1–2; QS. Al-Ahqaf: 29–31; HR. Muslim no. 450, dari Ibnu Mas'ud"
+  },
+  {
+    name: "Masjid Al-Bai'ah (Aqabah)", icon: "🤝", lat: 21.4247, lng: 39.8675,
+    history: "Dibangun pada masa Khalifah Abu Ja'far Al-Manshur (144 H) di dekat Jumrah Aqabah, Mina, untuk menandai tempat Bai'at Aqabah pertama dan kedua, ketika kaum Anshar dari Yatsrib (Madinah) berjanji setia kepada Nabi ﷺ. Peristiwa ini membuka jalan hijrah ke Madinah.",
+    virtue: "Ziarah sejarah. Pelajaran tentang kesetiaan kaum Anshar membela Islam.",
+    dalil: "HR. Al-Bukhari no. 3892 & Muslim no. 1709, dari Ubadah bin Ash-Shamit (bai'at Anshar)"
+  },
+  {
+    name: "Masjid Al-Khaif (Mina)", icon: "🕌", lat: 21.4151, lng: 39.8760,
+    history: "Masjid utama di Mina, di kaki bukit selatan lembah Mina. Jamaah haji shalat di sini pada hari-hari tasyriq, mengikuti Nabi ﷺ yang bermalam dan shalat di Mina saat haji wada'.",
+    virtue: "Bagi jamaah umroh hanya ziarah sejarah; di luar musim haji masjid ini sering ditutup.",
+    dalil: "HR. Al-Bukhari no. 1082 & Muslim no. 694 (Nabi ﷺ shalat di Mina); QS. Al-Baqarah: 203"
+  },
+  {
+    name: "Masjid Al-Masy'aril Haram (Muzdalifah)", icon: "🌙", lat: 21.3861, lng: 39.9122,
+    history: "Berdiri di Muzdalifah, di tempat Nabi ﷺ berdzikir dan berdoa menghadap kiblat setelah shalat subuh pada pagi hari Nahr saat haji wada'.",
+    virtue: "Bagian dari manasik haji. Bagi jamaah umroh hanya ziarah sejarah.",
+    dalil: "QS. Al-Baqarah: 198; HR. Muslim no. 1218, dari Jabir"
+  },
+  {
+    name: "Masjid Namirah (Arafah)", icon: "🕌", lat: 21.3530, lng: 39.9666,
+    history: "Terletak di batas Padang Arafah. Saat haji wada', Nabi ﷺ singgah di Namirah, lalu berkhutbah di lembah 'Uranah dan menjamak shalat Zhuhur dan Ashar sebelum wukuf.",
+    virtue: "Tempat khutbah Arafah setiap musim haji. Bagi jamaah umroh hanya ziarah sejarah.",
+    dalil: "HR. Muslim no. 1218, dari Jabir bin Abdillah"
+  }
+);
+
+CONTENT.tempat.Madinah.push(
+  {
+    name: "Masjid Al-Ghamamah", icon: "☁️", lat: 24.4658, lng: 39.6070,
+    history: "Sekitar 500 m di barat daya Masjid Nabawi. Dahulu merupakan mushalla (lapangan) tempat Nabi ﷺ melaksanakan shalat Id dan shalat istisqa' (minta hujan). Nama Ghamamah (awan) dikaitkan dengan riwayat sejarah tentang awan yang menaungi, namun tidak bersumber dari hadits yang shahih.",
+    virtue: "Ziarah sejarah. Tidak ada shalat atau doa khusus di masjid ini.",
+    dalil: "HR. Al-Bukhari no. 956, dari Abu Sa'id (Nabi ﷺ shalat Id di mushalla); HR. Al-Bukhari no. 1012 (shalat istisqa')"
+  },
+  {
+    name: "Masjid Al-Ijabah (Bani Mu'awiyah)", icon: "🤲", lat: 24.4720, lng: 39.6184,
+    history: "Terletak sekitar 1 km di timur laut Masjid Nabawi, di perkampungan Bani Mu'awiyah. Nabi ﷺ pernah shalat 2 rakaat di sini dan berdoa lama. Beliau memohon tiga hal: dua dikabulkan (umatnya tidak dibinasakan dengan paceklik dan tenggelam) dan satu tidak (agar tidak terjadi perselisihan di antara mereka).",
+    virtue: "Ziarah sejarah dan pelajaran tentang bahaya perpecahan umat. Tidak ada tuntunan doa khusus di masjid ini.",
+    dalil: "HR. Muslim no. 2890, dari Sa'ad bin Abi Waqqash"
+  },
+  {
+    name: "Masjid Jum'ah", icon: "🕌", lat: 24.4455, lng: 39.6153,
+    history: "Terletak sekitar 1 km di utara Masjid Quba, di lembah Ranuna perkampungan Bani Salim bin 'Auf. Dalam perjalanan hijrah dari Quba ke Madinah, Nabi ﷺ melaksanakan shalat Jum'at pertama beliau di tempat ini bersama sekitar 100 orang.",
+    virtue: "Ziarah sejarah: shalat Jum'at pertama yang dipimpin Nabi ﷺ.",
+    dalil: "Sirah Ibnu Hisyam 1/494 (riwayat Ibnu Ishaq); Zadul Ma'ad 1/361"
+  },
+  {
+    name: "Sumur Utsman (Bi'r Rumah)", icon: "💧", lat: 24.4929, lng: 39.5775,
+    history: "Sumur di lembah Al-Aqiq, sekitar 6 km di barat laut Masjid Nabawi. Dahulu milik seorang Yahudi yang menjual airnya. Utsman bin Affan membelinya lalu mewakafkannya untuk kaum muslimin. Hingga kini kebun di sekitarnya masih dikelola sebagai wakaf atas nama Utsman.",
+    virtue: "Pelajaran tentang wakaf dan sedekah jariyah. Nabi ﷺ menjanjikan surga bagi yang membeli sumur Rumah.",
+    dalil: "HR. Al-Bukhari (mu'allaq, Kitab Al-Musaqat & no. 2778); HR. At-Tirmidzi no. 3703, dari Utsman (hasan)"
+  },
+  {
+    name: "Kebun & Pasar Kurma", icon: "🌴", lat: 24.4436, lng: 39.6167,
+    history: "Madinah sejak dahulu terkenal dengan kebun kurmanya. Di sekitar Quba dan di dekat Masjid Nabawi terdapat kebun dan pasar kurma tempat jamaah membeli oleh-oleh, termasuk kurma 'ajwah khas Madinah.",
+    virtue: "Bukan tempat ibadah. Nabi ﷺ bersabda tentang keutamaan kurma 'ajwah Madinah yang dimakan pagi hari.",
+    dalil: "HR. Al-Bukhari no. 5445 & Muslim no. 2047, dari Sa'ad bin Abi Waqqash (7 butir kurma 'ajwah)"
+  }
+);
+
+CONTENT.tempat.Jeddah = [
+  {
+    name: "Bandara King Abdulaziz (KAIA)", icon: "✈️", lat: 21.6796, lng: 39.1565,
+    history: "Gerbang utama jamaah umroh dari Indonesia. Terminal Haji & Umroh melayani kedatangan khusus jamaah sebelum melanjutkan perjalanan ke Makkah (±80 km) atau Madinah (±420 km, juga dengan kereta cepat Haramain).",
+    virtue: "Penting: pesawat dari Indonesia melewati miqat (Yalamlam/Qarnul Manazil) sebelum mendarat di Jeddah. Siapkan pakaian ihram sejak di pesawat dan ikuti arahan pembimbing tentang waktu niat.",
+    dalil: "Ketentuan miqat: HR. Al-Bukhari no. 1524 & Muslim no. 1181, dari Ibnu Abbas"
+  },
+  {
+    name: "Masjid Ar-Rahmah (Masjid Terapung)", icon: "🌊", lat: 21.6486, lng: 39.1008,
+    history: "Dibangun tahun 1985 di tepi Laut Merah (Corniche Jeddah) dengan tiang-tiang di atas air, sehingga saat air pasang tampak seperti terapung. Menjadi salah satu tujuan city tour jamaah.",
+    virtue: "Ziarah wisata. Tidak ada keutamaan atau ibadah khusus di masjid ini selain amalan masjid pada umumnya.",
+    dalil: "—"
+  },
+  {
+    name: "Kota Tua Jeddah (Al-Balad)", icon: "🏘️", lat: 21.4830, lng: 39.1830,
+    history: "Kawasan bersejarah Jeddah yang dibangun sejak abad ke-7 sebagai pelabuhan jamaah menuju Makkah. Pada masa Khalifah Utsman bin Affan (26 H), Jeddah dijadikan pelabuhan resmi Makkah. Rumah-rumah batu karang dengan jendela kayu (rawasyin) menjadi ciri khasnya. Ditetapkan UNESCO sebagai Warisan Dunia pada 2014.",
+    virtue: "Ziarah wisata dan sejarah perjalanan jamaah haji dari masa ke masa.",
+    dalil: "Sejarah: Tarikh Jeddah; UNESCO World Heritage no. 1361"
+  },
+  {
+    name: "Corniche Jeddah", icon: "🌅", lat: 21.5800, lng: 39.1050,
+    history: "Kawasan pantai sepanjang ±30 km di tepi Laut Merah dengan taman, tempat duduk, dan air mancur raja Fahd. Sering menjadi tempat singgah sore jamaah sebelum kembali ke tanah air.",
+    virtue: "Tempat rekreasi. Tetap jaga adab berpakaian dan waktu shalat.",
+    dalil: "—"
+  }
+];
+
+CONTENT.tempat.Thaif = [
+  {
+    name: "Miqat Qarnul Manazil (As-Sail Al-Kabir)", icon: "🕌", lat: 21.6264, lng: 40.4153,
+    history: "Miqat penduduk Najd dan yang melewatinya, ditetapkan langsung oleh Nabi ﷺ. Kini terdapat masjid miqat besar di As-Sail Al-Kabir, sekitar 50 km di utara Thaif dan 80 km dari Makkah. Jamaah yang menginap di Thaif lalu umroh berihram dari sini.",
+    virtue: "Wajib berihram dari miqat ini bagi yang melewatinya dengan niat umroh.",
+    dalil: "HR. Al-Bukhari no. 1524 & Muslim no. 1181, dari Ibnu Abbas"
+  },
+  {
+    name: "Masjid Abdullah bin Abbas", icon: "🕌", lat: 21.2667, lng: 40.4167,
+    history: "Masjid utama di pusat kota lama Thaif. Di sampingnya dimakamkan sahabat dan sepupu Nabi ﷺ, Abdullah bin Abbas, ahli tafsir umat ini, yang wafat di Thaif tahun 68 H.",
+    virtue: "Ziarah sejarah. Ibnu Abbas didoakan Nabi ﷺ agar dipahamkan agama dan diajarkan tafsir.",
+    dalil: "HR. Al-Bukhari no. 143 & Muslim no. 2477 (doa Nabi ﷺ untuk Ibnu Abbas)"
+  },
+  {
+    name: "Masjid Addas", icon: "🍇", lat: 21.2577, lng: 40.3909,
+    history: "Terletak di Al-Mathnah, di lokasi kebun milik 'Utbah dan Syaibah bin Rabi'ah. Setelah ditolak dan dilempari penduduk Thaif (10 kenabian), Nabi ﷺ berteduh di kebun ini. Pelayan mereka, Addas, seorang Nasrani dari Ninawa, memberi beliau anggur lalu masuk Islam.",
+    virtue: "Pelajaran kesabaran dakwah. Ketika malaikat penjaga gunung menawarkan untuk menimpakan dua gunung kepada penduduk Thaif, Nabi ﷺ justru berharap keturunan mereka kelak menyembah Allah.",
+    dalil: "HR. Al-Bukhari no. 3231 & Muslim no. 1795, dari Aisyah; kisah Addas: Sirah Ibnu Hisyam 1/421"
+  },
+  {
+    name: "Bukit & Kebun Thaif", icon: "⛰️", lat: 21.2703, lng: 40.4158,
+    history: "Thaif berada di dataran tinggi Pegunungan Sarawat (±1.800 m), berhawa sejuk, terkenal dengan kebun mawar, anggur, dan buah-buahan. Pada tahun 8 H, Nabi ﷺ mengepung benteng Thaif setelah Perang Hunain; setahun kemudian penduduknya (Bani Tsaqif) datang ke Madinah dan masuk Islam.",
+    virtue: "Ziarah wisata dan sejarah. Tidak ada ibadah khusus.",
+    dalil: "HR. Al-Bukhari no. 4325 & Muslim no. 1778 (pengepungan Thaif)"
+  }
+];

@@ -280,3 +280,11 @@ details.card.more-box > summary { border: 0; background: var(--primary-soft); ma
 .reader-nav .btn { min-height: 58px; font-size: 1.05rem; }
 .rd-pos { font-weight: 800; color: var(--muted); }
 @media (min-width: 768px) { .quick-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Tab 4 kota (tempat & peta) — 2×2 di layar kecil */
+.seg-4 { flex-wrap: wrap; }
+@media (max-width: 520px) { .seg-4 .seg-btn { flex: 1 1 calc(50% - 4px); } }
+
+/* Judul tahap pada daftar doa umroh */
+.stage-title { margin: 1.4rem 0 .6rem; padding: .55rem .9rem; border-left: 5px solid var(--gold, #D5A43B); background: #FBF6EA; border-radius: 10px; font-size: 1.15rem; color: var(--primary, #087A4B); }
+.stage-title:first-child { margin-top: .4rem; }
