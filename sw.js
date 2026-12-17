@@ -5,7 +5,7 @@
    - Gambar dari Supabase Storage: stale-while-revalidate (hemat kuota)
    - Permintaan API Supabase (REST/Auth) TIDAK di-cache di sini (aplikasi
      sudah punya cache ringan di localStorage). */
-const VERSION = "v1.0.0";
+const VERSION = "v1.1.0";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
 const IMAGES = `images-${VERSION}`;

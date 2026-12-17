@@ -15,6 +15,7 @@ Aplikasi web panduan umroh sesuai **Al-Qur'an dan hadits Nabi Muhammad ﷺ**. Ta
 | Zikir & Doa | Doa umroh berurutan, zikir umum, doa pilihan. Arab berharakat lengkap, latin, arti, dan sumber hadits/ayat. Ada pencarian |
 | Amalan Umroh | Amalan yang dianjurkan sesuai hadits Nabi ﷺ beserta dalilnya |
 | Larangan Ihram | Larangan bagi laki-laki, wanita, keduanya, di Tanah Haram, beserta yang dibolehkan |
+| Peta Interaktif | Peta Makkah & Madinah (Leaflet + OpenStreetMap, dimuat hanya saat dibuka): penanda tempat penting, hotel rombongan, pin darurat, tombol lokasi saya, rute Google Maps |
 | Tempat Bersejarah | Tempat penting di Makkah & Madinah: sejarah, keutamaan, dalil, tombol peta & rute |
 | Barang Bawaan | Checklist perlengkapan yang perlu dibawa (Laki-laki / Wanita) dengan jumlah, centang tersimpan di HP, dan progres |
 | Hitung Tawaf & Sa'i | Tombol besar, cincin progres, arah Shafa ↔ Marwah, batal 1, reset dengan konfirmasi, getar, doa terkait. Tersimpan di localStorage |
@@ -53,6 +54,7 @@ umroh-app/
 ├── sql/
 │   └── schema.sql          ← Skrip lengkap: tabel, RLS, storage bucket & policy
 ├── icons/                  ← Ikon PWA 192/512/maskable
+├── vendor/leaflet/         ← Pustaka peta Leaflet 1.9.4 (BSD-2)
 ├── manifest.webmanifest    ← Manifest PWA
 ├── sw.js                   ← Service worker (offline & cache ringan)
 ├── vercel.json             ← Header untuk hosting Vercel

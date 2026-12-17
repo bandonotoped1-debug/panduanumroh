@@ -114,6 +114,7 @@
       ["#/paket", "🧳", "Paket Umroh", "Pesan via WhatsApp"],
       ["#/bawaan", "✅", "Barang Bawaan", "Checklist laki-laki & wanita"],
       ["#/perlengkapan", "🎒", "Toko Perlengkapan", "Ihram, mukena, dll."],
+      ["#/peta", "🧭", "Peta Interaktif", "Makkah & Madinah"],
       ["#/tempat", "🗺️", "Tempat Bersejarah", "Makkah & Madinah"],
       ["#/buku", "📘", "Buku Panduan", "Baca / unduh PDF"]
     ];
@@ -300,15 +301,147 @@
     document.getElementById("bwReset").onclick = () => confirmSheet("Hapus semua centang?", `Checklist ${g} akan dikosongkan kembali.`, "Ya, Hapus", () => { localStorage.removeItem(key); draw(); toast("Checklist dikosongkan", "ok"); });
   };
 
+  /* ---------------- PETA INTERAKTIF (Leaflet, dimuat hanya saat dibuka) ---------------- */
+  let leafletPromise = null;
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise((resolve, reject) => {
+      const css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = "vendor/leaflet/leaflet.css";
+      document.head.appendChild(css);
+      const js = document.createElement("script");
+      js.src = "vendor/leaflet/leaflet.js";
+      js.onload = () => resolve(window.L);
+      js.onerror = () => { leafletPromise = null; reject(new Error("Gagal memuat peta")); };
+      document.head.appendChild(js);
+    });
+    return leafletPromise;
+  }
+  const CITY_VIEW = { Makkah: [[21.4225, 39.8262], 14], Madinah: [[24.4672, 39.6111], 14] };
+  const CITY_RADIUS_KM = 40;
+  const distKm = (a, b) => {
+    const R = 6371, dLat = ((b[0] - a[0]) * Math.PI) / 180, dLng = ((b[1] - a[1]) * Math.PI) / 180;
+    const x = Math.sin(dLat / 2) ** 2 + Math.cos((a[0] * Math.PI) / 180) * Math.cos((b[0] * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(x));
+  };
+  let activeMap = null;
+
+  pages.peta = (sub) => {
+    const cities = Object.keys(CITY_VIEW);
+    const city = cities.includes(sub) ? sub : cities[0];
+    const layersOn = { tempat: true, hotel: true, pin: true };
+    app.innerHTML = `${pageHead("Peta Interaktif")}
+      <div class="chips">${cities.map((c) => `<a class="chip ${c === city ? "active" : ""}" href="#/peta/${c}">${c === "Madinah" ? "🕌" : "🕋"} ${c}</a>`).join("")}</div>
+      <div class="map-wrap">
+        <div id="map" class="map-big" role="application" aria-label="Peta ${city}"><div class="empty" style="padding-top:35%"><div class="ico">🧭</div><p>Memuat peta…</p></div></div>
+        <button class="map-fab" id="locBtn" aria-label="Tampilkan lokasi saya">📍</button>
+      </div>
+      <div class="chips" style="margin-top:.7rem">
+        <button class="chip active" data-layer="tempat">🏛️ Tempat penting</button>
+        <button class="chip active" data-layer="hotel">🏨 Hotel</button>
+        <button class="chip active" data-layer="pin">📌 Pin saya</button>
+      </div>
+      <p class="small muted" style="margin:0 0 .6rem">Ketuk penanda untuk melihat keterangan, rute, dan sejarahnya. Cubit/geser untuk memperbesar peta.</p>
+      <div class="card" id="mapList"></div>`;
+
+    const listEl = document.getElementById("mapList");
+    loadLeaflet().then((L) => {
+      if (!document.getElementById("map")) return;
+      const mapEl = document.getElementById("map");
+      mapEl.innerHTML = "";
+      if (activeMap) { try { activeMap.remove(); } catch {} }
+      const map = (activeMap = L.map(mapEl, { zoomControl: true, tap: true }).setView(CITY_VIEW[city][0], CITY_VIEW[city][1]));
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, subdomains: "abc", attribution: "&copy; OpenStreetMap"
+      }).addTo(map);
+
+      const icon = (emo, cls) => L.divIcon({ className: "emoji-pin " + (cls || ""), html: `<span><i>${emo}</i></span>`, iconSize: [38, 38], iconAnchor: [19, 36], popupAnchor: [0, -32] });
+      const groups = { tempat: L.layerGroup().addTo(map), hotel: L.layerGroup().addTo(map), pin: L.layerGroup().addTo(map) };
+      const rows = [];
+      const popup = (title, body, lat, lng, extra) => `<div class="map-pop"><b>${esc(title)}</b>${body ? `<p>${esc(body)}</p>` : ""}
+        <div class="map-pop-btns"><a class="btn sm" href="${esc(routeUrl(lat, lng))}" target="_blank" rel="noopener">🧭 Rute</a>${extra || ""}</div></div>`;
+      const add = (group, lat, lng, emo, cls, title, body, extra, label) => {
+        const m = L.marker([lat, lng], { icon: icon(emo, cls), title }).bindPopup(popup(title, body, lat, lng, extra), { maxWidth: 260 });
+        m.addTo(groups[group]);
+        rows.push({ group, m, emo, title, label });
+      };
+
+      C.tempat[city].forEach((t, i) =>
+        add("tempat", t.lat, t.lng, t.icon, "", t.name, t.history.length > 140 ? t.history.slice(0, 140).replace(/\s\S*$/, "") + "…" : t.history,
+          `<a class="btn sm outline" href="#/tempat/${city}" data-scroll="tempat-${i}">📖 Sejarah</a>`, "Tempat penting"));
+
+      const center = CITY_VIEW[city][0];
+      const hotels = (cache.get("t:hotels") || {}).v || [];
+      const drawHotels = (list) => {
+        groups.hotel.clearLayers();
+        for (let i = rows.length - 1; i >= 0; i--) if (rows[i].group === "hotel") rows.splice(i, 1);
+        (list || []).filter((h) => h.latitude != null && h.longitude != null && h.latitude !== "" && distKm(center, [Number(h.latitude), Number(h.longitude)]) < CITY_RADIUS_KM)
+          .forEach((h) => add("hotel", Number(h.latitude), Number(h.longitude), "🏨", "hotel", h.name, h.landmark || h.address || "", "", "Hotel rombongan"));
+        drawList();
+      };
+      loadPins().filter((p) => distKm(center, [p.lat, p.lng]) < CITY_RADIUS_KM)
+        .forEach((p) => add("pin", p.lat, p.lng, "📌", "pin", p.name, "Disimpan " + new Date(p.time).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }), "", "Pin saya"));
+
+      function drawList() {
+        const order = ["hotel", "pin", "tempat"];
+        const vis = rows.filter((r) => layersOn[r.group]).sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group));
+        listEl.innerHTML = vis.length ? vis.map((r, i) => `<button class="map-row" data-row="${rows.indexOf(r)}"><span class="mr-ico">${r.emo}</span><span class="mr-txt"><b>${esc(r.title)}</b><small>${esc(r.label)}</small></span><span>›</span></button>`).join("")
+          : `<p class="muted center">Tidak ada penanda.</p>`;
+        listEl.querySelectorAll("[data-row]").forEach((b) => (b.onclick = () => {
+          const r = rows[Number(b.dataset.row)];
+          map.setView(r.m.getLatLng(), Math.max(map.getZoom(), 16)); r.m.openPopup();
+          document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+        }));
+      }
+      drawHotels(hotels);
+      if (client) fetchTable("hotels").then((fresh) => { if (fresh && document.getElementById("map")) drawHotels(fresh); });
+
+      document.querySelectorAll("[data-layer]").forEach((b) => (b.onclick = () => {
+        const k = b.dataset.layer; layersOn[k] = !layersOn[k];
+        b.classList.toggle("active", layersOn[k]);
+        layersOn[k] ? groups[k].addTo(map) : map.removeLayer(groups[k]);
+        drawList();
+      }));
+
+      map.on("popupopen", (e) => {
+        const a = e.popup.getElement().querySelector("[data-scroll]");
+        if (a) a.onclick = () => sessionStorage.setItem("scrollTo", a.dataset.scroll);
+      });
+
+      let me = null;
+      document.getElementById("locBtn").onclick = () => {
+        if (!navigator.geolocation) return toast("HP tidak mendukung GPS", "err");
+        toast("Mencari lokasi Anda…");
+        navigator.geolocation.getCurrentPosition((pos) => {
+          const ll = [pos.coords.latitude, pos.coords.longitude];
+          if (me) map.removeLayer(me);
+          me = L.layerGroup([
+            L.circle(ll, { radius: pos.coords.accuracy, color: "#0b5d3b", weight: 1, fillOpacity: 0.12 }),
+            L.circleMarker(ll, { radius: 9, color: "#fff", weight: 3, fillColor: "#1a73e8", fillOpacity: 1 }).bindPopup("<b>Lokasi Anda</b>")
+          ]).addTo(map);
+          map.setView(ll, 17);
+        }, (err) => toast(err.code === 1 ? "Izin lokasi ditolak. Aktifkan di pengaturan HP." : "Gagal mengambil lokasi", "err"), { enableHighAccuracy: true, timeout: 15000 });
+      };
+      const pts = rows.map((r) => r.m.getLatLng());
+      if (pts.length > 1) map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 15 });
+      setTimeout(() => map.invalidateSize(), 200);
+    }).catch(() => {
+      const m = document.getElementById("map");
+      if (m) m.innerHTML = `<div class="empty"><div class="ico">📶</div><p>Peta belum dapat dimuat. Periksa koneksi internet.</p></div>`;
+    });
+  };
+
   /* ---------------- TEMPAT BERSEJARAH ---------------- */
   pages.tempat = (sub) => {
     const cities = Object.keys(C.tempat);
     const city = cities.includes(sub) ? sub : cities[0];
     app.innerHTML = `${pageHead("Tempat Penting & Sejarahnya")}
       <div class="chips">${cities.map((c) => `<a class="chip ${c === city ? "active" : ""}" href="#/tempat/${c}">${c === "Madinah" ? "🕌" : "🕋"} ${c}</a>`).join("")}</div>
+      <a class="btn block" href="#/peta/${city}" style="margin-bottom:.8rem">🧭 Buka Peta Interaktif ${city}</a>
       <div class="notice info">Ziarah ke tempat bersejarah untuk mengambil pelajaran. Ibadah khusus hanya dilakukan di tempat yang dituntunkan Al-Qur'an dan hadits Nabi ﷺ.</div>
-      ${C.tempat[city].map((t) => `
-        <article class="card">
+      ${C.tempat[city].map((t, i) => `
+        <article class="card" id="tempat-${i}">
           <div style="display:flex;gap:.6rem;align-items:center"><span style="font-size:2rem">${t.icon}</span><h3 style="margin:0">${esc(t.name)}</h3></div>
           <p style="margin:.6rem 0">${esc(t.history)}</p>
           <div class="catatan">✨ ${esc(t.virtue)}</div>
@@ -316,6 +449,8 @@
           <div class="btn-row"><a class="btn outline sm" href="https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lng}" target="_blank" rel="noopener">🗺️ Lihat di Peta</a>
           <a class="btn outline sm" href="${esc(routeUrl(t.lat, t.lng))}" target="_blank" rel="noopener">🧭 Rute</a></div>
         </article>`).join("")}`;
+    const target = sessionStorage.getItem("scrollTo");
+    if (target) { sessionStorage.removeItem("scrollTo"); setTimeout(() => { const el = document.getElementById(target); if (el) { el.scrollIntoView({ block: "start" }); el.style.outline = "3px solid var(--gold)"; } }, 50); }
   };
 
   function renderContact() {
@@ -838,13 +973,14 @@
   /* ------------------------------------------------------------------
      ROUTER
      ------------------------------------------------------------------ */
-  const NAV_MAP = { home: "home", tatacara: "home", doa: "doa", amalan: "home", larangan: "home", counter: "counter", paket: "paket", perlengkapan: "paket", hotel: "hotel", buku: "home", jadwal: "home", sholat: "home", tempat: "home", bawaan: "home" };
+  const NAV_MAP = { home: "home", tatacara: "home", doa: "doa", amalan: "home", larangan: "home", counter: "counter", paket: "paket", perlengkapan: "paket", hotel: "hotel", buku: "home", jadwal: "home", sholat: "home", tempat: "home", bawaan: "home", peta: "home" };
   function route() {
     const [, name = "", sub = ""] = (location.hash || "#/").split("/");
     const key = pages[name] ? name : "home";
     currentRoute = location.hash + "#" + Date.now();
     closeSheet();
     stopTimer();
+    if (activeMap) { try { activeMap.remove(); } catch {} activeMap = null; }
     app.innerHTML = "";
     pages[key](decodeURIComponent(sub));
     app.classList.remove("page"); void app.offsetWidth; app.classList.add("page");

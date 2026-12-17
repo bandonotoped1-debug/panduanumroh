@@ -294,3 +294,24 @@ main { max-width: 760px; margin: 0 auto; padding: 1rem .9rem calc(96px + env(saf
 .ci-name { flex: 1; font-weight: 600; }
 .ci-qty { flex: none; font-size: .88rem; font-weight: 700; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: .15rem .6rem; }
 .check-item.done .ci-name { text-decoration: line-through; color: var(--ink-2); }
+
+/* ---------- Peta interaktif ---------- */
+.map-wrap { position: relative; }
+.map-big { width: 100%; height: 62vh; min-height: 340px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--green-soft); z-index: 1; }
+.map-fab { position: absolute; right: 12px; bottom: 22px; z-index: 500; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--green); background: #fff; font-size: 1.4rem; cursor: pointer; }
+.emoji-pin { background: transparent; border: 0; }
+.emoji-pin span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #fff; border: 2.5px solid var(--green); }
+.emoji-pin.hotel span { border-color: var(--gold); }
+.emoji-pin.pin span { border-color: var(--danger); }
+.emoji-pin span { font-size: 18px; line-height: 1; }
+.emoji-pin i { transform: rotate(45deg); font-style: normal; display: block; }
+.map-pop b { font-size: 1rem; color: var(--green); }
+.map-pop p { margin: .35rem 0 .5rem; font-size: .88rem; line-height: 1.45; }
+.map-pop-btns { display: flex; gap: .4rem; flex-wrap: wrap; }
+.map-pop-btns .btn { min-height: 38px; padding: .3rem .7rem; font-size: .85rem; color: #fff; }
+.map-pop-btns .btn.outline { color: var(--green); }
+.map-row { display: flex; width: 100%; align-items: center; gap: .7rem; padding: .7rem .2rem; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; min-height: 56px; }
+.map-row:last-child { border-bottom: 0; }
+.mr-ico { font-size: 1.5rem; }
+.mr-txt { flex: 1; display: flex; flex-direction: column; }
+.mr-txt small { color: var(--ink-2); }
