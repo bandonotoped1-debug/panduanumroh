@@ -357,6 +357,18 @@ revoke all on function public.revoke_travel_access(text, text) from public, anon
 -- ---------------------------------------------------------------------
 -- HAK AKSES TABEL (lapisan tambahan di samping RLS)
 -- ---------------------------------------------------------------------
+-- Project Supabase baru tidak lagi otomatis memberi hak tabel ke anon/authenticated,
+-- jadi hak dasar diberikan eksplisit di sini. Baris yang boleh dilihat/diubah
+-- tetap dibatasi oleh RLS di bawah.
+grant usage on schema public to anon, authenticated;
+grant select on public.travels, public.travel_settings, public.umrah_packages, public.equipment_items,
+  public.hotels, public.itinerary, public.guide_books, public.guide_categories, public.guide_contents
+  to anon, authenticated;
+grant select on public.travel_members to authenticated;
+grant select, insert, update, delete on public.travel_settings, public.umrah_packages, public.equipment_items,
+  public.hotels, public.itinerary, public.guide_books, public.guide_categories, public.guide_contents, public.jamaah
+  to authenticated;
+
 revoke all on public.jamaah from anon;
 revoke insert, update, delete on public.travels from anon, authenticated;
 grant update (name) on public.travels to authenticated;          -- admin hanya boleh ubah nama
