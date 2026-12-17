@@ -31,7 +31,7 @@
   --arab: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: calc(16px * var(--fs)); -webkit-text-size-adjust: 100%; }
+html { font-size: calc(17px * var(--fs)); -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden; }
 body.no-scroll { overflow: hidden; }
 img { max-width: 100%; display: block; }
@@ -63,7 +63,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card-row { display: flex; gap: .8rem; align-items: flex-start; }
 
 /* ---------- Tombol ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .55rem 1rem; border-radius: 12px; border: 1.5px solid var(--primary); background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .08s, background .15s; text-align: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 50px; padding: .55rem 1rem; border-radius: 12px; border: 1.5px solid var(--primary); background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .08s, background .15s; text-align: center; }
 .btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
 .btn:active { transform: scale(.98); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
@@ -76,7 +76,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn.danger { background: #fff; color: var(--danger); border-color: #f1c4be; }
 .btn.danger:hover { background: var(--danger-soft); }
 .btn.danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
-.btn.sm { min-height: 38px; padding: .35rem .75rem; font-size: .9rem; border-radius: 10px; }
+.btn.sm { min-height: 44px; padding: .35rem .75rem; font-size: .9rem; border-radius: 10px; }
 .btn.block { display: flex; width: 100%; }
 .btn-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
 .btn-col { display: grid; gap: .55rem; margin-top: .6rem; }
@@ -92,10 +92,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .badges { display: flex; gap: .35rem; flex-wrap: wrap; margin: .3rem 0 .5rem; }
 .chips { display: flex; gap: .45rem; overflow-x: auto; padding: .1rem 0 .7rem; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chip { flex: none; min-height: 40px; display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .9rem; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--text); font-weight: 600; cursor: pointer; text-decoration: none; }
+.chip { flex: none; min-height: 48px; display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .9rem; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--text); font-weight: 600; cursor: pointer; text-decoration: none; }
 .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 .seg { display: flex; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px; margin-bottom: .9rem; gap: 4px; }
-.seg-btn { flex: 1; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; border-radius: 10px; text-decoration: none; color: var(--muted); font-weight: 700; border: 0; background: transparent; cursor: pointer; }
+.seg-btn { flex: 1; min-height: 52px; font-size: 1.02rem; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; border-radius: 10px; text-decoration: none; color: var(--muted); font-weight: 700; border: 0; background: transparent; cursor: pointer; }
 .seg-btn.active { background: var(--primary); color: #fff; }
 
 /* ---------- Notice / empty / skeleton ---------- */

@@ -2,7 +2,7 @@
    kategori tambahan dari travel, buku panduan PDF, dan checklist barang bawaan.
    Sumber: tabel guide_categories + guide_contents (global & milik travel).
    Bila database belum terhubung / belum berisi, memakai konten bawaan aplikasi. */
-import { esc, cache, store, toast, safeUrl, tglPendek, confirmSheet, openSheet, skeletonCards, emptyBox, errorBox, pageHead, doaCard } from "./utils.js";
+import { esc, cache, store, toast, safeUrl, tglPendek, confirmSheet, openSheet, closeSheet, skeletonCards, emptyBox, errorBox, pageHead, doaCard } from "./utils.js";
 import { ctx, loadInto } from "./data.js";
 import { CONTENT } from "./content-default.js";
 import { LABELS } from "./labels.js";
@@ -95,14 +95,53 @@ async function doa(app, sub) {
   app.querySelector("#doaWrap").innerHTML = `
     <div class="chips" role="tablist">${tabs.map((t) => `<a class="chip ${t === active ? "active" : ""}" role="tab" aria-selected="${t === active}" href="#/doa/${encodeURIComponent(t.key)}">${esc(t.name)}</a>`).join("")}</div>
     <div class="notice">Tidak ada doa khusus untuk setiap putaran tawaf maupun sa'i. Selain bacaan di tempat yang dicontohkan Nabi ﷺ, perbanyak zikir, doa, dan bacaan Al-Qur'an yang Anda hafal, dengan bahasa apa pun.</div>
-    <input type="search" class="search" id="doaSearch" placeholder="🔎 Cari doa (mis. talbiyah, zamzam, ampunan)…" aria-label="Cari doa">
+    <button class="btn gold block big-btn-soft" id="readerBtn">📖 Baca Satu per Satu (huruf besar)</button>
+    <input type="search" class="search" id="doaSearch" placeholder="🔎 Cari doa, mis. talbiyah, zamzam" aria-label="Cari doa">
     <div id="doaList" class="masonry">${active.items.map(doaCard).join("")}</div>`;
   const list = app.querySelector("#doaList");
+  let shown = active.items;
   app.querySelector("#doaSearch").addEventListener("input", (e) => {
     const q = e.target.value.toLowerCase().trim();
-    const res = (q ? all : active.items).filter((d) => !q || [d.title, d.latin, d.arti, d.when].join(" ").toLowerCase().includes(q));
-    list.innerHTML = res.length ? res.map(doaCard).join("") : emptyBox("🔎", "Doa tidak ditemukan.");
+    shown = (q ? all : active.items).filter((d) => !q || [d.title, d.latin, d.arti, d.when].join(" ").toLowerCase().includes(q));
+    list.innerHTML = shown.length ? shown.map(doaCard).join("") : emptyBox("🔎", "Doa tidak ditemukan.");
   });
+  app.querySelector("#readerBtn").onclick = () => shown.length ? openReader(shown, 0) : toast("Tidak ada doa untuk dibaca", "err");
+}
+
+/* ---------- Mode baca satu per satu (ramah lansia) ---------- */
+function openReader(items, start) {
+  let i = start;
+  const sheet = openSheet("Baca Doa", `<div id="rdBody" class="reader" aria-live="polite"></div>
+    <div class="reader-nav">
+      <button class="btn outline" id="rdPrev">‹ Sebelumnya</button>
+      <span id="rdPos" class="rd-pos"></span>
+      <button class="btn" id="rdNext">Berikutnya ›</button>
+    </div>`, { wide: true });
+  sheet.classList.add("reader-sheet");
+  const draw = () => {
+    const d = items[i];
+    sheet.querySelector("#rdBody").innerHTML = `<h3 class="rd-title">${esc(d.title)}</h3>
+      ${d.when ? `<p class="doa-when">🕘 ${esc(d.when)}</p>` : ""}${d.repeat ? `<span class="badge gold">${esc(d.repeat)}</span>` : ""}
+      ${d.ar ? `<p class="arab rd-arab" lang="ar" dir="rtl">${esc(d.ar)}</p>` : ""}
+      ${d.latin ? `<p class="latin">${esc(d.latin)}</p>` : ""}
+      ${d.arti ? `<p class="arti"><b>Artinya:</b> ${esc(d.arti)}</p>` : ""}
+      ${d.note ? `<div class="catatan">💡 ${esc(d.note)}</div>` : ""}
+      ${d.source ? `<div class="sumber">📚 ${esc(d.source)}</div>` : ""}`;
+    sheet.querySelector("#rdPos").textContent = `${i + 1} / ${items.length}`;
+    sheet.querySelector("#rdPrev").disabled = i === 0;
+    sheet.querySelector("#rdNext").textContent = i === items.length - 1 ? "Selesai ✓" : "Berikutnya ›";
+    sheet.scrollTop = 0;
+  };
+  sheet.querySelector("#rdPrev").onclick = () => { if (i > 0) { i--; draw(); } };
+  sheet.querySelector("#rdNext").onclick = () => { if (i < items.length - 1) { i++; draw(); } else closeSheet(); };
+  let x0 = null;
+  sheet.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  sheet.addEventListener("touchend", (e) => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 70) sheet.querySelector(dx < 0 ? "#rdNext" : "#rdPrev").click();
+  });
+  draw();
 }
 
 /* ---------- Amalan sesuai hadits ---------- */

@@ -104,7 +104,7 @@ export const debounce = (fn, ms = 200) => { let t; return (...a) => { clearTimeo
 
 /* ---------- Komponen halaman jamaah ---------- */
 export const pageHead = (title, sub) =>
-  `<div class="page-title"><button class="back-btn" aria-label="Kembali" data-back>←</button><div><h2>${title}</h2>${sub ? `<p class="muted small">${sub}</p>` : ""}</div></div>`;
+  `<button class="back-btn" data-back aria-label="Kembali ke halaman sebelumnya"><span aria-hidden="true">←</span> Kembali</button><div class="page-title"><h2>${title}</h2>${sub ? `<p class="muted">${sub}</p>` : ""}</div>`;
 
 export const doaCard = (d) => `
   <article class="card doa">

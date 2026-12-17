@@ -132,15 +132,16 @@ function sholat(app) {
         <p class="small muted">Bila berbeda 1–2 menit dengan jadwal masjid setempat, sesuaikan koreksi menit di bawah.</p>
       </div>
     </div>
-    <div class="card">
-      <h3>⚙️ Selisih Waktu Indonesia – Saudi</h3>
+    <details class="card more-box">
+      <summary>⚙️ Atur selisih jam &amp; koreksi menit</summary>
+      <h3>Selisih Waktu Indonesia – Saudi</h3>
       <p class="small muted">Saudi = UTC+3. WIB lebih maju 4 jam, WITA 5 jam, WIT 6 jam.</p>
       <div class="btn-row">${OFFSET_PRESETS.map(([l, o]) => `<button class="btn sm ${cfg.label === l && cfg.offset === o ? "" : "outline"}" data-preset="${l}|${o}">${l} (+${o})</button>`).join("")}</div>
       <div class="center" style="margin-top:.8rem"><div class="qty"><button data-off="-0.5" aria-label="Kurangi setengah jam">−</button><span style="min-width:90px">${cfg.offset >= 0 ? "+" : ""}${cfg.offset} jam</span><button data-off="0.5" aria-label="Tambah setengah jam">+</button></div></div>
       <h3 style="margin-top:1.1rem">⏱️ Koreksi per Waktu Sholat (menit)</h3>
       <div id="adjList"></div>
       <button class="btn outline block" id="adjReset">↺ Kembalikan ke Default</button>
-    </div>
+    </details>
     </div>`;
 
   const draw = () => {

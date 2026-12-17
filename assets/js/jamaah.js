@@ -3,7 +3,7 @@
    Tidak perlu login. Identitas travel diambil dari database berdasarkan
    slug (/travel/<slug>/ atau ?travel=<slug>).
    ===================================================================== */
-import { esc, toast, store, closeSheet, waLink, waNumber, renderLogo } from "./utils.js";
+import { esc, toast, store, closeSheet, waLink, waNumber, renderLogo, pageHead } from "./utils.js";
 import { ctx, loadTravel, runLeave, travelName } from "./data.js";
 import { LABELS } from "./labels.js";
 import { ic } from "./icons.js";
@@ -19,7 +19,7 @@ import { pages as profilePages } from "./profile.js";
 const app = document.getElementById("app");
 
 /* ---------- Ukuran teks: A− / A Normal / A+ / A++ (localStorage "fontSize") ---------- */
-const FONT = { sm: [0.9, "Kecil"], md: [1, "Normal"], lg: [1.15, "Besar"], xl: [1.32, "Sangat besar"] };
+const FONT = { sm: [0.92, "Kecil"], md: [1, "Normal"], lg: [1.15, "Besar"], xl: [1.3, "Sangat besar"] };
 let fontKey = FONT[store.get("fontSize", "md")] ? store.get("fontSize", "md") : "md";
 function applyFont(k, announce) {
   fontKey = FONT[k] ? k : "md";
@@ -30,7 +30,7 @@ function applyFont(k, announce) {
 }
 applyFont(fontKey, false);
 const fontControl = () => `<div class="font-ctl" role="group" aria-label="Ukuran teks">
-  <span class="fc-label">Ukuran Teks</span>
+  <span class="fc-label">Ukuran<br>Huruf</span>
   <button data-font="sm" aria-label="Perkecil teks">A−</button>
   <button data-font="md" aria-label="Ukuran teks normal">A Normal</button>
   <button data-font="lg" aria-label="Perbesar teks">A+</button>
@@ -93,6 +93,15 @@ function applyBrand() {
 
 /* ---------- Beranda ---------- */
 function home() {
+  const wa = waNumber(ctx.settings.whatsapp_number);
+  const QUICK = [
+    ["#/doa", "doa", "Doa & Zikir", "Bacaan umroh", "q-green"],
+    ["#/counter/tawaf", "tawaf", "Hitung Tawaf", "7 putaran", "q-gold"],
+    ["#/counter/sai", "sai", "Hitung Sa'i", "Shafa ↔ Marwah", "q-gold"],
+    ["#/hotel", "hotel", "Hotel & Rute", "Jalan pulang", "q-green"]
+  ];
+  const quickHref = QUICK.map((q) => q[0]);
+  const rest = MAIN_MENU.filter(([h]) => !quickHref.includes(h) && h !== "#/kontak");
   app.innerHTML = `
     ${ctx.notFound ? `<div class="notice">Travel “${esc(ctx.slug)}” tidak ditemukan atau tidak aktif. Konten panduan tetap dapat dibaca.</div>` : ""}
     ${ctx.offline && !ctx.travel ? `<div class="notice">⚠️ Server belum dapat dihubungi. Panduan, doa, counter, dan waktu sholat tetap bisa digunakan.</div>` : ""}
@@ -105,10 +114,15 @@ function home() {
     </section>
     ${fontControl()}
     <a class="card next-prayer" href="#/sholat" id="nextPrayer" aria-label="Waktu sholat berikutnya"></a>
-    <h2 class="section-title">Menu Utama</h2>
-    <nav class="menu-grid" aria-label="Menu utama">${MAIN_MENU.map(([h, i, t]) => `<a class="menu-item" href="${h}"><span class="mi-ico">${ic(i)}</span><span class="mi-txt">${esc(t)}</span></a>`).join("")}</nav>
-    <h2 class="section-title">Fitur Lainnya</h2>
-    <nav class="menu-grid small-grid" aria-label="Fitur lainnya">${MORE_MENU.map(([h, i, t]) => `<a class="menu-item" href="${h}"><span class="mi-ico gold">${ic(i)}</span><span class="mi-txt">${esc(t)}</span></a>`).join("")}</nav>
+    <h2 class="section-title">Yang Sering Dipakai</h2>
+    <nav class="quick-grid" aria-label="Menu cepat">${QUICK.map(([h, i, t, sub, cls]) => `<a class="quick ${cls}" href="${h}"><span class="q-ico">${ic(i)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>`).join("")}</nav>
+    ${wa ? `<a class="btn wa block big-wa" href="${esc(waLink(wa, `Assalamu'alaikum ${travelName()}, saya ingin bertanya.`))}" target="_blank" rel="noopener">💬 Hubungi Travel lewat WhatsApp</a>` : `<a class="btn outline block big-wa" href="#/kontak">☎️ Hubungi Travel</a>`}
+    <h2 class="section-title">Menu Lainnya</h2>
+    <nav class="menu-grid" aria-label="Menu lainnya">${rest.map(([h, i, t]) => `<a class="menu-item" href="${h}"><span class="mi-ico">${ic(i)}</span><span class="mi-txt">${esc(t)}</span></a>`).join("")}</nav>
+    <details class="more-box">
+      <summary>➕ Fitur tambahan (waktu sholat, tata cara, peta, dll.)</summary>
+      <nav class="menu-grid" aria-label="Fitur lainnya">${MORE_MENU.map(([h, i, t]) => `<a class="menu-item" href="${h}"><span class="mi-ico gold">${ic(i)}</span><span class="mi-txt">${esc(t)}</span></a>`).join("")}</nav>
+    </details>
     <div id="installCard"></div>`;
   applyFont(fontKey, false);
   app.querySelectorAll("[data-font]").forEach((b) => (b.onclick = () => applyFont(b.dataset.font, true)));
@@ -122,7 +136,7 @@ function kontak(app) {
   const wa = waNumber(s.whatsapp_number);
   const tel = String(s.phone || "").replace(/[^\d+]/g, "");
   const email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email || "") ? s.email : "";
-  app.innerHTML = `<div class="page-title"><button class="back-btn" aria-label="Kembali" data-back>←</button><div><h2>Hubungi Travel</h2></div></div>
+  app.innerHTML = `${pageHead("Hubungi Travel")}
     <div class="grid-lg-2">
     <div class="card contact-card">
       <div class="row-start"><span class="logo-box lg" data-logo-k></span><div><h3>${esc(travelName())}</h3><p class="small muted">${esc(s.tagline || "")}</p></div></div>
