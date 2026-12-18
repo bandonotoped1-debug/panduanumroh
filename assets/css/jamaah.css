@@ -341,7 +341,7 @@ details.card.more-box > summary { border: 0; background: var(--primary-soft); ma
 .menu-item { border: 1px solid #e6ebe8; border-radius: 18px; padding: .85rem .35rem .75rem; gap: .4rem; min-height: 124px; box-shadow: 0 3px 10px rgba(16, 40, 28, .07); justify-content: flex-start; }
 .mi-ico { width: 58px; height: 58px; border-radius: 0; background: none; }
 .icc { width: 52px; height: 52px; display: block; }
-.mi-txt { font-size: .9rem; font-weight: 700; color: #1c2520; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+.mi-txt { font-size: min(.9rem, 3.7vw); font-weight: 700; color: #1c2520; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
 .small-grid .menu-item { min-height: 112px; }
 .home-panel .me-greet, .home-panel .next-prayer { margin-top: 1rem; }
 .me-greet .lc-ico { background: var(--gold-soft); }
@@ -367,3 +367,6 @@ details.card.more-box > summary { border: 0; background: var(--primary-soft); ma
   .home-panel { margin: -1.6rem -2rem 0; padding: 1.4rem 2rem; }
   .menu-grid { grid-template-columns: repeat(6, 1fr); }
 }
+html[data-fs="xl"] .mi-txt, html[data-fs="lg"] .mi-txt { font-size: min(1rem, 5.2vw); }
+.font-ctl button { min-width: 0; }
+@media (max-width: 600px) { html[data-fs="xl"] .font-ctl .fc-label, html[data-fs="lg"] .font-ctl .fc-label { display: none; } }
