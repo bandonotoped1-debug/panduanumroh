@@ -92,7 +92,7 @@ const MODULES = [
         const src = s.match(/<iframe[^>]*\ssrc="([^"]+)"/i);
         if (src) { s = src[1].replace(/&amp;/g, "&"); m.value = s; }
         const e = s.match(/!2d(-?\d+\.\d+)!3d(-?\d+\.\d+)/);
-        if (e) { form.querySelector('[name="latitude"]').value = (+e[2]).toFixed(6); form.querySelector('[name="longitude"]').value = (+e[1]).toFixed(6); m.value = `https://www.google.com/maps/search/?api=1&query=${(+e[2]).toFixed(6)},${(+e[1]).toFixed(6)}`; toast("Koordinat diisi dari kode peta", "ok"); return; }
+        if (e) { form.querySelector('[name="latitude"]').value = (+e[2]).toFixed(6); form.querySelector('[name="longitude"]').value = (+e[1]).toFixed(6); toast("Peta Google disimpan & koordinat diisi", "ok"); return; }
         const r = s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || s.match(/[?&](?:q|query|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
         if (r) { form.querySelector('[name="latitude"]').value = r[1]; form.querySelector('[name="longitude"]').value = r[2]; toast("Koordinat diisi dari link", "ok"); }
       });

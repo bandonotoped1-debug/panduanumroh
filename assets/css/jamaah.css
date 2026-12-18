@@ -470,3 +470,5 @@ html[data-fs="xl"] .mi-txt, html[data-fs="lg"] .mi-txt { font-size: min(1rem, 5.
 .notice.info ul { margin: .4rem 0 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
 .tahap-nav { display: grid; grid-template-columns: 1fr 1.4fr; gap: .6rem; margin: 1.2rem 0 .5rem; }
 .tahap-nav .btn { min-height: 54px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.gmap-embed { margin: .6rem 0 .2rem; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; max-height: 340px; background: #eef2f0; }
+.gmap-embed iframe { width: 100%; height: 100%; border: 0; display: block; }

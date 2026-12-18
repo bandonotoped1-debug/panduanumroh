@@ -9,6 +9,21 @@ const CITY_VIEW = { Makkah: [21.4225, 39.8262], Madinah: [24.4672, 39.6111], Jed
 /* Tab kota untuk tempat & peta (hotel tetap Makkah/Madinah) */
 const PLACE_CITIES = ["Makkah", "Madinah", "Jeddah", "Thaif"];
 const CITY_ICON = { Makkah: "🕋", Madinah: "🕌", Jeddah: "🌊", Thaif: "⛰️" };
+/* Kode sematan Google Maps (https://www.google.com/maps/embed?pb=…) → tampilkan peta Google aslinya */
+function embedInfo(u) {
+  const src = safeUrl(u);
+  if (!src || !/^https:\/\/www\.google\.com\/maps\/embed\?pb=/.test(src)) return null;
+  const ftid = (src.match(/!1s(0x[0-9a-f]+(?:%3A|:)0x[0-9a-f]+)/i) || [])[1];
+  let name = "";
+  const nm = src.match(/!1s0x[^!]+!2([sz])([^!&]+)/);
+  const n1 = nm && nm[1] === "s" ? nm.slice(1) : null, n2 = nm && nm[1] === "z" ? nm.slice(1) : null;
+  try {
+    if (n1) name = decodeURIComponent(n1[1]);
+    else if (n2) name = new TextDecoder().decode(Uint8Array.from(atob(n2[1].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
+  } catch { name = ""; }
+  const open = ftid ? `https://www.google.com/maps?ftid=${decodeURIComponent(ftid)}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`;
+  return { src, name, open };
+}
 const hasCoord = (h) => h.latitude != null && h.longitude != null && h.latitude !== "" && h.longitude !== "";
 const distKm = (a, b) => {
   const R = 6371, dLat = ((b[0] - a[0]) * Math.PI) / 180, dLng = ((b[1] - a[1]) * Math.PI) / 180;
@@ -90,13 +105,15 @@ function hotel(app, sub) {
     const shown = rows.filter((h) => cityOf(h) === city);
     if (!shown.length) { list.innerHTML = emptyBox("🏨", `Data hotel di ${city} belum tersedia.`); return; }
     list.innerHTML = shown.map((h) => {
-      const maps = safeUrl(h.maps_url) || (hasCoord(h) ? `https://www.google.com/maps/search/?api=1&query=${h.latitude},${h.longitude}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " " + (h.address || city))}`);
-      const dest = hasCoord(h) ? routeUrl(h.latitude, h.longitude) : routeUrl(null, null, h.name + " " + (h.address || city));
+      const emb = embedInfo(h.maps_url);
+      const maps = emb ? emb.open : safeUrl(h.maps_url) || (hasCoord(h) ? `https://www.google.com/maps/search/?api=1&query=${h.latitude},${h.longitude}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " " + (h.address || city))}`);
+      const dest = emb && emb.name ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(emb.name + ", " + city)}` : hasCoord(h) ? routeUrl(h.latitude, h.longitude) : routeUrl(null, null, h.name + " " + (h.address || city));
       return `<article class="card hotel">
         <div class="row-between top"><h3>🏨 ${esc(h.name)}</h3><span class="badge">${esc(city)}</span></div>
         ${h.address ? `<p class="muted small">📮 ${esc(h.address)}</p>` : ""}
         ${h.landmark ? `<p><b>Patokan:</b> ${esc(h.landmark)}</p>` : ""}
         ${h.notes ? `<p class="small">📝 ${esc(h.notes)}</p>` : ""}
+        ${emb ? `<div class="gmap-embed"><iframe src="${esc(emb.src)}" title="Peta Google ${esc(h.name)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : ""}
         <div class="btn-row">
           <a class="btn" href="${esc(maps)}" target="_blank" rel="noopener">🗺️ Google Maps</a>
           <a class="btn outline" href="${esc(dest)}" target="_blank" rel="noopener">🧭 Rute</a>
