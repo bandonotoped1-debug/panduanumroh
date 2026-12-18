@@ -7,6 +7,7 @@ import { esc, toast, store, closeSheet, waLink, waNumber, renderLogo, pageHead }
 import { ctx, loadTravel, runLeave, travelName } from "./data.js";
 import { LABELS } from "./labels.js";
 import { ic } from "./icons.js";
+import { icc } from "./icons-color.js";
 import { mountNextPrayer, pages as prayerPages } from "./prayer.js";
 import { pages as guidePages } from "./guide.js";
 import { pages as counterPages } from "./counter.js";
@@ -24,13 +25,14 @@ let fontKey = FONT[store.get("fontSize", "md")] ? store.get("fontSize", "md") : 
 function applyFont(k, announce) {
   fontKey = FONT[k] ? k : "md";
   document.documentElement.style.setProperty("--fs", FONT[fontKey][0]);
+  document.documentElement.dataset.fs = fontKey;
   store.set("fontSize", fontKey);
   document.querySelectorAll("[data-font]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.font === fontKey)));
   if (announce) toast("Ukuran teks: " + FONT[fontKey][1]);
 }
 applyFont(fontKey, false);
 const fontControl = () => `<div class="font-ctl" role="group" aria-label="Ukuran teks">
-  <span class="fc-label">Ukuran<br>Huruf</span>
+  <span class="fc-label">Ukuran Teks:</span>
   <button data-font="sm" aria-label="Perkecil teks">A−</button>
   <button data-font="md" aria-label="Ukuran teks normal">A Normal</button>
   <button data-font="lg" aria-label="Perbesar teks">A+</button>
@@ -48,7 +50,7 @@ const MAIN_MENU = [
   ["#/counter/tawaf", "tawaf", "Counter Tawaf"],
   ["#/counter/sai", "sai", "Counter Sa'i"],
   ["#/itinerary", "calendar", "Itinerary Perjalanan"],
-  ["#/profil", "idcard", "Masuk Jamaah / Profil"],
+  ["#/profil", "idcard", "Data Jamaah (Saya)"],
   ["#/kontak", "phone", "Hubungi Travel"]
 ];
 const MORE_MENU = [
@@ -91,17 +93,9 @@ function applyBrand() {
   if (ctx.offline && !ctx.demo) toast("Tidak dapat terhubung ke server. Menampilkan data tersimpan.", "err");
 }
 
-/* ---------- Beranda ---------- */
+/* ---------- Beranda (mengikuti gambar referensi) ---------- */
+const tile = ([h, i, t]) => `<a class="menu-item" href="${h}"><span class="mi-ico">${icc(i)}</span><span class="mi-txt">${esc(t)}</span></a>`;
 function home() {
-  const wa = waNumber(ctx.settings.whatsapp_number);
-  const QUICK = [
-    ["#/doa", "doa", "Doa & Zikir", "Bacaan umroh", "q-green"],
-    ["#/counter/tawaf", "tawaf", "Hitung Tawaf", "7 putaran", "q-gold"],
-    ["#/counter/sai", "sai", "Hitung Sa'i", "Shafa ↔ Marwah", "q-gold"],
-    ["#/hotel", "hotel", "Hotel & Rute", "Jalan pulang", "q-green"]
-  ];
-  const quickHref = QUICK.map((q) => q[0]);
-  const rest = MAIN_MENU.filter(([h]) => !quickHref.includes(h) && h !== "#/kontak");
   app.innerHTML = `
     ${ctx.notFound ? `<div class="notice">Travel “${esc(ctx.slug)}” tidak ditemukan atau tidak aktif. Konten panduan tetap dapat dibaca.</div>` : ""}
     ${ctx.offline && !ctx.travel ? `<div class="notice">⚠️ Server belum dapat dihubungi. Panduan, doa, counter, dan waktu sholat tetap bisa digunakan.</div>` : ""}
@@ -109,22 +103,18 @@ function home() {
       <div class="hero-txt">
         <span class="hero-badge">${esc(LABELS.heroBadge)}</span>
         <h1>${esc(LABELS.heroTitle)}</h1>
-        <p>${esc(LABELS.heroSub)}</p>
+        <p>${esc(LABELS.heroSub).replace("Tuntunan ", "Tuntunan<br>")}</p>
       </div>
     </section>
-    <a class="card me-greet" href="#/profil" id="meGreet"><span class="lc-ico">🪪</span><span class="lc-txt"><b>Masuk Jamaah</b><small>Lihat data paket, kamar & status Anda</small></span><span class="chev">›</span></a>
-    ${fontControl()}
-    <a class="card next-prayer" href="#/sholat" id="nextPrayer" aria-label="Waktu sholat berikutnya"></a>
-    <h2 class="section-title">Yang Sering Dipakai</h2>
-    <nav class="quick-grid" aria-label="Menu cepat">${QUICK.map(([h, i, t, sub, cls]) => `<a class="quick ${cls}" href="${h}"><span class="q-ico">${ic(i)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>`).join("")}</nav>
-    ${wa ? `<a class="btn wa block big-wa" href="${esc(waLink(wa, `Assalamu'alaikum ${travelName()}, saya ingin bertanya.`))}" target="_blank" rel="noopener">💬 Hubungi Travel lewat WhatsApp</a>` : `<a class="btn outline block big-wa" href="#/kontak">☎️ Hubungi Travel</a>`}
-    <h2 class="section-title">Menu Lainnya</h2>
-    <nav class="menu-grid" aria-label="Menu lainnya">${rest.map(([h, i, t]) => `<a class="menu-item" href="${h}"><span class="mi-ico">${ic(i)}</span><span class="mi-txt">${esc(t)}</span></a>`).join("")}</nav>
-    <details class="more-box">
-      <summary>➕ Fitur tambahan (waktu sholat, tata cara, peta, dll.)</summary>
-      <nav class="menu-grid" aria-label="Fitur lainnya">${MORE_MENU.map(([h, i, t]) => `<a class="menu-item" href="${h}"><span class="mi-ico gold">${ic(i)}</span><span class="mi-txt">${esc(t)}</span></a>`).join("")}</nav>
-    </details>
-    <div id="installCard"></div>`;
+    <div class="home-panel">
+      ${fontControl()}
+      <nav class="menu-grid" aria-label="Menu utama">${MAIN_MENU.map(tile).join("")}</nav>
+      <a class="card me-greet" href="#/profil" id="meGreet"><span class="lc-ico">${icc("idcard")}</span><span class="lc-txt"><b>Masuk Jamaah</b><small>Lihat data paket, kamar & status Anda</small></span><span class="chev">›</span></a>
+      <a class="card next-prayer" href="#/sholat" id="nextPrayer" aria-label="Waktu sholat berikutnya"></a>
+      <h2 class="section-title">Fitur Lainnya</h2>
+      <nav class="menu-grid small-grid" aria-label="Fitur lainnya">${MORE_MENU.map(tile).join("")}</nav>
+      <div id="installCard"></div>
+    </div>`;
   applyFont(fontKey, false);
   app.querySelectorAll("[data-font]").forEach((b) => (b.onclick = () => applyFont(b.dataset.font, true)));
   mountNextPrayer(app.querySelector("#nextPrayer"));
@@ -134,7 +124,7 @@ function home() {
     currentJamaah().then((me) => {
       const el = app.querySelector("#meGreet");
       if (!me || !el || routeTok !== ctx.routeToken) return;
-      el.innerHTML = `<span class="lc-ico">👤</span><span class="lc-txt"><small>Assalamu'alaikum,</small><b>${esc(me.full_name)}</b><small>${esc(me.room_number ? "Kamar " + me.room_number + " • " : "")}Lihat profil saya</small></span><span class="chev">›</span>`;
+      el.innerHTML = `<span class="lc-ico">${icc("idcard")}</span><span class="lc-txt"><small>Assalamu'alaikum,</small><b>${esc(me.full_name)}</b><small>${esc(me.room_number ? "Kamar " + me.room_number + " • " : "")}Lihat profil saya</small></span><span class="chev">›</span>`;
     });
   }
 }

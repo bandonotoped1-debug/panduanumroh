@@ -126,3 +126,39 @@ body.admin {
   .welcome { padding: 1.6rem 1.8rem; }
 }
 @media (min-width: 1280px) { .rec-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* =====================================================================
+   DESAIN v3 — mengikuti gambar referensi admin
+   ===================================================================== */
+.ad-header { padding-top: calc(.8rem + env(safe-area-inset-top)); padding-bottom: .8rem; gap: .7rem; }
+.ad-header .icon-btn { color: #fff; width: 48px; height: 48px; }
+.ad-header .icon-btn .ic { width: 30px; height: 30px; }
+.ad-brand b { font-size: 1.3rem; font-weight: 700; }
+.ad-brand small { font-size: .95rem; opacity: .92; }
+.login-ico img, .ad-logo img { width: 78%; height: 78%; object-fit: contain; }
+.ad-logo { background: #fff; }
+
+.welcome { position: relative; background: linear-gradient(120deg, #efe6fd, #e4d6fb); color: var(--text); border: 1px solid #dccbf7; border-radius: 20px; padding: 1rem 1.1rem; box-shadow: 0 4px 14px rgba(84, 33, 138, .12); overflow: hidden; justify-content: flex-start; }
+.welcome h2 { color: #1f1530; font-size: 1.2rem; margin: 0 0 .2rem; }
+.welcome p { color: #2d2340; font-size: .88rem; opacity: 1; line-height: 1.4; position: relative; z-index: 1; }
+.welcome-logo { width: 72px; height: 72px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; box-shadow: 0 3px 10px rgba(84, 33, 138, .15); overflow: hidden; padding: 10px; }
+.welcome-logo img { width: 100%; height: 100%; object-fit: contain; }
+.welcome-logo .fallback { font-weight: 800; color: var(--primary); }
+.welcome-ico { position: absolute; right: .6rem; bottom: .5rem; width: 64px; height: 64px; background: none; color: #a989e6; opacity: .55; font-size: 1rem; }
+.welcome-ico .icp { width: 100%; height: 100%; }
+
+.section-title { font-size: 1.15rem; margin: 1.3rem 0 .7rem; color: #1f1530; }
+.mgmt { gap: .65rem; }
+.mgmt-card { border: 1px solid #e6def3; border-radius: 16px; padding: .8rem 1rem; box-shadow: 0 2px 8px rgba(52, 22, 90, .08); }
+.mg-ico { background: none; width: 44px; height: 44px; color: var(--primary); }
+.icp { width: 38px; height: 38px; display: block; }
+.mg-txt b { font-size: 1.05rem; color: #1f1530; }
+.mg-txt small { color: #3d3450; font-size: .85rem; }
+.mgmt-card .chev { color: #2d2340; width: 1.4em; height: 1.4em; }
+
+.stats { margin-top: 1.2rem; gap: .6rem; }
+.stat { background: #efe7fd; border: 1px solid #e2d5fa; border-radius: 16px; padding: 1rem .5rem; box-shadow: none; }
+.stat b { font-size: 1.8rem; color: #1f1530; font-weight: 800; }
+.stat small { color: #2d2340; font-size: .88rem; }
+.st-ico { background: none; width: 44px; height: 40px; color: var(--primary); }
+.st-ico .icp { width: 38px; height: 38px; }

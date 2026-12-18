@@ -7,7 +7,7 @@
    • TIDAK di-cache: halaman & skrip admin, /api/, REST/Auth Supabase,
      RPC data jamaah, dan semua permintaan non-GET.
    ===================================================================== */
-const VERSION = "v2.3.0";
+const VERSION = "v3.0.0";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
 const IMAGES = `images-${VERSION}`;
@@ -15,9 +15,9 @@ const TILES = `tiles-${VERSION}`;
 
 const SHELL_FILES = [
   "/", "/index.html", "/offline.html", "/manifest.webmanifest", "/config.js",
-  "/assets/css/style.css", "/assets/css/jamaah.css", "/assets/images/hero.svg",
+  "/assets/css/style.css", "/assets/css/jamaah.css", "/assets/images/hero.svg", "/assets/images/hero-light.svg", "/assets/images/logo-default.svg",
   "/assets/js/jamaah.js", "/assets/js/utils.js", "/assets/js/data.js", "/assets/js/supabase-client.js",
-  "/assets/js/labels.js", "/assets/js/icons.js", "/assets/js/content-default.js", "/assets/js/demo-data.js",
+  "/assets/js/labels.js", "/assets/js/icons.js", "/assets/js/icons-color.js", "/assets/js/content-default.js", "/assets/js/demo-data.js",
   "/assets/js/prayer.js", "/assets/js/guide.js", "/assets/js/counter.js", "/assets/js/packages.js",
   "/assets/js/equipment.js", "/assets/js/hotels.js", "/assets/js/itinerary.js", "/assets/js/profile.js",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png",

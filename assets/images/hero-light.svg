@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" preserveAspectRatio="xMaxYMax slice">
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5fb"/><stop offset=".6" stop-color="#f7f3ea"/><stop offset="1" stop-color="#efe6d2"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2a2c"/><stop offset=".55" stop-color="#121213"/><stop offset="1" stop-color="#050505"/></linearGradient>
+<linearGradient id="kt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b3b3e"/><stop offset="1" stop-color="#1d1d1f"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset="1" stop-color="#b8862a"/></linearGradient>
+<linearGradient id="tw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe2c2"/><stop offset="1" stop-color="#cdb685"/></linearGradient>
+</defs>
+<rect width="800" height="460" fill="url(#s)"/>
+<g fill="#fff" opacity=".85"><ellipse cx="520" cy="90" rx="90" ry="22"/><ellipse cx="600" cy="75" rx="60" ry="20"/><ellipse cx="300" cy="120" rx="70" ry="16"/><ellipse cx="720" cy="140" rx="70" ry="18"/></g>
+<!-- menara jam -->
+<g transform="translate(575 0)">
+<rect x="-34" y="170" width="68" height="200" fill="url(#tw)"/>
+<rect x="-26" y="100" width="52" height="74" fill="url(#tw)"/>
+<rect x="-20" y="60" width="40" height="44" fill="#e8d6aa"/>
+<path d="M-20 60 0 18 20 60z" fill="#d9c08a"/>
+<path d="M0 18V-2" stroke="#c9a24a" stroke-width="4"/><circle cx="0" cy="-4" r="5" fill="#c9a24a"/>
+<circle cx="0" cy="136" r="21" fill="#fffaf0" stroke="#c9a24a" stroke-width="4"/>
+<path d="M0 136v-13M0 136h9" stroke="#5b4a22" stroke-width="3" stroke-linecap="round"/>
+<g fill="#b99c61" opacity=".7"><rect x="-26" y="190" width="6" height="170"/><rect x="-10" y="190" width="6" height="170"/><rect x="6" y="190" width="6" height="170"/><rect x="20" y="190" width="6" height="170"/></g>
+</g>
+<!-- gedung kiri-kanan -->
+<g fill="#e7dcc3"><rect x="700" y="250" width="100" height="130"/><rect x="560" y="280" width="50" height="100"/></g>
+<!-- serambi (arcade) -->
+<rect x="0" y="330" width="800" height="70" fill="#f3ead6"/>
+<g fill="#d7c59e">
+<path d="M0 400V350a14 14 0 0 1 28 0v50zM40 400V350a14 14 0 0 1 28 0v50zM80 400V350a14 14 0 0 1 28 0v50zM120 400V350a14 14 0 0 1 28 0v50zM160 400V350a14 14 0 0 1 28 0v50zM200 400V350a14 14 0 0 1 28 0v50zM240 400V350a14 14 0 0 1 28 0v50zM280 400V350a14 14 0 0 1 28 0v50zM320 400V350a14 14 0 0 1 28 0v50zM360 400V350a14 14 0 0 1 28 0v50zM600 400V350a14 14 0 0 1 28 0v50zM640 400V350a14 14 0 0 1 28 0v50zM680 400V350a14 14 0 0 1 28 0v50zM720 400V350a14 14 0 0 1 28 0v50zM760 400V350a14 14 0 0 1 28 0v50z"/>
+</g>
+<rect x="0" y="326" width="800" height="6" fill="#e0cfa6"/>
+<rect x="0" y="400" width="800" height="60" fill="#f6f1e6"/>
+<!-- Ka'bah --><g transform="translate(95 8)">
+<path d="M430 230 560 200 680 236 680 420 560 452 430 420z" fill="url(#k)"/>
+<path d="M430 230 560 200 560 452 430 420z" fill="url(#kt)"/>
+<path d="M430 230 560 200 680 236 560 262z" fill="#262628"/>
+<path d="M430 270 560 296 680 268 680 300 560 330 430 302z" fill="url(#gb)"/>
+<path d="M430 270 560 296 560 330 430 302z" fill="#d8a740" opacity=".85"/>
+<g fill="#7a5512" opacity=".5"><rect x="450" y="283" width="10" height="10"/><rect x="480" y="289" width="10" height="10"/><rect x="510" y="295" width="10" height="10"/><rect x="580" y="293" width="10" height="10"/><rect x="615" y="285" width="10" height="10"/><rect x="650" y="277" width="10" height="10"/></g>
+<rect x="595" y="330" width="34" height="74" fill="url(#gb)" transform="skewY(-6)" />
+</g>
+</svg>

@@ -4,11 +4,12 @@
    Setiap operasi database memanggil ensureAdmin() (lihat auth.js) dan
    tetap dibatasi RLS di database. Halaman ini tidak di-cache service worker.
    ===================================================================== */
-import { esc, rupiah, tglPendek, toast, openSheet, closeSheet, confirmSheet, safeUrl, debounce, emptyBox, skeletonCards } from "./utils.js";
+import { esc, rupiah, tglPendek, toast, openSheet, closeSheet, confirmSheet, safeUrl, debounce, emptyBox, skeletonCards, renderLogo } from "./utils.js";
 import { auth, initAuth, signIn, signOut, loadMemberships, onAuthChange } from "./auth.js";
 import { makeDb } from "./admin-db.js";
 import { DEMO } from "./demo-data.js";
 import { ic } from "./icons.js";
+import { icp } from "./icons-color.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const state = { db: null, travel: null, client: null, seq: 0 };
@@ -29,7 +30,7 @@ const statusCls = (v) => /lunas|lengkap|siap|berangkat|selesai/i.test(v || "") &
 /* ---------- Definisi modul CRUD ---------- */
 const MODULES = [
   {
-    key: "paket", table: "umrah_packages", title: "Paket Umroh", icon: "paket", desc: "Kelola paket, harga, dan jadwal keberangkatan",
+    key: "paket", table: "umrah_packages", title: "Paket Umroh", icon: "paket", desc: "Tambah, edit, hapus paket umroh",
     order: [["sort_order", true], ["departure_date", true]], search: ["name", "description"],
     fields: [
       { k: "name", label: "Nama paket", type: "text", required: true, max: 120 },
@@ -45,7 +46,7 @@ const MODULES = [
     card: (r) => ({ title: r.name, img: r.image_url, ico: "🕋", sub: [r.duration_days && r.duration_days + " hari", r.departure_date && "✈️ " + tglPendek(r.departure_date)].filter(Boolean).join(" • "), right: r.price ? rupiah(r.price) : "", badges: [r.is_active === false ? ["Nonaktif", "muted"] : ["Aktif", "ok"]] })
   },
   {
-    key: "perlengkapan", table: "equipment_items", title: "Perlengkapan Umroh", icon: "bag", desc: "Produk, harga, dan stok perlengkapan",
+    key: "perlengkapan", table: "equipment_items", title: "Perlengkapan Umroh", icon: "bag", desc: "Kelola produk perlengkapan & stok",
     order: [["sort_order", true], ["name", true]], search: ["name", "description"],
     fields: [
       { k: "name", label: "Nama barang", type: "text", required: true, max: 120 },
@@ -62,7 +63,7 @@ const MODULES = [
     card: (r) => ({ title: r.name, img: r.image_url, ico: r.icon || "🎒", sub: `Stok ${r.stock ?? "-"}`, right: r.price ? rupiah(r.price) : "", badges: [r.stock_status === "habis" || Number(r.stock) <= 0 ? ["Habis", "danger"] : ["Tersedia", "ok"], ...(r.is_active === false ? [["Nonaktif", "muted"]] : [])] })
   },
   {
-    key: "hotel", table: "hotels", title: "Hotel & Lokasi", icon: "hotel", desc: "Hotel Makkah & Madinah, patokan, koordinat",
+    key: "hotel", table: "hotels", title: "Hotel & Lokasi", icon: "hotel", desc: "Kelola data hotel Makkah & Madinah",
     order: [["city", true], ["sort_order", true]], search: ["name", "address", "landmark", "city"],
     filters: [{ k: "city", label: "Kota", options: ["Makkah", "Madinah"] }],
     fields: [
@@ -87,7 +88,7 @@ const MODULES = [
     card: (r) => ({ title: r.name, ico: r.city === "Madinah" ? "🕌" : "🕋", sub: [r.landmark || r.address].filter(Boolean).join(""), badges: [[r.city || "-", ""], ...(r.latitude != null && r.latitude !== "" ? [] : [["Tanpa koordinat", "warn"]])] })
   },
   {
-    key: "itinerary", table: "itinerary", title: "Itinerary Perjalanan", icon: "calendar", desc: "Jadwal harian rombongan",
+    key: "itinerary", table: "itinerary", title: "Itinerary Perjalanan", icon: "calendar", desc: "Atur tanggal dan rincian kegiatan",
     order: [["activity_date", true], ["start_time", true], ["sort_order", true]], search: ["title", "location", "description"],
     fields: [
       { k: "activity_date", label: "Tanggal", type: "date" },
@@ -102,7 +103,7 @@ const MODULES = [
     card: (r) => ({ title: r.title, ico: "🗓️", sub: [r.activity_date && tglPendek(r.activity_date), r.start_time && String(r.start_time).slice(0, 5), r.location].filter(Boolean).join(" • "), badges: r.day_number ? [["Hari " + r.day_number, ""]] : [] })
   },
   {
-    key: "buku", table: "guide_books", title: "Buku Panduan", icon: "book", desc: "Unggah, ganti, dan hapus PDF panduan",
+    key: "buku", table: "guide_books", title: "Buku Panduan", icon: "book", desc: "Upload & kelola file panduan (PDF)",
     order: [["sort_order", true], ["created_at", false]], search: ["title", "description"],
     fields: [
       { k: "title", label: "Judul buku", type: "text", required: true, max: 160, full: true },
@@ -114,7 +115,7 @@ const MODULES = [
     card: (r) => ({ title: r.title, ico: "📘", sub: `Diunggah ${tglPendek(r.created_at)}${r.file_size ? " • " + (r.file_size / 1048576).toFixed(1) + " MB" : ""}`, link: r.file_url, badges: [r.is_active === false ? ["Nonaktif", "muted"] : ["Aktif", "ok"]] })
   },
   {
-    key: "jamaah", table: "jamaah", title: "Data Jamaah", icon: "users", desc: "Data, pembayaran, dokumen & keberangkatan",
+    key: "jamaah", table: "jamaah", title: "Data Jamaah", icon: "users", desc: "Kelola data jamaah & status keberangkatan",
     order: [["full_name", true]], search: ["full_name", "phone", "identity_number", "access_code"],
     filters: [{ k: "payment_status", label: "Pembayaran", options: PAY }, { k: "departure_status", label: "Keberangkatan", options: DEPART }, { k: "package_id", label: "Paket", options: "packages" }],
     fields: [
@@ -302,21 +303,25 @@ window.addEventListener("hashchange", route);
 async function dashboard(view) {
   const seq = state.seq;
   const MENU = [
-    ["#/pengaturan", "gear", "Pengaturan Travel", "Nama, logo, tagline, kontak"],
+    ["#/pengaturan", "gear", "Pengaturan Travel", "Nama travel, logo, kontak, dll"],
     ...MODULES.filter((m) => !m.group).map((m) => [`#/m/${m.key}`, m.icon, m.title, m.desc]),
     ["#/m/konten", "doa", "Konten Panduan", "Kategori & isi materi (opsional)"]
   ];
   view.innerHTML = `
     <section class="welcome">
-      <div><p class="small">Assalamu'alaikum,</p><h2>Selamat Datang, Admin</h2><p>Kelola data <b>${esc(state.travel.name)}</b> dengan mudah.</p></div>
-      <span class="welcome-ico" aria-hidden="true">🕋</span>
+      <span class="welcome-logo" id="welLogo"></span>
+      <div class="grow"><h2>Selamat Datang, Admin</h2><p>Kelola data travel, paket, hotel, itinerary, dan jamaah <b>${esc(state.travel.name)}</b> di sini.</p></div>
+      <span class="welcome-ico" aria-hidden="true">${icp("chart")}</span>
     </section>
+    <h3 class="section-title">Menu Manajemen</h3>
+    <div class="mgmt">${MENU.map(([h, i, t, d]) => `<a class="mgmt-card" href="${h}"><span class="mg-ico">${icp(i)}</span><span class="mg-txt"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic("chev", "chev")}</a>`).join("")}</div>
     <div class="stats">
       ${[["jamaah", "users", "Jamaah", "#/m/jamaah"], ["umrah_packages", "paket", "Paket Umroh", "#/m/paket"], ["hotels", "hotel", "Hotel", "#/m/hotel"]].map(([t, i, l, h]) =>
-        `<a class="stat" href="${h}"><span class="st-ico">${ic(i)}</span><b data-count="${t}"><span class="skeleton" style="display:inline-block;width:2.2rem;height:1.4rem"></span></b><small>${l}</small></a>`).join("")}
-    </div>
-    <h3 class="section-title">Menu Manajemen</h3>
-    <div class="mgmt">${MENU.map(([h, i, t, d]) => `<a class="mgmt-card" href="${h}"><span class="mg-ico">${ic(i)}</span><span class="mg-txt"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic("chev", "chev")}</a>`).join("")}</div>`;
+        `<a class="stat" href="${h}"><span class="st-ico">${icp(i)}</span><b data-count="${t}"><span class="skeleton" style="display:inline-block;width:2.2rem;height:1.4rem"></span></b><small>${l}</small></a>`).join("")}
+    </div>`;
+  const welLogo = view.querySelector("#welLogo");
+  renderLogo(welLogo, null, state.travel.name);
+  state.db.getSettings().then((st) => { if (seq === state.seq && st?.logo_url) renderLogo(welLogo, st.logo_url, state.travel.name); }).catch(() => {});
   for (const t of ["jamaah", "umrah_packages", "hotels"]) {
     state.db.count(t).then((n) => { if (seq === state.seq) { const el = view.querySelector(`[data-count="${t}"]`); if (el) el.textContent = n; } })
       .catch((e) => { if (seq === state.seq) { const el = view.querySelector(`[data-count="${t}"]`); if (el) el.textContent = "–"; toast(errMsg(e), "err"); } });

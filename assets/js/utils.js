@@ -92,7 +92,7 @@ export const initials = (name) =>
 export function renderLogo(el, url, name) {
   if (!el) return;
   const u = safeUrl(url);
-  el.innerHTML = `<span class="fallback">${esc(initials(name))}</span>`;
+  el.innerHTML = `<img src="/assets/images/logo-default.svg" alt="" class="logo-def">`;
   if (!u) return;
   const img = new Image();
   img.alt = "Logo " + (name || ""); img.decoding = "async";
