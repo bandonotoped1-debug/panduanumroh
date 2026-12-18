@@ -79,7 +79,7 @@ const MODULES = [
       { k: "city", label: "Kota", type: "select", options: [["Makkah", "Makkah"], ["Madinah", "Madinah"]], required: true, def: "Makkah" },
       { k: "address", label: "Alamat", type: "text", full: true },
       { k: "landmark", label: "Patokan / landmark", type: "text", full: true },
-      { k: "maps_url", label: "Link Google Maps", type: "url", full: true, hint: "Tempel link Google Maps; koordinat terisi otomatis bila tersedia." },
+      { k: "maps_url", label: "Link Google Maps", type: "url", full: true, hint: "Tempel link Google Maps atau kode sematan peta (<iframe …>); koordinat terisi otomatis." },
       { k: "latitude", label: "Latitude", type: "number", step: "any", min: -90, max: 90 },
       { k: "longitude", label: "Longitude", type: "number", step: "any", min: -180, max: 180 },
       { k: "notes", label: "Catatan (titik kumpul, dll.)", type: "textarea", full: true },
@@ -88,7 +88,11 @@ const MODULES = [
     afterRender: (form) => {
       const m = form.querySelector('[name="maps_url"]');
       m.addEventListener("input", () => {
-        const s = m.value;
+        let s = m.value;
+        const src = s.match(/<iframe[^>]*\ssrc="([^"]+)"/i);
+        if (src) { s = src[1].replace(/&amp;/g, "&"); m.value = s; }
+        const e = s.match(/!2d(-?\d+\.\d+)!3d(-?\d+\.\d+)/);
+        if (e) { form.querySelector('[name="latitude"]').value = (+e[2]).toFixed(6); form.querySelector('[name="longitude"]').value = (+e[1]).toFixed(6); m.value = `https://www.google.com/maps/search/?api=1&query=${(+e[2]).toFixed(6)},${(+e[1]).toFixed(6)}`; toast("Koordinat diisi dari kode peta", "ok"); return; }
         const r = s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || s.match(/[?&](?:q|query|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
         if (r) { form.querySelector('[name="latitude"]').value = r[1]; form.querySelector('[name="longitude"]').value = r[2]; toast("Koordinat diisi dari link", "ok"); }
       });
