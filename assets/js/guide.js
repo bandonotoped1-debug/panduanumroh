@@ -6,6 +6,7 @@ import { esc, cache, store, toast, safeUrl, tglPendek, confirmSheet, openSheet, 
 import { ctx, loadInto } from "./data.js";
 import { CONTENT } from "./content-default.js";
 import { LABELS } from "./labels.js";
+import { iluAmalan, iluLarangan } from "./ilustrasi.js";
 
 /* ---------- Konten dari database (sekali per sesi, cache ringan untuk offline) ---------- */
 let guidePromise = null;
@@ -160,8 +161,8 @@ async function amalan(app) {
   const db = await dbKind("amalan");
   if (token !== ctx.routeToken) return;
   const items = db ? db.flatMap((c) => c.items).map((r) => ({ title: r.title, desc: r.body || r.translation, source: r.reference, ar: r.arabic })) : CONTENT.amalan;
-  app.querySelector("#amWrap").innerHTML = `<div class="card">${items.map((s, i) => `
-    <div class="list-item"><div class="list-num">${i + 1}</div>
+  app.querySelector("#amWrap").innerHTML = `<div class="ilu ilu-top"><img src="/assets/images/ilustrasi/amalan.svg" alt="Ilustrasi amalan umroh: jamaah ihram bertalbiyah di depan Ka'bah" loading="lazy"></div><div class="card">${items.map((s, i) => `
+    <div class="list-item ilu-item">${iluAmalan(s.title)}<div class="list-num">${i + 1}</div>
       <div><h4>${esc(s.title)}</h4>${s.ar ? `<p class="arab sm" lang="ar" dir="rtl">${esc(s.ar)}</p>` : ""}<p>${esc(s.desc)}</p>${s.source ? `<p class="sumber flat">📚 ${esc(s.source)}</p>` : ""}</div>
     </div>`).join("")}</div>`;
 }
@@ -184,9 +185,10 @@ async function larangan(app) {
   }
   let n = 0;
   app.querySelector("#lgWrap").innerHTML = `
+    <div class="ilu ilu-top"><img src="/assets/images/ilustrasi/larangan.svg" alt="Ilustrasi rambu larangan ihram" loading="lazy"></div>
     <div class="notice">Yang melanggar karena <b>lupa atau tidak tahu</b> tidak terkena denda, namun wajib segera menghentikannya begitu ingat/tahu.</div>
     ${groups.map((g) => `<div class="card"><h3>${esc(g.group)}</h3>${g.items.map((it) => `
-      <div class="list-item"><div class="list-num danger">${++n}</div>
+      <div class="list-item ilu-item">${iluLarangan(it.title)}<div class="list-num danger">${++n}</div>
         <div><h4>${esc(it.title)}</h4><p>${esc(it.desc)}</p>${it.source ? `<p class="sumber flat">📚 ${esc(it.source)}</p>` : ""}</div></div>`).join("")}</div>`).join("")}
     <div class="card"><h3>✅ Yang Dibolehkan Saat Ihram</h3>
       <ul class="plain-list">${CONTENT.boleh.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`;

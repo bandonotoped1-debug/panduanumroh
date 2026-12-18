@@ -408,3 +408,14 @@ html[data-fs="xl"] .mi-txt, html[data-fs="lg"] .mi-txt { font-size: min(1rem, 5.
 .copy-row input { flex: 1; min-width: 0; }
 .notice.ok { background: var(--ok-soft); border-color: #bfe3cd; color: #155c35; }
 .aff-stats .gold b { font-size: .92rem; }
+
+/* Ilustrasi Amalan & Larangan */
+.ilu-top { margin-top: 0; box-shadow: var(--shadow); }
+.list-item.ilu-item { position: relative; }
+.ilu-ico { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 16px; background: #eef8f2; border: 1px solid #d5ecdf; display: grid; place-items: center; }
+.ilu-ico svg { width: 52px; height: 52px; display: block; }
+.ilu-ico.no { background: #fff1ef; border-color: #f6d2cd; }
+.list-item.ilu-item .list-num { position: absolute; left: -4px; top: .35rem; width: 24px; height: 24px; min-width: 24px; font-size: .8rem; box-shadow: 0 0 0 2px #fff; z-index: 1; }
+@media (max-width: 360px) { .ilu-ico { flex-basis: 54px; width: 54px; height: 54px; } .ilu-ico svg { width: 44px; height: 44px; } }
+.list-item.ilu-item .list-num { background: var(--primary); color: #fff; }
+.list-item.ilu-item .list-num.danger { background: var(--danger, #d93a2f); color: #fff; }
