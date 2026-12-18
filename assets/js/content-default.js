@@ -1045,3 +1045,74 @@ CONTENT.tempat.Thaif = [
     dalil: "HR. Al-Bukhari no. 4325 & Muslim no. 1778 (pengepungan Thaif)"
   }
 ];
+
+/* ---------- Detail per tahap Tata Cara (menu terpisah & berurutan) ---------- */
+const TAHAP_DETAIL = [
+  {
+    slug: "ihram", short: "Niat masuk ibadah umroh dari miqat",
+    hukum: "Rukun umroh (niat ihram) • berihram dari miqat hukumnya wajib",
+    ringkas: "Ihram adalah niat memulai umroh. Sejak berniat, berlaku larangan-larangan ihram sampai tahallul.",
+    doa: ["pakaian", "niat", "isytirath", "talbiyah"],
+    dalil: [
+      "“Sesungguhnya setiap amal tergantung niatnya.” — HR. Al-Bukhari no. 1 & Muslim no. 1907",
+      "Nabi ﷺ menetapkan miqat Dzulhulaifah bagi penduduk Madinah dan Yalamlam bagi penduduk Yaman serta yang melewatinya. — HR. Al-Bukhari no. 1524 & Muslim no. 1181 (Ibnu Abbas)",
+      "Isytirath bagi yang khawatir terhalang (Dhuba'ah binti Az-Zubair). — HR. Al-Bukhari no. 5089 & Muslim no. 1207"
+    ],
+    tips: [
+      "Di pesawat: pakai kain ihram sebelum naik atau di bandara, lalu berniat ketika awak pesawat/pembimbing mengumumkan melintasi miqat.",
+      "Lansia atau yang sedang sakit dianjurkan membaca isytirath saat berniat.",
+      "Pakai sandal yang nyaman dan tidak menutup mata kaki."
+    ],
+    links: [["#/larangan", "🚫 Lihat Larangan Ihram"]]
+  },
+  {
+    slug: "tawaf", short: "Mengelilingi Ka'bah 7 putaran",
+    hukum: "Rukun umroh — tidak sah umroh tanpa tawaf",
+    ringkas: "Tawaf dimulai dan diakhiri di garis Hajar Aswad, dengan Ka'bah berada di sisi kiri badan, sebanyak 7 putaran.",
+    doa: ["masuk-masjid", "lihat-kabah", "hajar-aswad", "rukun-yamani", "maqam", "shalat-tawaf", "zamzam"],
+    dalil: [
+      "“…dan hendaklah mereka melakukan tawaf di sekeliling rumah tua (Baitullah).” — QS. Al-Hajj: 29",
+      "“Tawaf di Baitullah itu seperti shalat, hanya saja Allah membolehkan berbicara di dalamnya.” — HR. At-Tirmidzi no. 960 (dishahihkan Al-Albani)",
+      "Nabi ﷺ berlari kecil (raml) pada 3 putaran pertama dan berjalan biasa pada 4 putaran berikutnya. — HR. Al-Bukhari no. 1604 & Muslim no. 1262 (Ibnu Umar)"
+    ],
+    tips: [
+      "Gunakan Counter Tawaf di aplikasi ini agar tidak lupa jumlah putaran. Bila ragu, ambil jumlah yang paling sedikit.",
+      "Jangan memaksakan diri mencium Hajar Aswad saat berdesakan; cukup berisyarat dengan tangan kanan sambil bertakbir.",
+      "Lansia/pengguna kursi roda bisa tawaf di lantai atas (lebih longgar). Bila wudhu batal, berwudhu lalu lanjutkan putaran."
+    ],
+    links: [["#/counter/tawaf", "🔄 Buka Counter Tawaf"]]
+  },
+  {
+    slug: "sai", short: "Berjalan 7 kali antara Shafa dan Marwah",
+    hukum: "Rukun umroh — dikerjakan setelah tawaf",
+    ringkas: "Sa'i dimulai dari Bukit Shafa dan berakhir di Bukit Marwah. Shafa ke Marwah dihitung 1, Marwah ke Shafa dihitung 2, dan seterusnya sampai 7.",
+    doa: ["mendekati-shafa", "shafa-marwah", "lampu-hijau"],
+    dalil: [
+      "“Sesungguhnya Shafa dan Marwah termasuk syi'ar-syi'ar Allah…” — QS. Al-Baqarah: 158",
+      "Tata cara sa'i Nabi ﷺ: memulai dari Shafa, menghadap kiblat, bertauhid dan bertakbir, lalu berjalan ke Marwah dan berlari kecil di lembah. — HR. Muslim no. 1218 (Jabir bin Abdillah)"
+    ],
+    tips: [
+      "Gunakan Counter Sa'i agar hitungan tidak terlewat.",
+      "Tidak disyaratkan berwudhu untuk sa'i, namun dianjurkan dalam keadaan suci.",
+      "Boleh beristirahat sejenak bila lelah, lalu lanjutkan. Tersedia kursi roda dan skuter listrik di area Mas'a."
+    ],
+    links: [["#/counter/sai", "⛰️ Buka Counter Sa'i"]]
+  },
+  {
+    slug: "tahallul", short: "Mencukur atau memendekkan rambut",
+    hukum: "Wajib umroh (menurut madzhab Syafi'i termasuk rukun)",
+    ringkas: "Tahallul menandai selesainya umroh. Setelah tahallul, semua larangan ihram kembali halal.",
+    doa: ["tahallul", "keluar-masjid"],
+    dalil: [
+      "“…dalam keadaan aman, dengan mencukur rambut kepala dan memendekkannya…” — QS. Al-Fath: 27",
+      "Nabi ﷺ mendoakan rahmat bagi yang mencukur gundul tiga kali, lalu bagi yang memendekkan. — HR. Al-Bukhari no. 1727 & Muslim no. 1301"
+    ],
+    tips: [
+      "Laki-laki lebih utama mencukur gundul; memendekkan harus merata di seluruh kepala.",
+      "Wanita cukup memotong ujung rambut kira-kira satu ruas jari, sebaiknya oleh mahram atau sesama wanita.",
+      "Setelah tahallul, ucapkan hamdalah dan perbanyak doa. Umroh telah selesai."
+    ],
+    links: [["#/doa", "📿 Lihat Semua Doa"]]
+  }
+];
+CONTENT.tataCara.forEach((t, i) => Object.assign(t, TAHAP_DETAIL[i] || {}));

@@ -195,16 +195,43 @@ async function larangan(app) {
 }
 
 /* ---------- Tata cara ---------- */
-function tatacara(app) {
-  app.innerHTML = `${pageHead("Tata Cara Umroh", "Rukun: ihram, tawaf, sa'i • Wajib: ihram dari miqat & tahallul")}
-    <figure class="ilu"><img src="/assets/images/ilustrasi/alur.svg" alt="Alur umroh: 1 Ihram, 2 Tawaf, 3 Sa'i, 4 Tahallul" width="600" height="230"></figure>
-    <div class="card stepper">${CONTENT.tataCara.map((s, i) => `
-      <div class="step"><div class="step-dot">${i + 1}</div>
-        <div class="step-body"><h3>${s.icon} ${esc(s.step)}</h3>${s.img ? `<figure class="ilu"><img src="${esc(s.img)}" alt="Ilustrasi ${esc(s.step)}" loading="lazy" width="600" height="300"></figure>` : ""}<ul>${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join("")}
-    </div>
-    <div class="btn-row"><a class="btn" href="#/doa">📿 Lihat Doa-doanya</a><a class="btn outline" href="#/counter">🔄 Buka Counter</a></div>
+function tatacara(app, sub) {
+  const steps = CONTENT.tataCara;
+  const idx = steps.findIndex((t) => t.slug === sub);
+  if (idx >= 0) return tahap(app, idx);
+  app.innerHTML = `${pageHead("Tata Cara Umroh", "Pilih tahap secara berurutan: 1 Ihram → 2 Tawaf → 3 Sa'i → 4 Tahallul")}
+    <figure class="ilu ilu-top"><img src="/assets/images/ilustrasi/alur.svg" alt="Alur umroh: 1 Ihram, 2 Tawaf, 3 Sa'i, 4 Tahallul" width="600" height="230"></figure>
+    <nav class="tahap-list" aria-label="Tahap umroh">${steps.map((s, i) => `
+      <a class="tahap-tile" href="#/tatacara/${esc(s.slug)}">
+        <span class="tahap-no">${i + 1}</span>
+        <img src="${esc(s.img)}" alt="" loading="lazy" width="600" height="300">
+        <span class="tahap-txt"><b>${s.icon} ${esc(s.step)}</b><small>${esc(s.short || "")}</small></span>
+        <span class="tahap-go" aria-hidden="true">›</span>
+      </a>`).join("")}
+    </nav>
+    <a class="btn big-start" href="#/tatacara/${esc(steps[0].slug)}">▶️ Mulai dari Tahap 1: ${esc(steps[0].step)}</a>
     <h3 class="section-title">🌟 Keutamaan Umroh</h3>
     <div class="masonry">${CONTENT.keutamaan.map((k) => doaCard(k)).join("")}</div>`;
+}
+
+/* Satu tahap: penjelasan, langkah, doa, dalil, tips, navigasi berurutan */
+function tahap(app, i) {
+  const steps = CONTENT.tataCara;
+  const s = steps[i], prev = steps[i - 1], next = steps[i + 1];
+  const doas = (s.doa || []).map((id) => CONTENT.doaUmroh.find((d) => d.id === id)).filter(Boolean);
+  app.innerHTML = `${pageHead(`${i + 1}. ${esc(s.step)}`, `Tahap ${i + 1} dari ${steps.length}`)}
+    <ol class="tahap-progress" aria-label="Urutan tahap">${steps.map((t, j) => `<li class="${j < i ? "done" : j === i ? "now" : ""}"><a href="#/tatacara/${esc(t.slug)}"${j === i ? ' aria-current="step"' : ""}><span>${j < i ? "✓" : j + 1}</span>${esc(t.slug === "sai" ? "Sa'i" : t.step.split(" ")[0])}</a></li>`).join("")}</ol>
+    <figure class="ilu ilu-top"><img src="${esc(s.img)}" alt="Ilustrasi ${esc(s.step)}" width="600" height="300"></figure>
+    <div class="card tahap-intro"><span class="badge gold">⚖️ ${esc(s.hukum || "")}</span><p>${esc(s.ringkas || "")}</p></div>
+    <div class="card"><h3>📝 Langkah-langkah</h3><ol class="tahap-steps">${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ol></div>
+    ${doas.length ? `<h3 class="section-title">📿 Bacaan & Doa pada Tahap Ini</h3><div class="masonry">${doas.map(doaCard).join("")}</div>` : ""}
+    ${s.dalil ? `<div class="card"><h3>📚 Dalil</h3><ul class="plain-list dalil-list">${s.dalil.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>` : ""}
+    ${s.tips ? `<div class="notice info"><b>💡 Tips (terutama untuk lansia)</b><ul>${s.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+    ${s.links ? `<div class="btn-row">${s.links.map(([h, l]) => `<a class="btn outline" href="${esc(h)}">${esc(l)}</a>`).join("")}</div>` : ""}
+    <div class="tahap-nav">
+      ${prev ? `<a class="btn outline" href="#/tatacara/${esc(prev.slug)}">‹ ${esc(prev.step.split(" ")[0])}</a>` : `<a class="btn outline" href="#/tatacara">‹ Daftar Tahap</a>`}
+      ${next ? `<a class="btn" href="#/tatacara/${esc(next.slug)}">Lanjut: ${i + 2}. ${esc(next.slug === "sai" ? "Sa'i" : next.step.split(" ")[0])} ›</a>` : `<a class="btn" href="#/tatacara">✅ Selesai • Daftar Tahap</a>`}
+    </div>`;
 }
 
 /* ---------- Kategori tambahan dari travel ---------- */

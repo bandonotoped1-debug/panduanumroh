@@ -442,3 +442,31 @@ html[data-fs="xl"] .mi-txt, html[data-fs="lg"] .mi-txt { font-size: min(1rem, 5.
 .install-float.guide .if-head img { width: 44px; height: 44px; }
 .install-float.guide .if-steps li { padding: .5rem .6rem; }
 .install-float.guide .if-btns { margin-top: .7rem; }
+
+/* Tata cara: menu tahap berurutan */
+.tahap-list { display: grid; gap: .75rem; margin-bottom: 1rem; }
+@media (min-width: 768px) { .tahap-list { grid-template-columns: 1fr 1fr; } }
+.tahap-tile { position: relative; display: grid; grid-template-columns: 110px 1fr 24px; gap: .8rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: .6rem .8rem .6rem .6rem; text-decoration: none; color: inherit; box-shadow: var(--shadow); min-height: 88px; }
+.tahap-tile:active { transform: scale(.99); }
+.tahap-tile img { width: 110px; height: 66px; object-fit: cover; border-radius: 12px; background: #f3faf6; }
+.tahap-no { position: absolute; left: -6px; top: -6px; width: 34px; height: 34px; border-radius: 50%; background: var(--gold, #D5A43B); color: #fff; font-weight: 900; font-size: 1.05rem; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff; }
+.tahap-txt b { display: block; font-size: 1.12rem; color: var(--primary-dark, #065c39); }
+.tahap-txt small { display: block; color: var(--muted, #5b6670); font-size: .95rem; margin-top: .15rem; }
+.tahap-go { font-size: 2rem; color: var(--primary); line-height: 1; }
+.big-start { display: block; width: 100%; text-align: center; min-height: 54px; font-size: 1.08rem; margin-bottom: 1.2rem; }
+.tahap-progress { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; margin: 0 0 .9rem; padding: 0; }
+.tahap-progress a { display: flex; flex-direction: column; align-items: center; gap: .2rem; text-decoration: none; color: var(--muted, #5b6670); font-size: .85rem; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.tahap-progress span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #eef2f0; color: #5b6670; font-weight: 900; }
+.tahap-progress .done span { background: var(--primary-soft); color: var(--primary-dark); }
+.tahap-progress .now span { background: var(--primary); color: #fff; box-shadow: 0 0 0 4px var(--primary-soft); }
+.tahap-progress .now a { color: var(--primary-dark); }
+.tahap-intro .badge { white-space: normal; text-align: left; line-height: 1.35; display: inline-block; }
+.tahap-intro p { margin: .6rem 0 0; font-size: 1.05rem; }
+.tahap-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: .55rem; }
+.tahap-steps li { padding-left: .2rem; line-height: 1.55; }
+.tahap-steps li::marker { font-weight: 900; color: var(--primary); }
+.dalil-list li { padding: .45rem 0; border-bottom: 1px dashed var(--line); }
+.dalil-list li:last-child { border-bottom: 0; }
+.notice.info ul { margin: .4rem 0 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.tahap-nav { display: grid; grid-template-columns: 1fr 1.4fr; gap: .6rem; margin: 1.2rem 0 .5rem; }
+.tahap-nav .btn { min-height: 54px; display: flex; align-items: center; justify-content: center; text-align: center; }
