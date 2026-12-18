@@ -42,6 +42,8 @@ const S = {
   landmark: `<path d="M24 4 5 14h38z" fill="${Y}"/><rect x="5" y="14" width="38" height="3" fill="${YD}"/><g fill="${G}"><rect x="9" y="19" width="5" height="17"/><rect x="18" y="19" width="5" height="17"/><rect x="27" y="19" width="5" height="17"/><rect x="36" y="19" width="5" height="17"/></g><rect x="4" y="37" width="40" height="6" rx="1.5" fill="${YD}"/>`,
   map: `<path d="M4 10l13-5 14 5 13-5v33l-13 5-14-5-13 5z" fill="#e7f4ed"/><path d="M17 5v33M31 10v33" stroke="#9bd0b5" stroke-width="2"/>
     <path d="M24 40s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z" fill="${R}"/><circle cx="24" cy="25" r="3.4" fill="#fff"/>`,
+  affiliate: `<circle cx="14" cy="13" r="6" fill="${G}"/><path d="M3 33a11 11 0 0 1 22 0z" fill="${G}"/><circle cx="34" cy="13" r="6" fill="${GD}"/><path d="M23 33a11 11 0 0 1 22 0z" fill="${GD}"/>
+    <circle cx="24" cy="36" r="10" fill="${Y}" stroke="#fff" stroke-width="2"/><text x="24" y="40.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">Rp</text>`,
   check: `<rect x="7" y="6" width="34" height="38" rx="4" fill="${Y}"/><rect x="16" y="3" width="16" height="7" rx="2" fill="${YD}"/><rect x="11" y="13" width="26" height="27" rx="2" fill="#fff"/>
     <path d="M15 21l3 3 5-6M15 32l3 3 5-6" stroke="${G}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 21h6M27 32h6" stroke="#c9ccd1" stroke-width="2.6" stroke-linecap="round"/>`
 };
@@ -57,6 +59,7 @@ const P = {
   book: `<path d="M3 9c7-2 14-1 19 3v29c-5-3-12-4-19-2z"/><path d="M45 9c-7-2-14-1-19 3v29c5-3 12-4 19-2z" opacity=".8"/><path d="M1 13v29c8-2 16-1 23 3 7-4 15-5 23-3V13h-2v26c-7-1.5-14-.5-21 3-7-3.5-14-4.5-21-3V13z" opacity=".6"/>`,
   users: `<circle cx="24" cy="13" r="7"/><path d="M10 42a14 14 0 0 1 28 0z"/><circle cx="10" cy="17" r="5" opacity=".75"/><circle cx="38" cy="17" r="5" opacity=".75"/><path d="M0 38a10 10 0 0 1 13-9.5A17 17 0 0 0 8 38zM48 38a10 10 0 0 0-13-9.5A17 17 0 0 1 40 38z" opacity=".75"/>`,
   doa: `<path d="M24 5 5 15h38z"/><path d="M8 18h5v18H8zM17 18h5v18h-5zM26 18h5v18h-5zM35 18h5v18h-5z" opacity=".8"/><path d="M4 39h40v5H4z"/>`,
+  affiliate: `<circle cx="13" cy="12" r="6"/><path d="M2 32a11 11 0 0 1 22 0z"/><circle cx="35" cy="12" r="6" opacity=".75"/><path d="M24 32a11 11 0 0 1 22 0z" opacity=".75"/><circle cx="24" cy="36" r="10"/><path d="M20 36h8M24 32v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`,
   chart: `<rect x="6" y="26" width="8" height="16" rx="1.5"/><rect x="19" y="18" width="8" height="24" rx="1.5"/><rect x="32" y="9" width="8" height="33" rx="1.5"/>`
 };
 export const icp = (name) => `<svg class="icp" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" focusable="false">${P[name] || P.doa}</svg>`;

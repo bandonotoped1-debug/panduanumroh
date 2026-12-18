@@ -1,4 +1,5 @@
 /* Paket umroh: daftar, detail, dan pemesanan langsung via WhatsApp travel */
+import { refCode } from "./affiliate.js";
 import { esc, rupiah, tglPendek, safeUrl, waLink, waNumber, openSheet, skeletonCards, emptyBox, errorBox, pageHead, debounce } from "./utils.js";
 import { ctx, loadInto, travelName } from "./data.js";
 
@@ -12,7 +13,8 @@ function orderText(p) {
   return [
     `Assalamu'alaikum ${travelName()},`,
     `Saya tertarik dengan paket *${p.name}*` + (p.departure_date ? ` (keberangkatan ${tglPendek(p.departure_date)})` : "") + (p.price ? `, harga ${rupiah(p.price)}` : "") + ".",
-    "Mohon info ketersediaan kursi, persyaratan, dan cara pendaftarannya. Jazakumullahu khairan."
+    "Mohon info ketersediaan kursi, persyaratan, dan cara pendaftarannya. Jazakumullahu khairan.",
+    ...(refCode() ? [`Kode referensi: ${refCode()}`] : [])
   ].join("\n");
 }
 

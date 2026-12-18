@@ -117,13 +117,14 @@ const MODULES = [
   {
     key: "jamaah", table: "jamaah", title: "Data Jamaah", icon: "users", desc: "Kelola data jamaah & status keberangkatan",
     order: [["full_name", true]], search: ["full_name", "phone", "identity_number", "access_code"],
-    filters: [{ k: "payment_status", label: "Pembayaran", options: PAY }, { k: "departure_status", label: "Keberangkatan", options: DEPART }, { k: "package_id", label: "Paket", options: "packages" }],
+    filters: [{ k: "payment_status", label: "Pembayaran", options: PAY }, { k: "departure_status", label: "Keberangkatan", options: DEPART }, { k: "package_id", label: "Paket", options: "packages" }, { k: "affiliate_id", label: "Affiliate", options: "affiliates" }],
     fields: [
       { k: "full_name", label: "Nama lengkap", type: "text", required: true, max: 120 },
       { k: "phone", label: "No. HP / WhatsApp", type: "tel", required: true, pattern: "^[0-9+ \\-]{8,20}$", hint: "4 digit terakhir dipakai jamaah untuk melihat datanya." },
       { k: "identity_number", label: "No. identitas (NIK/Paspor)", type: "text", max: 40 },
       { k: "gender", label: "Jenis kelamin", type: "select", options: [["", "-"], ["L", "Laki-laki"], ["P", "Perempuan"]] },
       { k: "package_id", label: "Paket", type: "select", options: "packages" },
+      { k: "affiliate_id", label: "Dirujuk oleh (affiliate)", type: "select", options: "affiliates", hint: "Isi bila jamaah mendaftar lewat kode referensi affiliate." },
       { k: "room_number", label: "No. kamar", type: "text", max: 20 },
       { k: "payment_status", label: "Status pembayaran", type: "select", options: PAY.map((x) => [x, x]), def: "Belum Bayar" },
       { k: "document_status", label: "Status dokumen", type: "select", options: DOCS.map((x) => [x, x]), def: "Belum Lengkap" },
@@ -131,7 +132,25 @@ const MODULES = [
       { k: "access_code", label: "Kode akses jamaah", type: "code", required: true, hint: "Berikan ke jamaah untuk Masuk Jamaah (bersama 4 angka terakhir nomor HP-nya). Mengganti kode akan mengeluarkan jamaah dari semua HP." },
       { k: "notes", label: "Catatan internal (tidak tampil ke jamaah)", type: "textarea", full: true }
     ],
-    card: (r, ctx) => ({ title: r.full_name, ico: r.gender === "P" ? "🧕" : "👳", sub: [r.phone, ctx.pkgName(r.package_id)].filter(Boolean).join(" • "), right: r.access_code ? `<code>${esc(r.access_code)}</code>` : "", badges: [[r.payment_status || "-", statusCls(r.payment_status)], [r.document_status || "-", statusCls(r.document_status)], [r.departure_status || "-", statusCls(r.departure_status)]] })
+    card: (r, ctx) => ({ title: r.full_name, ico: r.gender === "P" ? "🧕" : "👳", sub: [r.phone, ctx.pkgName(r.package_id), r.affiliate_id && "🤝 " + ctx.affName(r.affiliate_id)].filter(Boolean).join(" • "), right: r.access_code ? `<code>${esc(r.access_code)}</code>` : "", badges: [[r.payment_status || "-", statusCls(r.payment_status)], [r.document_status || "-", statusCls(r.document_status)], [r.departure_status || "-", statusCls(r.departure_status)]] })
+  },
+  {
+    key: "affiliate", table: "affiliates", title: "Affiliate", icon: "affiliate", desc: "Kelola agen, kode referensi & komisi",
+    order: [["full_name", true]], search: ["full_name", "phone", "code"],
+    fields: [
+      { k: "full_name", label: "Nama affiliate", type: "text", required: true, max: 120 },
+      { k: "phone", label: "No. HP / WhatsApp", type: "tel", required: true, pattern: "^[0-9+ \\-]{8,20}$", hint: "4 digit terakhir dipakai affiliate untuk cek komisinya sendiri." },
+      { k: "code", label: "Kode referensi", type: "code", required: true, hint: "Dibagikan ke affiliate. Link rujukannya: alamat aplikasi + ?ref=KODE" },
+      { k: "commission", label: "Komisi per jamaah lunas (Rp)", type: "money" },
+      { k: "bank_info", label: "Rekening pembayaran komisi", type: "text", max: 200 },
+      { k: "notes", label: "Catatan internal", type: "textarea", full: true },
+      { k: "is_active", label: "Aktif", type: "checkbox", def: true }
+    ],
+    card: (r, ctx) => {
+      const refs = ctx.jamaah.filter((j) => j.affiliate_id === r.id && j.departure_status !== "Batal");
+      const lunas = refs.filter((j) => j.payment_status === "Lunas").length;
+      return { title: r.full_name, ico: "🤝", sub: `${refs.length} rujukan • ${lunas} lunas • komisi ${rupiah((r.commission || 0) * lunas)}`, right: `<code>${esc(r.code)}</code>`, badges: [r.is_active === false ? ["Nonaktif", "muted"] : ["Aktif", "ok"], [rupiah(r.commission || 0) + "/jamaah", ""]] };
+    }
   },
   {
     key: "kategori", table: "guide_categories", title: "Kategori Panduan", icon: "steps", desc: "Kategori materi panduan milik travel", group: "konten",
@@ -345,7 +364,8 @@ async function settingsView(view) {
     { k: "phone", label: "Telepon kantor", type: "tel", pattern: "^[0-9+ \\-()]{6,20}$" },
     { k: "email", label: "Email", type: "email" },
     { k: "address", label: "Alamat kantor", type: "textarea", full: true },
-    { k: "description", label: "Deskripsi singkat", type: "textarea", full: true }
+    { k: "description", label: "Deskripsi singkat", type: "textarea", full: true },
+    { k: "affiliate_info", label: "Info Program Affiliate (tampil di menu Program Affiliate)", type: "textarea", full: true, hint: "Contoh: komisi, syarat, dan cara pembayaran komisi. Kosongkan untuk teks bawaan." }
   ];
   view.innerHTML = `${head("Pengaturan Travel", "Identitas travel yang tampil di portal jamaah")}
     <div class="card"><h3>🔗 Link Portal Jamaah</h3><div class="copy-row"><input readonly value="${esc(link)}" aria-label="Link portal jamaah"><button class="btn outline" id="copyLink">Salin</button></div>
@@ -382,13 +402,17 @@ const head = (t, sub, actions = "") => `<div class="ad-title"><div><h2>${esc(t)}
    CRUD GENERIK
    ===================================================================== */
 async function loadOptions(mod) {
-  const ctx = { packages: [], categories: [] };
+  const ctx = { packages: [], categories: [], affiliates: [], jamaah: [] };
   const needs = JSON.stringify([...mod.fields, ...(mod.filters || [])].map((f) => f.options));
   if (needs.includes('"packages"')) ctx.packages = await state.db.list("umrah_packages", { order: [["name", true]] });
   if (needs.includes('"categories"')) ctx.categories = await state.db.listGuideCategories();
+  if (needs.includes('"affiliates"')) ctx.affiliates = await state.db.list("affiliates", { order: [["full_name", true]] }).catch(() => []);
+  if (mod.key === "affiliate") ctx.jamaah = await state.db.list("jamaah", { order: [["full_name", true]] });
+  ctx.affName = (id) => (ctx.affiliates.find((a) => a.id === id) || {}).full_name || "";
   ctx.pkgName = (id) => (ctx.packages.find((p) => p.id === id) || {}).name || "";
   ctx.catName = (id) => { const c = ctx.categories.find((x) => x.id === id); return c ? (c.travel_id ? "" : "(Global) ") + c.name : ""; };
   ctx.opt = (o) => o === "packages" ? [["", "- Pilih paket -"], ...ctx.packages.map((p) => [p.id, p.name])]
+    : o === "affiliates" ? [["", "- Tanpa affiliate -"], ...ctx.affiliates.map((a) => [a.id, `${a.full_name} (${a.code})`])]
     : o === "categories" ? [["", "- Pilih kategori -"], ...ctx.categories.map((c) => [c.id, (c.travel_id ? "" : "(Global) ") + c.name])] : o;
   return ctx;
 }
@@ -535,7 +559,7 @@ function readForm(form, fields) {
     if (v == null || v === "" || f.type === "checkbox") continue;
     if (f.type === "number" && (Number.isNaN(v) || (f.min != null && v < f.min) || (f.max != null && v > f.max))) { focusErr(form, f); return { error: `“${f.label}” tidak valid` }; }
     if (f.pattern && !new RegExp(f.pattern).test(String(v))) { focusErr(form, f); return { error: `Format “${f.label}” tidak valid` }; }
-    if (f.type === "code" && !/^[A-Z0-9]{6,16}$/.test(v)) { focusErr(form, f); return { error: "Kode akses harus 6–16 huruf/angka" }; }
+    if (f.type === "code" && !/^[A-Z0-9]{6,16}$/.test(v)) { focusErr(form, f); return { error: `“${f.label}” harus 6–16 huruf/angka` }; }
     if (f.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { focusErr(form, f); return { error: "Format email tidak valid" }; }
     if (f.type === "url" && !safeUrl(v)) { focusErr(form, f); return { error: `“${f.label}” harus diawali https://` }; }
     if (f.max && f.type === "text" && String(v).length > f.max) { focusErr(form, f); return { error: `“${f.label}” terlalu panjang` }; }

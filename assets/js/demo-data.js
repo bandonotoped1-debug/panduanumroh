@@ -41,9 +41,12 @@ export const DEMO = {
   ],
   guide_books: [],
   jamaah: [
-    { id: id(51), travel_id: T, full_name: "Siti Aminah", gender: "P", phone: "081200001111", package_id: id(11), payment_status: "Lunas", document_status: "Lengkap", departure_status: "Siap Berangkat", access_code: "DEMO1234", room_number: "512" },
-    { id: id(52), travel_id: T, full_name: "Ahmad Fauzi", gender: "L", phone: "081200002222", package_id: id(11), payment_status: "DP", document_status: "Sebagian", departure_status: "Terdaftar", access_code: "DEMO5678" },
+    { id: id(51), travel_id: T, full_name: "Siti Aminah", gender: "P", phone: "081200001111", package_id: id(11), payment_status: "Lunas", document_status: "Lengkap", departure_status: "Siap Berangkat", access_code: "DEMO1234", room_number: "512", affiliate_id: id(61) },
+    { id: id(52), travel_id: T, full_name: "Ahmad Fauzi", gender: "L", phone: "081200002222", package_id: id(11), payment_status: "DP", document_status: "Sebagian", departure_status: "Terdaftar", access_code: "DEMO5678", affiliate_id: id(61) },
     { id: id(53), travel_id: T, full_name: "Hj. Maryam", gender: "P", phone: "081200003333", package_id: id(12), payment_status: "Belum Bayar", document_status: "Belum Lengkap", departure_status: "Terdaftar", access_code: "DEMO9012" }
+  ],
+  affiliates: [
+    { id: id(61), travel_id: T, full_name: "Ustadzah Rahmah", phone: "081200004444", code: "AGEN01", commission: 1000000, bank_info: "BSI 123456 a.n. Rahmah", notes: "", is_active: true }
   ],
   guide_categories: [],
   guide_contents: []

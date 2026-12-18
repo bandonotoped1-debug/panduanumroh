@@ -16,6 +16,7 @@ import { pages as equipmentPages, updateCartBar, openCart } from "./equipment.js
 import { pages as hotelPages } from "./hotels.js";
 import { pages as itineraryPages } from "./itinerary.js";
 import { pages as profilePages, getToken, currentJamaah } from "./profile.js";
+import { pages as affiliatePages, captureRef } from "./affiliate.js";
 
 const app = document.getElementById("app");
 
@@ -58,7 +59,8 @@ const MORE_MENU = [
   ["#/tatacara", "steps", "Tata Cara Umroh"],
   ["#/tempat", "landmark", "Tempat Bersejarah"],
   ["#/peta", "map", "Peta Interaktif"],
-  ["#/bawaan", "check", "Barang Bawaan"]
+  ["#/bawaan", "check", "Barang Bawaan"],
+  ["#/affiliate", "affiliate", "Program Affiliate"]
 ];
 const NAV = [["#/", "home", "Beranda", "home"], ["#/panduan", "book", "Panduan", "panduan"], ["#/counter", "tawaf", "Counter", "counter"], ["#/itinerary", "calendar", "Itinerary", "itinerary"], ["#/profil", "user", "Profil", "profil"]];
 const NAV_OF = { home: "home", panduan: "panduan", doa: "panduan", amalan: "panduan", larangan: "panduan", tatacara: "panduan", kategori: "panduan", buku: "panduan", sholat: "panduan", tempat: "panduan", bawaan: "panduan", peta: "panduan", counter: "counter", itinerary: "itinerary", profil: "profil" };
@@ -173,7 +175,7 @@ function renderInstallCard() {
 }
 
 /* ---------- Router ---------- */
-const pages = { home, kontak, ...prayerPages, ...guidePages, ...counterPages, ...packagePages, ...equipmentPages, ...hotelPages, ...itineraryPages, ...profilePages };
+const pages = { home, kontak, ...prayerPages, ...guidePages, ...counterPages, ...packagePages, ...equipmentPages, ...hotelPages, ...itineraryPages, ...profilePages, ...affiliatePages };
 let routeSeq = 0;
 function route() {
   const [, name = "", ...rest] = (location.hash || "#/").split("/");
@@ -215,6 +217,7 @@ window.addEventListener("offline", netState);
 netState();
 
 /* ---------- Mulai ---------- */
+captureRef();
 buildNav();
 loadTravel().then(() => { applyBrand(); inAppNav = 0; route(); });
 app.innerHTML = `<div class="boot"><div class="spinner" aria-hidden="true"></div><p class="muted">Memuat…</p></div>`;
