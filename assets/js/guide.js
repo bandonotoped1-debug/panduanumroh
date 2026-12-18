@@ -65,6 +65,7 @@ function panduan(app) {
     ["#/buku", "📘", "Buku Panduan", "Baca / unduh PDF"]
   ];
   app.innerHTML = `${pageHead("Panduan Ibadah", LABELS.tagline)}
+    <a class="ilu-banner" href="#/tatacara" aria-label="Lihat tata cara umroh bergambar"><img src="/assets/images/ilustrasi/alur.svg" alt="Alur umroh: 1 Ihram, 2 Tawaf, 3 Sa'i, 4 Tahallul" loading="lazy" width="600" height="230"><span>Lihat tata cara bergambar ›</span></a>
     <div class="list-cards" id="hub">${tiles.map(hubCard).join("")}</div>
     <div id="extraCats"></div>`;
   loadGuideDb().then((g) => {
@@ -194,9 +195,10 @@ async function larangan(app) {
 /* ---------- Tata cara ---------- */
 function tatacara(app) {
   app.innerHTML = `${pageHead("Tata Cara Umroh", "Rukun: ihram, tawaf, sa'i • Wajib: ihram dari miqat & tahallul")}
+    <figure class="ilu"><img src="/assets/images/ilustrasi/alur.svg" alt="Alur umroh: 1 Ihram, 2 Tawaf, 3 Sa'i, 4 Tahallul" width="600" height="230"></figure>
     <div class="card stepper">${CONTENT.tataCara.map((s, i) => `
       <div class="step"><div class="step-dot">${i + 1}</div>
-        <div class="step-body"><h3>${s.icon} ${esc(s.step)}</h3><ul>${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join("")}
+        <div class="step-body"><h3>${s.icon} ${esc(s.step)}</h3>${s.img ? `<figure class="ilu"><img src="${esc(s.img)}" alt="Ilustrasi ${esc(s.step)}" loading="lazy" width="600" height="300"></figure>` : ""}<ul>${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join("")}
     </div>
     <div class="btn-row"><a class="btn" href="#/doa">📿 Lihat Doa-doanya</a><a class="btn outline" href="#/counter">🔄 Buka Counter</a></div>
     <h3 class="section-title">🌟 Keutamaan Umroh</h3>

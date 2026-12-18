@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f0e2"/><stop offset="1" stop-color="#fbf6ea"/></linearGradient></defs><rect width="600" height="#eef4f9" rx="0" fill="url(#bg)"/><ellipse cx="300" cy="215" rx="250" ry="70" fill="#f7f3ea" stroke="#e8dcc0" stroke-width="2"/><g transform="translate(300 170) scale(1.25)"><path d="M-48-30 0-44 48-30V34L0 48-48 34z" fill="#121213"/><path d="M-48-30 0-16V48l-48-14z" fill="#2a2a2c"/><path d="M-48-30 0-44 48-30 0-16z" fill="#2f2f31"/>
+<path d="M-48-14 0 0 48-14v10L0 10-48-4z" fill="#d5a43b"/><rect x="14" y="8" width="12" height="26" fill="#d5a43b" transform="skewY(-16)"/></g><g fill="none" stroke="#d5a43b" stroke-width="5" stroke-linecap="round"><path d="M110 250a200 55 0 0 0 380 0"/><path d="M480 140a200 55 0 0 0-360 0" stroke-dasharray="2 14"/></g><path d="M470 262l22-10-8 20z" fill="#d5a43b"/><g transform="translate(473.0349386388074 176.96628794841595) scale(0.8 0.8)"><ellipse cx="0" cy="62" rx="16" ry="3.5" fill="#000" opacity=".12"/>
+<path d="M-11 20h22l3 40h-28z" fill="#fff" stroke="#d9dde0" stroke-width="1.2"/>
+<path d="M-12 8c4-4 20-4 24 0v16h-24z" fill="#fff" stroke="#d9dde0" stroke-width="1.2"/>
+<path d="M2 8c4 0 9 1 10 4v10l-10-2z" fill="#e0b48a"/>
+<path d="M-12 10 6 24" stroke="#d9dde0" stroke-width="1.2"/>
+<circle cx="0" cy="-2" r="8" fill="#e0b48a"/><path d="M-8-4a8 8 0 0 1 16 0c-3-3-13-3-16 0z" fill="#2b2118"/>
+<rect x="-9" y="58" width="7" height="4" rx="1.5" fill="#6b4f3a"/><rect x="2" y="58" width="7" height="4" rx="1.5" fill="#6b4f3a"/></g><g transform="translate(408.78174444736624 214.999614577649) scale(0.8 0.8)"><ellipse cx="0" cy="62" rx="16" ry="3.5" fill="#000" opacity=".12"/>
+<path d="M-13 10c2-6 24-6 26 0l4 51h-34z" fill="#f4f1ea" stroke="#d9d3c4" stroke-width="1.2"/>
+<path d="M-11 4a11 11 0 0 1 22 0v8c-6 5-16 5-22 0z" fill="#f4f1ea" stroke="#d9d3c4" stroke-width="1.2"/>
+<circle cx="0" cy="-1" r="6.5" fill="#e0b48a"/><path d="M-9-1a9 9 0 0 1 18 0v-1a9 9 0 0 0-18 0z" fill="#f4f1ea"/></g><g transform="translate(243.4243257988869 224.77800526124486) scale(0.8 0.8)"><ellipse cx="0" cy="62" rx="16" ry="3.5" fill="#000" opacity=".12"/>
+<path d="M-11 20h22l3 40h-28z" fill="#fff" stroke="#d9dde0" stroke-width="1.2"/>
+<path d="M-12 8c4-4 20-4 24 0v16h-24z" fill="#fff" stroke="#d9dde0" stroke-width="1.2"/>
+<path d="M2 8c4 0 9 1 10 4v10l-10-2z" fill="#e0b48a"/>
+<path d="M-12 10 6 24" stroke="#d9dde0" stroke-width="1.2"/>
+<circle cx="0" cy="-2" r="8" fill="#e0b48a"/><path d="M-8-4a8 8 0 0 1 16 0c-3-3-13-3-16 0z" fill="#2b2118"/>
+<rect x="-9" y="58" width="7" height="4" rx="1.5" fill="#6b4f3a"/><rect x="2" y="58" width="7" height="4" rx="1.5" fill="#6b4f3a"/></g><g transform="translate(150.0444681604342 198.93008230928785) scale(0.8 0.8)"><ellipse cx="0" cy="62" rx="16" ry="3.5" fill="#000" opacity=".12"/>
+<path d="M-13 10c2-6 24-6 26 0l4 51h-34z" fill="#f4f1ea" stroke="#d9d3c4" stroke-width="1.2"/>
+<path d="M-11 4a11 11 0 0 1 22 0v8c-6 5-16 5-22 0z" fill="#f4f1ea" stroke="#d9d3c4" stroke-width="1.2"/>
+<circle cx="0" cy="-1" r="6.5" fill="#e0b48a"/><path d="M-9-1a9 9 0 0 1 18 0v-1a9 9 0 0 0-18 0z" fill="#f4f1ea"/></g><g transform="translate(130.8103162985943 152.66753387839012) scale(0.8 0.8)"><ellipse cx="0" cy="62" rx="16" ry="3.5" fill="#000" opacity=".12"/>
+<path d="M-11 20h22l3 40h-28z" fill="#fff" stroke="#d9dde0" stroke-width="1.2"/>
+<path d="M-12 8c4-4 20-4 24 0v16h-24z" fill="#fff" stroke="#d9dde0" stroke-width="1.2"/>
+<path d="M2 8c4 0 9 1 10 4v10l-10-2z" fill="#e0b48a"/>
+<path d="M-12 10 6 24" stroke="#d9dde0" stroke-width="1.2"/>
+<circle cx="0" cy="-2" r="8" fill="#e0b48a"/><path d="M-8-4a8 8 0 0 1 16 0c-3-3-13-3-16 0z" fill="#2b2118"/>
+<rect x="-9" y="58" width="7" height="4" rx="1.5" fill="#6b4f3a"/><rect x="2" y="58" width="7" height="4" rx="1.5" fill="#6b4f3a"/></g><g transform="translate(229.8601448860043 113.0300437950327) scale(0.8 0.8)"><ellipse cx="0" cy="62" rx="16" ry="3.5" fill="#000" opacity=".12"/>
+<path d="M-13 10c2-6 24-6 26 0l4 51h-34z" fill="#f4f1ea" stroke="#d9d3c4" stroke-width="1.2"/>
+<path d="M-11 4a11 11 0 0 1 22 0v8c-6 5-16 5-22 0z" fill="#f4f1ea" stroke="#d9d3c4" stroke-width="1.2"/>
+<circle cx="0" cy="-1" r="6.5" fill="#e0b48a"/><path d="M-9-1a9 9 0 0 1 18 0v-1a9 9 0 0 0-18 0z" fill="#f4f1ea"/></g><g transform="translate(397.01550883135315 118.06395346656592) scale(0.8 0.8)"><ellipse cx="0" cy="62" rx="16" ry="3.5" fill="#000" opacity=".12"/>
+<path d="M-11 20h22l3 40h-28z" fill="#fff" stroke="#d9dde0" stroke-width="1.2"/>
+<path d="M-12 8c4-4 20-4 24 0v16h-24z" fill="#fff" stroke="#d9dde0" stroke-width="1.2"/>
+<path d="M2 8c4 0 9 1 10 4v10l-10-2z" fill="#e0b48a"/>
+<path d="M-12 10 6 24" stroke="#d9dde0" stroke-width="1.2"/>
+<circle cx="0" cy="-2" r="8" fill="#e0b48a"/><path d="M-8-4a8 8 0 0 1 16 0c-3-3-13-3-16 0z" fill="#2b2118"/>
+<rect x="-9" y="58" width="7" height="4" rx="1.5" fill="#6b4f3a"/><rect x="2" y="58" width="7" height="4" rx="1.5" fill="#6b4f3a"/></g><g font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#6b4f13"><text x="445" y="115">Hajar Aswad ▸</text></g><g><rect x="24" y="16" width="217.0" height="34" rx="17" fill="#087A4B"/><text x="38" y="39" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">2. Tawaf 7 Putaran</text></g><g font-family="Arial,sans-serif" font-size="13" font-weight="700"><rect x="400" y="22" width="178" height="30" rx="15" fill="#fff" stroke="#d5a43b"/><text x="489" y="42" text-anchor="middle" fill="#6b4f13">Ka'bah di sisi kiri ⟲</text></g></svg>

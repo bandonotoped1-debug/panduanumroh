@@ -41,6 +41,7 @@ export const CONTENT = {
   tataCara: [
     {
       step: "Ihram di Miqat",
+      img: "/assets/images/ilustrasi/ihram.svg",
       icon: "🕋",
       points: [
         "Sebelum miqat: mandi seperti mandi junub, merapikan kuku, kumis, bulu ketiak & kemaluan, memakai wewangian di badan (bukan di kain ihram, khusus laki-laki).",
@@ -52,6 +53,7 @@ export const CONTENT = {
     },
     {
       step: "Tawaf 7 Putaran",
+      img: "/assets/images/ilustrasi/tawaf.svg",
       icon: "🔄",
       points: [
         "Harus suci dari hadats (berwudhu) dan menutup aurat.",
@@ -65,6 +67,7 @@ export const CONTENT = {
     },
     {
       step: "Sa'i Shafa – Marwah",
+      img: "/assets/images/ilustrasi/sai.svg",
       icon: "⛰️",
       points: [
         "Mendekati Shafa membaca ayat «Innaṣ-ṣafā wal-marwata…» dan «Abda'u bimā bada'allāhu bih» (hanya sekali di awal).",
@@ -76,6 +79,7 @@ export const CONTENT = {
     },
     {
       step: "Tahallul",
+      img: "/assets/images/ilustrasi/tahallul.svg",
       icon: "✂️",
       points: [
         "Laki-laki: mencukur gundul (lebih utama, didoakan Nabi ﷺ 3 kali) atau memendekkan rambut secara merata.",
@@ -192,7 +196,7 @@ export const CONTENT = {
       latin: "Mā’u zamzama limā syuriba lah.",
       arti: "Air Zamzam itu sesuai dengan niat orang yang meminumnya.",
       source: "HR. Ibnu Majah no. 3062 & Ahmad 3/357, dari Jabir (shahih menurut Al-Albani)",
-      note: "Boleh berdoa dengan doa apa saja. Di antara doa yang dinukil dari Ibnu Abbas (HR. Ad-Daruquthni): «Allāhumma innī as’aluka ‘ilman nāfi‘ā, wa rizqan wāsi‘ā, wa syifā’an min kulli dā’» — Ya Allah, aku memohon ilmu yang bermanfaat, rezeki yang luas, dan kesembuhan dari segala penyakit."
+      note: "Ini bukan lafaz doa, melainkan keutamaan Zamzam: minumlah dengan niat kebaikan dan berdoalah dengan doa apa saja. Lihat juga kartu «Doa Ibnu Abbas saat Minum Zamzam» dan «Adab Minum» di bawah."
     },
     {
       id: "mendekati-shafa",
@@ -755,16 +759,148 @@ const DOA_TAMBAHAN = {
 };
 
 /* Urutan tampil & nama tahap */
+
+/* ---------- Doa tambahan v3 (sumber dapat diperiksa) ---------- */
+Object.assign(DOA_TAMBAHAN, {
+  "pakaian": {
+    title: "Saat Memakai Kain Ihram / Pakaian",
+    when: "Ketika mengenakan kain ihram atau pakaian baru",
+    ar: "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+    latin: "Al-ḥamdu lillāhil-ladzī kasānī hādzats-tsauba wa razaqanīhi min ghairi ḥaulin minnī wa lā quwwah.",
+    arti: "Segala puji bagi Allah yang telah memberiku pakaian ini dan menganugerahkannya kepadaku tanpa daya dan kekuatan dariku.",
+    source: "HR. Abu Dawud no. 4023, dari Mu'adz bin Anas (hasan)",
+    note: "Ini doa umum memakai pakaian, bukan doa khusus ihram. Niat ihram tetap dengan talbiyah di miqat."
+  },
+  "setelah-adzan": {
+    title: "Doa Setelah Adzan",
+    when: "Setelah menjawab adzan di Masjidil Haram / Nabawi",
+    ar: "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+    latin: "Allāhumma rabba hādzihid-da‘watit-tāmmah, waṣ-ṣalātil-qā’imah, āti Muḥammadanil-wasīlata wal-faḍīlah, wab‘atshu maqāmam maḥmūdanil-ladzī wa‘adtah.",
+    arti: "Ya Allah, Rabb pemilik seruan yang sempurna ini dan shalat yang akan didirikan, berilah Muhammad wasilah dan keutamaan, dan bangkitkanlah beliau di kedudukan terpuji yang telah Engkau janjikan.",
+    source: "HR. Al-Bukhari no. 614, dari Jabir bin Abdillah",
+    note: "Sebelumnya jawablah adzan dengan menirukan ucapan muadzin (HR. Al-Bukhari no. 611 & Muslim no. 385)."
+  },
+  "zamzam-ibnu-abbas": {
+    title: "Doa Ibnu Abbas saat Minum Zamzam",
+    when: "Boleh dibaca ketika minum air Zamzam",
+    ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ",
+    latin: "Allāhumma innī as’aluka ‘ilman nāfi‘ā, wa rizqan wāsi‘ā, wa syifā’an min kulli dā’.",
+    arti: "Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang luas, dan kesembuhan dari segala penyakit.",
+    source: "Atsar Ibnu Abbas – HR. Ad-Daruquthni 2/288 & Al-Hakim 1/473",
+    note: "Ini doa sahabat, bukan dari Nabi ﷺ, dan sanadnya diperselisihkan ulama (sebagian melemahkannya). Isinya doa kebaikan umum, jadi boleh dibaca; boleh juga berdoa dengan doa apa saja."
+  },
+  "adab-minum": {
+    title: "Adab Minum (termasuk Air Zamzam)",
+    when: "Awal minum membaca basmalah, selesai memuji Allah",
+    ar: "بِسْمِ اللَّهِ ... الْحَمْدُ لِلَّهِ",
+    latin: "Bismillāh … Al-ḥamdu lillāh.",
+    arti: "Dengan nama Allah … Segala puji bagi Allah.",
+    source: "Basmalah: HR. Al-Bukhari no. 5376 & Muslim no. 2022; memuji Allah setelah makan/minum: HR. Muslim no. 2734, dari Anas",
+    note: "Nabi ﷺ pernah minum Zamzam sambil berdiri (HR. Al-Bukhari no. 1637 & Muslim no. 2027) dan biasa minum dengan tiga kali tarikan napas (HR. Muslim no. 2028)."
+  },
+  "makan": {
+    title: "Doa Sebelum Makan (dan bila lupa)",
+    when: "Sebelum makan; bila lupa di awal, baca yang kedua",
+    ar: "بِسْمِ اللَّهِ. بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
+    latin: "Bismillāh. (Bila lupa:) Bismillāhi awwalahū wa ākhirah.",
+    arti: "Dengan nama Allah. (Bila lupa:) Dengan nama Allah di awal dan di akhirnya.",
+    source: "HR. Al-Bukhari no. 5376 & Muslim no. 2022; bila lupa: HR. Abu Dawud no. 3767 & At-Tirmidzi no. 1858, dari Aisyah (shahih)"
+  },
+  "setelah-makan": {
+    title: "Doa Setelah Makan",
+    when: "Selesai makan",
+    ar: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+    latin: "Al-ḥamdu lillāhil-ladzī aṭ‘amanī hādzā wa razaqanīhi min ghairi ḥaulin minnī wa lā quwwah.",
+    arti: "Segala puji bagi Allah yang telah memberiku makanan ini dan menganugerahkannya kepadaku tanpa daya dan kekuatan dariku.",
+    source: "HR. Abu Dawud no. 4023 & At-Tirmidzi no. 3458, dari Mu'adz bin Anas (hasan)"
+  },
+  "tidur": {
+    title: "Doa Sebelum Tidur",
+    when: "Saat berbaring hendak tidur",
+    ar: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+    latin: "Bismikallāhumma amūtu wa aḥyā.",
+    arti: "Dengan nama-Mu ya Allah, aku mati dan aku hidup.",
+    source: "HR. Al-Bukhari no. 6324, dari Hudzaifah"
+  },
+  "bangun": {
+    title: "Doa Bangun Tidur",
+    when: "Saat bangun tidur",
+    ar: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+    latin: "Al-ḥamdu lillāhil-ladzī aḥyānā ba‘da mā amātanā wa ilaihin-nusyūr.",
+    arti: "Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami dibangkitkan.",
+    source: "HR. Al-Bukhari no. 6312, dari Hudzaifah"
+  },
+  "masuk-wc": {
+    title: "Doa Masuk Kamar Mandi / WC",
+    when: "Sebelum masuk, dengan kaki kiri",
+    ar: "بِسْمِ اللَّهِ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+    latin: "Bismillāh. Allāhumma innī a‘ūdzu bika minal-khubutsi wal-khabā’its.",
+    arti: "Dengan nama Allah. Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.",
+    source: "HR. Al-Bukhari no. 142 & Muslim no. 375, dari Anas; basmalah: HR. At-Tirmidzi no. 606, dari Ali"
+  },
+  "keluar-wc": {
+    title: "Doa Keluar Kamar Mandi / WC",
+    when: "Setelah keluar, dengan kaki kanan",
+    ar: "غُفْرَانَكَ",
+    latin: "Ghufrānak.",
+    arti: "Aku memohon ampunan-Mu.",
+    source: "HR. Abu Dawud no. 30 & At-Tirmidzi no. 7, dari Aisyah (shahih)"
+  },
+  "hujan": {
+    title: "Ketika Turun Hujan",
+    when: "Saat hujan turun",
+    ar: "اللَّهُمَّ صَيِّبًا نَافِعًا",
+    latin: "Allāhumma ṣayyiban nāfi‘ā.",
+    arti: "Ya Allah, jadikanlah hujan ini hujan yang bermanfaat.",
+    source: "HR. Al-Bukhari no. 1032, dari Aisyah"
+  },
+  "sakit-sendiri": {
+    title: "Saat Merasa Sakit di Badan",
+    when: "Letakkan tangan di bagian yang sakit",
+    ar: "بِسْمِ اللَّهِ (٣×) أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ (٧×)",
+    latin: "Bismillāh (3x). A‘ūdzu billāhi wa qudratihī min syarri mā ajidu wa uḥādzir (7x).",
+    arti: "Dengan nama Allah (3x). Aku berlindung kepada Allah dan kekuasaan-Nya dari keburukan yang aku rasakan dan aku khawatirkan (7x).",
+    source: "HR. Muslim no. 2202, dari Utsman bin Abil 'Ash",
+    repeat: "Basmalah 3x, doa 7x"
+  },
+  "doakan-sakit": {
+    title: "Mendoakan Teman yang Sakit",
+    when: "Saat menjenguk jamaah yang sakit",
+    ar: "اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",
+    latin: "Allāhumma rabban-nās, adzhibil-ba’s, isyfi antasy-syāfī, lā syifā’a illā syifā’uk, syifā’an lā yughādiru saqamā.",
+    arti: "Ya Allah, Rabb manusia, hilangkanlah penyakit ini. Sembuhkanlah, Engkaulah Yang Maha Menyembuhkan. Tidak ada kesembuhan kecuali kesembuhan dari-Mu, kesembuhan yang tidak menyisakan penyakit.",
+    source: "HR. Al-Bukhari no. 5743 & Muslim no. 2191, dari Aisyah"
+  },
+  "kesulitan": {
+    title: "Saat Lelah atau Menghadapi Kesulitan",
+    when: "Ketika merasa berat, tersesat, atau kesulitan",
+    ar: "يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ",
+    latin: "Yā Ḥayyu yā Qayyūm, biraḥmatika astaghīts.",
+    arti: "Wahai Yang Maha Hidup, wahai Yang terus-menerus mengurus makhluk-Nya, dengan rahmat-Mu aku memohon pertolongan.",
+    source: "HR. At-Tirmidzi no. 3524, dari Anas (hasan)"
+  },
+  "hasbunallah": {
+    title: "Saat Khawatir atau Takut",
+    when: "Ketika cemas, misalnya terpisah dari rombongan",
+    ar: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+    latin: "Ḥasbunallāhu wa ni‘mal-wakīl.",
+    arti: "Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung.",
+    source: "QS. Ali 'Imran: 173; HR. Al-Bukhari no. 4563, dari Ibnu Abbas",
+    note: "Bila terpisah dari rombongan: tetap tenang, buka menu Hotel & Peta untuk titik kumpul, dan hubungi pembimbing/travel."
+  }
+});
+
 const TAHAP_DOA = [
   ["1. Berangkat dari Rumah", ["keluar-rumah", "pamit", "doa-keluarga", "safar", "naik-turun", "singgah", "masuk-kota"]],
-  ["2. Miqat & Ihram", ["niat", "isytirath", "talbiyah"]],
-  ["3. Masuk Masjidil Haram", ["masuk-masjid", "lihat-kabah"]],
+  ["2. Miqat & Ihram", ["pakaian", "niat", "isytirath", "talbiyah"]],
+  ["3. Masuk Masjidil Haram", ["masuk-masjid", "lihat-kabah", "setelah-adzan"]],
   ["4. Tawaf", ["hajar-aswad", "rukun-yamani"]],
-  ["5. Setelah Tawaf", ["maqam", "shalat-tawaf", "zamzam"]],
+  ["5. Setelah Tawaf", ["maqam", "shalat-tawaf", "zamzam", "zamzam-ibnu-abbas", "adab-minum"]],
   ["6. Sa'i", ["mendekati-shafa", "shafa-marwah", "lampu-hijau"]],
   ["7. Tahallul (Selesai Umroh)", ["tahallul", "keluar-masjid"]],
   ["8. Di Madinah", ["salam-nabi", "ziarah-kubur"]],
-  ["9. Pulang ke Tanah Air", ["pulang"]]
+  ["9. Pulang ke Tanah Air", ["pulang"]],
+  ["10. Doa Harian Selama Perjalanan", ["makan", "setelah-makan", "tidur", "bangun", "masuk-wc", "keluar-wc", "hujan", "sakit-sendiri", "doakan-sakit", "kesulitan", "hasbunallah"]]
 ];
 {
   const byId = new Map(CONTENT.doaUmroh.map((d) => [d.id, d]));
