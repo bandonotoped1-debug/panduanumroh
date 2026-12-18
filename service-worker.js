@@ -7,7 +7,7 @@
    • TIDAK di-cache: halaman & skrip admin, /api/, REST/Auth Supabase,
      RPC data jamaah, dan semua permintaan non-GET.
    ===================================================================== */
-const VERSION = "v3.2.0";
+const VERSION = "v3.2.1";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
 const IMAGES = `images-${VERSION}`;

@@ -44,21 +44,21 @@ const MAIN_MENU = [
   ["#/doa", "doa", "Zikir & Doa Umroh"],
   ["#/amalan", "amalan", LABELS.amalan],
   ["#/larangan", "larangan", "Larangan Saat Umroh"],
-  ["#/paket", "paket", "Paket Umroh"],
-  ["#/perlengkapan", "bag", "Perlengkapan Umroh"],
-  ["#/hotel", "hotel", "Hotel & Peta Lokasi"],
-  ["#/buku", "book", "Buku Panduan"],
+  ["#/tatacara", "steps", "Tata Cara Umroh"],
   ["#/counter/tawaf", "tawaf", "Counter Tawaf"],
   ["#/counter/sai", "sai", "Counter Sa'i"],
-  ["#/itinerary", "calendar", "Itinerary Perjalanan"],
-  ["#/profil", "idcard", "Data Jamaah (Saya)"],
+  ["#/sholat", "clock", "Waktu Sholat Saudi"],
+  ["#/hotel", "hotel", "Hotel & Peta Lokasi"],
+  ["#/peta", "map", "Peta Interaktif"],
+  ["#/tempat", "landmark", "Tempat Bersejarah"],
+  ["#/buku", "book", "Buku Panduan"],
   ["#/kontak", "phone", "Hubungi Travel"]
 ];
 const MORE_MENU = [
-  ["#/sholat", "clock", "Waktu Sholat Saudi"],
-  ["#/tatacara", "steps", "Tata Cara Umroh"],
-  ["#/tempat", "landmark", "Tempat Bersejarah"],
-  ["#/peta", "map", "Peta Interaktif"],
+  ["#/profil", "idcard", "Data Jamaah (Saya)"],
+  ["#/paket", "paket", "Paket Umroh"],
+  ["#/perlengkapan", "bag", "Perlengkapan Umroh"],
+  ["#/itinerary", "calendar", "Itinerary Perjalanan"],
   ["#/bawaan", "check", "Barang Bawaan"],
   ["#/affiliate", "affiliate", "Program Affiliate"]
 ];
@@ -69,8 +69,8 @@ function buildNav() {
   document.getElementById("bottomNav").innerHTML = NAV.map(([h, i, t, k]) => `<a href="${h}" data-nav="${k}">${ic(i)}<span>${t}</span></a>`).join("");
   document.getElementById("sideLinks").innerHTML = `
     ${NAV.map(([h, i, t, k]) => `<a href="${h}" data-nav="${k}">${ic(i)}<span>${t}</span></a>`).join("")}
-    <p class="side-sep">Layanan</p>${MAIN_MENU.slice(3).filter(([h]) => !["#/itinerary", "#/profil"].includes(h)).map(([h, i, t]) => `<a href="${h}">${ic(i)}<span>${esc(t)}</span></a>`).join("")}
-    <p class="side-sep">Fitur Lainnya</p>${MORE_MENU.map(([h, i, t]) => `<a href="${h}">${ic(i)}<span>${esc(t)}</span></a>`).join("")}`;
+    <p class="side-sep">Menu Utama</p>${MAIN_MENU.map(([h, i, t]) => `<a href="${h}">${ic(i)}<span>${esc(t)}</span></a>`).join("")}
+    <p class="side-sep">Fitur Lainnya</p>${MORE_MENU.filter(([h]) => !["#/itinerary", "#/profil"].includes(h)).map(([h, i, t]) => `<a href="${h}">${ic(i)}<span>${esc(t)}</span></a>`).join("")}`;
 }
 
 /* ---------- Drawer (mobile) / sidebar (desktop) ---------- */
