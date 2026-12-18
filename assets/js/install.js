@@ -7,13 +7,17 @@ import { esc, toast } from "./utils.js";
 
 const LATER_KEY = "installLater";
 const LATER_MS = 3 * 24 * 3600 * 1000;
-let deferred = null;
+let deferred = window.__bip || null;
 let shownThisVisit = false;
 let installedNow = false;
+let waiting = null;
+/* Buka halaman ini di aplikasi Chrome (keluar dari browser WhatsApp/Facebook/tab kustom) */
+const chromeIntent = () => `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
 
 const ua = navigator.userAgent || "";
 const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isInApp = /FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/i.test(ua);
+const isAndroid = /android/i.test(ua);
 const isMobile = /android|iphone|ipad|ipod|mobile/i.test(ua) || isIOS;
 
 export const isInstalled = () => installedNow || window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -26,6 +30,7 @@ const notify = () => listeners.forEach((fn) => { try { fn(); } catch {} });
 
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault(); deferred = e; notify();
+  if (waiting) { waiting(); return; }
   maybeShow();
 });
 window.addEventListener("appinstalled", () => {
@@ -56,6 +61,14 @@ function stepsHtml() {
 
 /* Tekan tombol Pasang: pakai dialog bawaan bila ada, kalau tidak tampilkan panduan */
 export async function doInstall() {
+  if (!deferred && isAndroid && !isInApp) {
+    /* Chrome kadang baru memberi izin pasang beberapa detik setelah halaman dibuka: tunggu sebentar */
+    const btns = document.querySelectorAll(".if-go, [data-install]");
+    btns.forEach((b) => { b.disabled = true; b.dataset.t = b.textContent; b.textContent = "⏳ Menyiapkan…"; });
+    await new Promise((res) => { waiting = res; setTimeout(res, 4000); });
+    waiting = null;
+    btns.forEach((b) => { b.disabled = false; b.textContent = b.dataset.t; });
+  }
   if (deferred) {
     const ev = deferred;
     deferred = null;
@@ -94,7 +107,7 @@ function showFloat(guide = false) {
         <p>Cukup ketuk ikon di layar HP, tanpa perlu buka Chrome. Tetap bisa dibaca saat sinyal lemah.</p></div></div>
       ${canPrompt ? "" : stepsHtml()}
       <div class="if-btns">
-        ${canPrompt ? `<button class="btn if-go" type="button">📲 Pasang Sekarang</button>` : `<button class="btn if-ok" type="button">Baik, saya mengerti</button>`}
+        ${canPrompt ? `<button class="btn if-go" type="button">📲 Pasang Sekarang</button>` : isAndroid ? `<a class="btn if-chrome" href="${esc(chromeIntent())}">🌐 Buka di Aplikasi Chrome</a><button class="btn outline if-ok" type="button">Baik, saya mengerti</button>` : `<button class="btn if-ok" type="button">Baik, saya mengerti</button>`}
         <button class="if-later" type="button">Nanti saja</button>
       </div></div>`;
   document.body.appendChild(el);

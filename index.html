@@ -12,6 +12,10 @@
   <meta name="apple-mobile-web-app-title" content="Umroh">
   <link rel="manifest" id="manifestLink" href="/manifest.webmanifest">
   <script>
+    /* Tangkap izin pasang Chrome sedini mungkin (sebelum modul JS selesai dimuat) */
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__bip = e; });
+  </script>
+  <script>
     /* Manifest per travel: /travel/<slug>/ → /travel/<slug>/manifest.webmanifest (fungsi Vercel /api/manifest) */
     (function () { var m = location.pathname.match(/^\/travel\/([a-z0-9-]+)/i); if (m) document.getElementById("manifestLink").href = "/travel/" + m[1].toLowerCase() + "/manifest.webmanifest"; })();
   </script>
