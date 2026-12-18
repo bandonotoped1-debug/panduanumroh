@@ -1,6 +1,6 @@
 -- Ganti nama & logo travel, lalu tambah 3 paket dari brosur
 update public.travels set name = 'Alliya Khair Haramainku Blitar' where slug = 'haramainku';
-update public.travel_settings set logo_url = 'https://panduanumroh-pi.vercel.app/assets/images/travel/logo-alliya.png'
+update public.travel_settings set logo_url = 'https://panduanumroh-pi.vercel.app/assets/images/travel/logo-alliya.png', whatsapp_number = '085755591040'
   where travel_id = (select id from public.travels where slug = 'haramainku');
 insert into public.umrah_packages (travel_id, name, image_url, price, duration_days, departure_date, facilities, description, is_active, sort_order)
 select t.id, v.name, v.img, v.price, v.days, v.dep::date, v.fac, v.descr, true, v.ord
