@@ -41,8 +41,8 @@ export const DEMO = {
   ],
   guide_books: [],
   jamaah: [
-    { id: id(51), travel_id: T, full_name: "Siti Aminah", gender: "P", phone: "081200001111", package_id: id(11), payment_status: "Lunas", document_status: "Lengkap", departure_status: "Siap Berangkat", access_code: "DEMO1234", room_number: "512", affiliate_id: id(61) },
-    { id: id(52), travel_id: T, full_name: "Ahmad Fauzi", gender: "L", phone: "081200002222", package_id: id(11), payment_status: "DP", document_status: "Sebagian", departure_status: "Terdaftar", access_code: "DEMO5678", affiliate_id: id(61) },
+    { id: id(51), travel_id: T, full_name: "Siti Aminah", gender: "P", phone: "081200001111", package_id: id(11), payment_status: "Lunas", document_status: "Lengkap", departure_status: "Siap Berangkat", access_code: "DEMO1234", room_number: "512", affiliate_id: id(61), birth_place: "Blitar", birth_date: "1962-05-14", passport_name: "SITI AMINAH", passport_number: "C1234567", passport_issue_place: "Kanim Blitar", passport_issue_date: "2023-01-10", passport_expiry: "2028-01-10", visa_status: "Terbit", visa_number: "6012345678", meningitis_vaccine_date: "2026-12-01", uniform_size: "L", emergency_name: "Ahmad Rizki", emergency_relation: "Anak", emergency_phone: "081300001111", health_notes: "Darah tinggi, butuh kursi roda saat sa'i" },
+    { id: id(52), travel_id: T, full_name: "Ahmad Fauzi", gender: "L", phone: "081200002222", package_id: id(11), payment_status: "DP", document_status: "Sebagian", departure_status: "Terdaftar", access_code: "DEMO5678", affiliate_id: id(61), passport_number: "B7654321", passport_expiry: "2027-05-01", visa_status: "Diproses" },
     { id: id(53), travel_id: T, full_name: "Hj. Maryam", gender: "P", phone: "081200003333", package_id: id(12), payment_status: "Belum Bayar", document_status: "Belum Lengkap", departure_status: "Terdaftar", access_code: "DEMO9012" }
   ],
   affiliates: [

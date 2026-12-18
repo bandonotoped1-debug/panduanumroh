@@ -162,3 +162,4 @@ body.admin {
 .stat small { color: #2d2340; font-size: .88rem; }
 .st-ico { background: none; width: 44px; height: 40px; color: var(--primary); }
 .st-ico .icp { width: 38px; height: 38px; }
+.form-grid .form-sec { grid-column: 1 / -1; margin: .9rem 0 0; padding-top: .7rem; border-top: 1px dashed var(--line, #e5e0ee); color: var(--primary, #54218A); font-size: 1rem; }

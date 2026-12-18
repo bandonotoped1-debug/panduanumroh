@@ -17,6 +17,14 @@ const state = { db: null, travel: null, client: null, seq: 0 };
 /* ---------- Pilihan status ---------- */
 const PAY = ["Belum Bayar", "DP", "Cicilan", "Lunas"];
 const DOCS = ["Belum Lengkap", "Sebagian", "Lengkap"];
+const VISA = ["Belum Diajukan", "Diproses", "Terbit", "Ditolak"];
+/* Peringatan bila paspor habis < 6 bulan dari tanggal berangkat (atau dari hari ini) */
+function paspor6(r, ctx) {
+  if (!r.passport_expiry) return "";
+  const dep = (ctx.packages.find((p) => p.id === r.package_id) || {}).departure_date;
+  const base = new Date(dep || Date.now()); base.setMonth(base.getMonth() + 6);
+  return new Date(r.passport_expiry) < base ? "⚠️ Paspor < 6 bln" : "";
+}
 const DEPART = ["Terdaftar", "Siap Berangkat", "Berangkat", "Selesai", "Batal"];
 const KINDS = [["doa", "Zikir & Doa"], ["amalan", "Amalan"], ["larangan", "Larangan"], ["artikel", "Materi lain"]];
 
@@ -25,7 +33,7 @@ const genCode = () => {
   const r = crypto.getRandomValues(new Uint8Array(8));
   return Array.from(r, (x) => A[x % A.length]).join("");
 };
-const statusCls = (v) => /lunas|lengkap|siap|berangkat|selesai/i.test(v || "") && !/belum/i.test(v || "") ? "ok" : /belum|batal/i.test(v || "") ? "danger" : "warn";
+const statusCls = (v) => /lunas|lengkap|siap|berangkat|selesai|terbit/i.test(v || "") && !/belum/i.test(v || "") ? "ok" : /belum|batal|ditolak/i.test(v || "") ? "danger" : "warn";
 
 /* ---------- Definisi modul CRUD ---------- */
 const MODULES = [
@@ -116,13 +124,34 @@ const MODULES = [
   },
   {
     key: "jamaah", table: "jamaah", title: "Data Jamaah", icon: "users", desc: "Kelola data jamaah & status keberangkatan",
-    order: [["full_name", true]], search: ["full_name", "phone", "identity_number", "access_code"],
-    filters: [{ k: "payment_status", label: "Pembayaran", options: PAY }, { k: "departure_status", label: "Keberangkatan", options: DEPART }, { k: "package_id", label: "Paket", options: "packages" }, { k: "affiliate_id", label: "Affiliate", options: "affiliates" }],
+    order: [["full_name", true]], search: ["full_name", "phone", "identity_number", "passport_number", "access_code"],
+    filters: [{ k: "payment_status", label: "Pembayaran", options: PAY }, { k: "visa_status", label: "Visa", options: VISA }, { k: "departure_status", label: "Keberangkatan", options: DEPART }, { k: "package_id", label: "Paket", options: "packages" }, { k: "affiliate_id", label: "Affiliate", options: "affiliates" }],
     fields: [
       { k: "full_name", label: "Nama lengkap", type: "text", required: true, max: 120 },
       { k: "phone", label: "No. HP / WhatsApp", type: "tel", required: true, pattern: "^[0-9+ \\-]{8,20}$", hint: "4 digit terakhir dipakai jamaah untuk melihat datanya." },
-      { k: "identity_number", label: "No. identitas (NIK/Paspor)", type: "text", max: 40 },
+      { k: "identity_number", label: "NIK (No. KTP)", type: "text", max: 40 },
       { k: "gender", label: "Jenis kelamin", type: "select", options: [["", "-"], ["L", "Laki-laki"], ["P", "Perempuan"]] },
+      { k: "birth_place", label: "Tempat lahir", type: "text", max: 60 },
+      { k: "birth_date", label: "Tanggal lahir", type: "date" },
+      { k: "address", label: "Alamat", type: "textarea", max: 300 },
+      { type: "heading", label: "🛂 Paspor" },
+      { k: "passport_name", label: "Nama sesuai paspor", type: "text", max: 120, hint: "Tulis persis seperti di paspor, dipakai untuk visa & tiket." },
+      { k: "passport_number", label: "No. paspor", type: "passport" },
+      { k: "passport_issue_place", label: "Kantor imigrasi penerbit", type: "text", max: 60 },
+      { k: "passport_issue_date", label: "Tanggal terbit paspor", type: "date" },
+      { k: "passport_expiry", label: "Paspor berlaku sampai", type: "date", hint: "Paspor harus masih berlaku minimal 6 bulan dari tanggal berangkat." },
+      { type: "heading", label: "📑 Visa & Kesehatan" },
+      { k: "visa_status", label: "Status visa", type: "select", options: VISA.map((x) => [x, x]), def: "Belum Diajukan" },
+      { k: "visa_number", label: "No. visa", type: "text", max: 30 },
+      { k: "visa_issue_date", label: "Tanggal terbit visa", type: "date" },
+      { k: "meningitis_vaccine_date", label: "Tanggal vaksin meningitis", type: "date", hint: "Vaksin meningitis disyaratkan untuk jamaah umroh." },
+      { k: "health_notes", label: "Catatan kesehatan (penyakit, alergi, perlu kursi roda) — hanya admin", type: "textarea", max: 500 },
+      { k: "uniform_size", label: "Ukuran seragam / baju", type: "select", options: [["", "-"], ...["S", "M", "L", "XL", "XXL", "XXXL"].map((x) => [x, x])] },
+      { type: "heading", label: "☎️ Kontak Darurat (keluarga di Indonesia)" },
+      { k: "emergency_name", label: "Nama kontak darurat", type: "text", max: 120 },
+      { k: "emergency_relation", label: "Hubungan", type: "text", max: 40, hint: "Contoh: anak, suami, istri, saudara." },
+      { k: "emergency_phone", label: "No. HP kontak darurat", type: "tel", pattern: "^[0-9+ \\-]{8,20}$" },
+      { type: "heading", label: "✈️ Paket & Status" },
       { k: "package_id", label: "Paket", type: "select", options: "packages" },
       { k: "affiliate_id", label: "Dirujuk oleh (affiliate)", type: "select", options: "affiliates", hint: "Isi bila jamaah mendaftar lewat kode referensi affiliate." },
       { k: "room_number", label: "No. kamar", type: "text", max: 20 },
@@ -132,7 +161,7 @@ const MODULES = [
       { k: "access_code", label: "Kode akses jamaah", type: "code", required: true, hint: "Berikan ke jamaah untuk Masuk Jamaah (bersama 4 angka terakhir nomor HP-nya). Mengganti kode akan mengeluarkan jamaah dari semua HP." },
       { k: "notes", label: "Catatan internal (tidak tampil ke jamaah)", type: "textarea", full: true }
     ],
-    card: (r, ctx) => ({ title: r.full_name, ico: r.gender === "P" ? "🧕" : "👳", sub: [r.phone, ctx.pkgName(r.package_id), r.affiliate_id && "🤝 " + ctx.affName(r.affiliate_id)].filter(Boolean).join(" • "), right: r.access_code ? `<code>${esc(r.access_code)}</code>` : "", badges: [[r.payment_status || "-", statusCls(r.payment_status)], [r.document_status || "-", statusCls(r.document_status)], [r.departure_status || "-", statusCls(r.departure_status)]] })
+    card: (r, ctx) => ({ title: r.full_name, ico: r.gender === "P" ? "🧕" : "👳", sub: [r.phone, ctx.pkgName(r.package_id), r.affiliate_id && "🤝 " + ctx.affName(r.affiliate_id)].filter(Boolean).join(" • "), right: r.access_code ? `<code>${esc(r.access_code)}</code>` : "", badges: [[r.payment_status || "-", statusCls(r.payment_status)], [r.document_status || "-", statusCls(r.document_status)], ["Visa: " + (r.visa_status || "Belum Diajukan"), statusCls(r.visa_status)], [r.departure_status || "-", statusCls(r.departure_status)], ...(paspor6(r, ctx) ? [[paspor6(r, ctx), "warn"]] : [])] })
   },
   {
     key: "affiliate", table: "affiliates", title: "Affiliate", icon: "affiliate", desc: "Kelola agen, kode referensi & komisi",
@@ -482,6 +511,7 @@ async function crudView(view, mod) {
 
 /* ---------- Form tambah/ubah ---------- */
 function fieldHtml(f, v) {
+  if (f.type === "heading") return `<h4 class="form-sec">${esc(f.label)}</h4>`;
   const id = "f_" + f.k;
   const val = v == null ? (f.def ?? "") : v;
   const req = f.required ? " required" : "";
@@ -493,6 +523,7 @@ function fieldHtml(f, v) {
     case "select": return wrap(`${lab}<select id="${id}" name="${f.k}"${req}>${(f._opts || f.options).map(([o, l]) => `<option value="${esc(o)}" ${String(o) === String(val ?? "") ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>${hint}`);
     case "checkbox": return wrap(`<label class="switch"><input type="checkbox" id="${id}" name="${f.k}" ${val === true || val === "true" ? "checked" : ""}> ${esc(f.label)}</label>`);
     case "money": return wrap(`${lab}<input id="${id}" name="${f.k}" inputmode="numeric" value="${val === "" || val == null ? "" : esc(Number(val).toLocaleString("id-ID"))}" placeholder="0"${req} data-money>${hint}`);
+    case "passport": return wrap(`${lab}<input id="${id}" name="${f.k}" value="${esc(val)}" maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="Contoh: C1234567">${hint}`);
     case "code": return wrap(`${lab}<div class="copy-row"><input id="${id}" name="${f.k}" value="${esc(val || genCode())}" maxlength="16" autocapitalize="characters"${req}><button type="button" class="btn outline" data-gen>Buat baru</button></div>${hint}`);
     case "image": case "pdf": {
       const u = safeUrl(val);
@@ -547,6 +578,7 @@ function readForm(form, fields) {
     else if (f.type === "money") v = el.value.replace(/\D/g, "") === "" ? null : Number(el.value.replace(/\D/g, ""));
     else if (f.type === "number") v = el.value === "" ? null : Number(el.value);
     else if (f.type === "code") v = el.value.trim().toUpperCase();
+    else if (f.type === "passport") v = el.value.replace(/\s/g, "").toUpperCase() || null;
     else v = el.value.trim() === "" ? null : el.value.trim();
     values[f.k] = v;
   }
@@ -559,10 +591,12 @@ function readForm(form, fields) {
     if (v == null || v === "" || f.type === "checkbox") continue;
     if (f.type === "number" && (Number.isNaN(v) || (f.min != null && v < f.min) || (f.max != null && v > f.max))) { focusErr(form, f); return { error: `“${f.label}” tidak valid` }; }
     if (f.pattern && !new RegExp(f.pattern).test(String(v))) { focusErr(form, f); return { error: `Format “${f.label}” tidak valid` }; }
+    if (f.type === "passport" && !/^[A-Z0-9]{5,20}$/.test(v)) { focusErr(form, f); return { error: `“${f.label}” hanya huruf/angka (5–20)` }; }
+    if (f.type === "tel" && f.pattern && !new RegExp(f.pattern).test(v)) { focusErr(form, f); return { error: `“${f.label}” tidak valid` }; }
     if (f.type === "code" && !/^[A-Z0-9]{6,16}$/.test(v)) { focusErr(form, f); return { error: `“${f.label}” harus 6–16 huruf/angka` }; }
     if (f.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { focusErr(form, f); return { error: "Format email tidak valid" }; }
     if (f.type === "url" && !safeUrl(v)) { focusErr(form, f); return { error: `“${f.label}” harus diawali https://` }; }
-    if (f.max && f.type === "text" && String(v).length > f.max) { focusErr(form, f); return { error: `“${f.label}” terlalu panjang` }; }
+    if (f.max && (f.type === "text" || f.type === "textarea") && String(v).length > f.max) { focusErr(form, f); return { error: `“${f.label}” terlalu panjang` }; }
     if (el) el.classList.remove("invalid");
   }
   return { values };
@@ -622,7 +656,7 @@ function openForm(mod, row, ctx, done) {
 
 /* ---------- Ekspor CSV jamaah ---------- */
 function exportCsv(rows, ctx) {
-  const cols = [["full_name", "Nama"], ["phone", "No HP"], ["identity_number", "No Identitas"], ["gender", "JK"], ["package_id", "Paket"], ["room_number", "Kamar"], ["payment_status", "Pembayaran"], ["document_status", "Dokumen"], ["departure_status", "Keberangkatan"], ["access_code", "Kode Akses"]];
+  const cols = [["full_name", "Nama"], ["phone", "No HP"], ["identity_number", "NIK"], ["gender", "JK"], ["birth_place", "Tempat Lahir"], ["birth_date", "Tgl Lahir"], ["passport_name", "Nama di Paspor"], ["passport_number", "No Paspor"], ["passport_issue_place", "Kantor Imigrasi"], ["passport_issue_date", "Paspor Terbit"], ["passport_expiry", "Paspor Habis"], ["visa_status", "Status Visa"], ["visa_number", "No Visa"], ["meningitis_vaccine_date", "Vaksin Meningitis"], ["uniform_size", "Ukuran Baju"], ["emergency_name", "Kontak Darurat"], ["emergency_relation", "Hubungan"], ["emergency_phone", "HP Darurat"], ["package_id", "Paket"], ["room_number", "Kamar"], ["payment_status", "Pembayaran"], ["document_status", "Dokumen"], ["departure_status", "Keberangkatan"], ["access_code", "Kode Akses"]];
   const cell = (v) => {
     let s = String(v ?? "");
     if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // cegah formula injection di Excel

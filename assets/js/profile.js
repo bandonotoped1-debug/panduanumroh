@@ -30,7 +30,17 @@ function demoProfile(tok) {
   const p = DEMO.umrah_packages.find((x) => x.id === j.package_id) || {};
   return { full_name: j.full_name, phone_masked: "•".repeat(String(j.phone).length - 4) + String(j.phone).slice(-4), gender: j.gender,
     package_name: p.name, departure_date: p.departure_date, duration_days: p.duration_days, facilities: p.facilities,
-    room_number: j.room_number || null, payment_status: j.payment_status, document_status: j.document_status, departure_status: j.departure_status };
+    room_number: j.room_number || null, payment_status: j.payment_status, document_status: j.document_status, departure_status: j.departure_status,
+    passport_name: j.passport_name || null, passport_masked: mask(j.passport_number), passport_expiry: j.passport_expiry || null,
+    visa_status: j.visa_status || "Belum Diajukan", visa_masked: mask(j.visa_number), meningitis_vaccine_date: j.meningitis_vaccine_date || null,
+    uniform_size: j.uniform_size || null, emergency_name: j.emergency_name || null, emergency_relation: j.emergency_relation || null };
+}
+function mask(v) { return v ? "•".repeat(Math.max(String(v).length - 4, 0)) + String(v).slice(-4) : null; }
+/* Paspor harus berlaku minimal 6 bulan dari tanggal berangkat */
+function pasporKurang(me) {
+  if (!me.passport_expiry) return false;
+  const base = new Date(me.departure_date || Date.now()); base.setMonth(base.getMonth() + 6);
+  return new Date(me.passport_expiry) < base;
 }
 
 async function login(code, last4) {
@@ -74,7 +84,7 @@ export async function currentJamaah() {
 
 const statusBadge = (v) => {
   const s = String(v || "-").toLowerCase();
-  const cls = /lunas|lengkap|siap|berangkat|selesai/.test(s) && !/belum/.test(s) ? "ok" : /belum|batal/.test(s) ? "danger" : "warn";
+  const cls = /lunas|lengkap|siap|berangkat|selesai|terbit/.test(s) && !/belum/.test(s) ? "ok" : /belum|batal|ditolak/.test(s) ? "danger" : "warn";
   return `<span class="badge ${cls}">${esc(v || "-")}</span>`;
 };
 const STATUS_TIP = {
@@ -151,6 +161,18 @@ function profil(app) {
         ${[["💳 Pembayaran", me.payment_status], ["📄 Dokumen", me.document_status], ["✈️ Keberangkatan", me.departure_status]].map(([l, v]) => `
           <li><div class="st-head"><span>${l}</span>${statusBadge(v)}</div>${STATUS_TIP[v] ? `<small class="muted">${esc(STATUS_TIP[v])}</small>` : ""}</li>`).join("")}
       </ul>
+      <h4 class="me-sub">🛂 Paspor & Visa</h4>
+      <dl class="kv">
+        ${row("Nama di paspor", esc(me.passport_name || "Belum diisi travel"))}
+        ${row("No. paspor", me.passport_masked ? esc(me.passport_masked) : "Belum diisi")}
+        ${me.passport_expiry ? row("Berlaku sampai", `<b>${esc(tglPendek(me.passport_expiry))}</b>`) : ""}
+        ${row("Status visa", statusBadge(me.visa_status || "Belum Diajukan"))}
+        ${me.visa_masked ? row("No. visa", esc(me.visa_masked)) : ""}
+        ${row("Vaksin meningitis", me.meningitis_vaccine_date ? esc(tglPendek(me.meningitis_vaccine_date)) : "Belum tercatat")}
+        ${me.uniform_size ? row("Ukuran seragam", esc(me.uniform_size)) : ""}
+      </dl>
+      ${pasporKurang(me) ? `<div class="notice err">⚠️ Masa berlaku paspor Anda kurang dari 6 bulan dari tanggal berangkat. Segera hubungi travel untuk perpanjangan.</div>` : ""}
+      ${me.emergency_name ? `<h4 class="me-sub">☎️ Kontak Darurat</h4><dl class="kv">${row("Nama", esc(me.emergency_name))}${me.emergency_relation ? row("Hubungan", esc(me.emergency_relation)) : ""}</dl>` : ""}
       <dl class="kv">
         ${me.phone_masked ? row("No. HP", esc(me.phone_masked)) : ""}
         ${me.gender ? row("Jenis kelamin", me.gender === "L" ? "Laki-laki" : "Perempuan") : ""}
