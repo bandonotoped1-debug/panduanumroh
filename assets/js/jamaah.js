@@ -3,6 +3,7 @@
    Tidak perlu login. Identitas travel diambil dari database berdasarkan
    slug (/travel/<slug>/ atau ?travel=<slug>).
    ===================================================================== */
+import { installCardHtml, doInstall, onInstallChange, maybeShow } from "./install.js";
 import { esc, toast, store, closeSheet, waLink, waNumber, renderLogo, pageHead } from "./utils.js";
 import { ctx, loadTravel, runLeave, travelName } from "./data.js";
 import { LABELS } from "./labels.js";
@@ -154,25 +155,14 @@ function kontak(app) {
   renderLogo(app.querySelector("[data-logo-k]"), s.logo_url, travelName());
 }
 
-/* ---------- Pasang aplikasi (PWA) ---------- */
-let deferredPrompt = null;
-window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; renderInstallCard(); });
+/* ---------- Pasang aplikasi (PWA) — lihat install.js ---------- */
 function renderInstallCard() {
   const el = document.getElementById("installCard");
   if (!el) return;
-  if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) { el.innerHTML = ""; return; }
-  if (deferredPrompt) {
-    el.innerHTML = `<div class="card install"><div><h3>📲 Pasang di Layar HP</h3><p class="small muted">Buka lebih cepat tanpa browser, tetap bisa dibaca saat sinyal lemah.</p></div><button class="btn" id="installBtn">Pasang</button></div>`;
-    el.querySelector("#installBtn").onclick = async () => {
-      deferredPrompt.prompt();
-      const r = await deferredPrompt.userChoice;
-      if (r.outcome === "accepted") toast("Aplikasi dipasang", "ok");
-      deferredPrompt = null; renderInstallCard();
-    };
-  } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-    el.innerHTML = `<div class="card install"><div><h3>📲 Pasang di iPhone</h3><p class="small">Ketuk <b>Bagikan</b> di Safari, lalu pilih <b>“Tambah ke Layar Utama”</b>.</p></div></div>`;
-  } else el.innerHTML = "";
+  el.innerHTML = installCardHtml();
+  el.querySelector("[data-install]")?.addEventListener("click", doInstall);
 }
+onInstallChange(renderInstallCard);
 
 /* ---------- Router ---------- */
 const pages = { home, kontak, ...prayerPages, ...guidePages, ...counterPages, ...packagePages, ...equipmentPages, ...hotelPages, ...itineraryPages, ...profilePages, ...affiliatePages };
@@ -219,7 +209,7 @@ netState();
 /* ---------- Mulai ---------- */
 captureRef();
 buildNav();
-loadTravel().then(() => { applyBrand(); inAppNav = 0; route(); });
+loadTravel().then(() => { applyBrand(); inAppNav = 0; route(); maybeShow(); });
 app.innerHTML = `<div class="boot"><div class="spinner" aria-hidden="true"></div><p class="muted">Memuat…</p></div>`;
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
