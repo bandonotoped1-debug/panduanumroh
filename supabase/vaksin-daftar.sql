@@ -78,3 +78,6 @@ end $$;
 
 revoke all on function public.vaksin_daftar(text, text, text, text, date, text, text, text) from public;
 grant execute on function public.vaksin_daftar(text, text, text, text, date, text, text, text) to anon, authenticated;
+
+-- Muat ulang cache API agar tabel & fungsi baru langsung terbaca
+notify pgrst, 'reload schema';
