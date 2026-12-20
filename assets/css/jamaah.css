@@ -517,3 +517,15 @@ a.live-play { display: block; }
 .im-txt small { color: var(--muted); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .02em; }
 .im-txt b { font-size: 1.05rem; overflow-wrap: anywhere; }
 .im-txt em { font-style: normal; font-size: .9rem; color: var(--muted); }
+
+/* ---------- Vaksin Umroh ---------- */
+.vk-card h3 { margin-bottom: .5rem; }
+.vk-list li { padding: .4rem 0; border-bottom: 1px dashed var(--line); line-height: 1.5; }
+.vk-list li:last-child { border-bottom: 0; }
+.vk-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: .4rem; line-height: 1.5; }
+.vk-lbl { display: block; font-weight: 700; margin-bottom: .7rem; }
+.vk-lbl input, .vk-lbl select { margin-top: .3rem; font-weight: 400; }
+.vk-hasil { background: var(--primary-soft, #e8f5ee); border-radius: 12px; padding: .6rem .8rem; }
+.vk-hasil p { margin: .3rem 0; }
+.vk-ok { color: #155c35; font-weight: 700; }
+.vk-bad { color: #b42318; font-weight: 700; }

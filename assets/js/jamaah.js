@@ -6,6 +6,7 @@
 import { pages as imamPages } from "./imam.js";
 import { mountQuotes } from "./quotes.js";
 import { pages as livePages } from "./live.js";
+import { pages as vaksinPages } from "./vaksin.js";
 import { installCardHtml, doInstall, onInstallChange, maybeShow } from "./install.js";
 import { esc, toast, store, closeSheet, waLink, waNumber, renderLogo, pageHead } from "./utils.js";
 import { ctx, loadTravel, runLeave, travelName } from "./data.js";
@@ -66,10 +67,11 @@ const MORE_MENU = [
   ["#/perlengkapan", "bag", "Perlengkapan Umroh"],
   ["#/itinerary", "calendar", "Itinerary Perjalanan"],
   ["#/bawaan", "check", "Barang Bawaan"],
+  ["#/vaksin", "vaksin", "Vaksin Meningitis & Polio"],
   ["#/affiliate", "affiliate", "Program Affiliate"]
 ];
 const NAV = [["#/", "home", "Beranda", "home"], ["#/panduan", "book", "Panduan", "panduan"], ["#/counter", "tawaf", "Counter", "counter"], ["#/itinerary", "calendar", "Itinerary", "itinerary"], ["#/profil", "user", "Profil", "profil"]];
-const NAV_OF = { home: "home", panduan: "panduan", doa: "panduan", amalan: "panduan", larangan: "panduan", tatacara: "panduan", kategori: "panduan", buku: "panduan", sholat: "panduan", tempat: "panduan", bawaan: "panduan", peta: "panduan", counter: "counter", itinerary: "itinerary", profil: "profil", live: "panduan", imam: "panduan" };
+const NAV_OF = { home: "home", panduan: "panduan", doa: "panduan", amalan: "panduan", larangan: "panduan", tatacara: "panduan", kategori: "panduan", buku: "panduan", sholat: "panduan", tempat: "panduan", bawaan: "panduan", peta: "panduan", counter: "counter", itinerary: "itinerary", profil: "profil", live: "panduan", imam: "panduan", vaksin: "panduan" };
 
 function buildNav() {
   document.getElementById("bottomNav").innerHTML = NAV.map(([h, i, t, k]) => `<a href="${h}" data-nav="${k}">${ic(i)}<span>${t}</span></a>`).join("");
@@ -172,7 +174,7 @@ function renderInstallCard() {
 onInstallChange(renderInstallCard);
 
 /* ---------- Router ---------- */
-const pages = { home, kontak, ...prayerPages, ...guidePages, ...counterPages, ...packagePages, ...equipmentPages, ...hotelPages, ...itineraryPages, ...profilePages, ...affiliatePages, ...livePages, ...imamPages };
+const pages = { home, kontak, ...prayerPages, ...guidePages, ...counterPages, ...packagePages, ...equipmentPages, ...hotelPages, ...itineraryPages, ...profilePages, ...affiliatePages, ...livePages, ...imamPages, ...vaksinPages };
 let routeSeq = 0;
 function route() {
   const [, name = "", ...rest] = (location.hash || "#/").split("/");
