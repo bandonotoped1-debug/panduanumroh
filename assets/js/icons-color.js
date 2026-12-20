@@ -44,6 +44,7 @@ const S = {
     <path d="M24 40s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z" fill="${R}"/><circle cx="24" cy="25" r="3.4" fill="#fff"/>`,
   affiliate: `<circle cx="14" cy="13" r="6" fill="${G}"/><path d="M3 33a11 11 0 0 1 22 0z" fill="${G}"/><circle cx="34" cy="13" r="6" fill="${GD}"/><path d="M23 33a11 11 0 0 1 22 0z" fill="${GD}"/>
     <circle cx="24" cy="36" r="10" fill="${Y}" stroke="#fff" stroke-width="2"/><text x="24" y="40.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">Rp</text>`,
+  live: `<rect x="3" y="9" width="42" height="30" rx="6" fill="${R}"/><path d="M20 17v14l12-7z" fill="#fff"/><circle cx="38" cy="15" r="3" fill="#fff"/><rect x="15" y="41" width="18" height="3" rx="1.5" fill="${K}"/>`,
   check: `<rect x="7" y="6" width="34" height="38" rx="4" fill="${Y}"/><rect x="16" y="3" width="16" height="7" rx="2" fill="${YD}"/><rect x="11" y="13" width="26" height="27" rx="2" fill="#fff"/>
     <path d="M15 21l3 3 5-6M15 32l3 3 5-6" stroke="${G}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 21h6M27 32h6" stroke="#c9ccd1" stroke-width="2.6" stroke-linecap="round"/>`
 };

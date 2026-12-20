@@ -3,6 +3,7 @@
    Tidak perlu login. Identitas travel diambil dari database berdasarkan
    slug (/travel/<slug>/ atau ?travel=<slug>).
    ===================================================================== */
+import { pages as livePages } from "./live.js";
 import { installCardHtml, doInstall, onInstallChange, maybeShow } from "./install.js";
 import { esc, toast, store, closeSheet, waLink, waNumber, renderLogo, pageHead } from "./utils.js";
 import { ctx, loadTravel, runLeave, travelName } from "./data.js";
@@ -51,6 +52,7 @@ const MAIN_MENU = [
   ["#/sholat", "clock", "Waktu Sholat Saudi"],
   ["#/hotel", "hotel", "Hotel & Peta Lokasi"],
   ["#/peta", "map", "Peta Interaktif"],
+  ["#/live", "live", "Live Makkah & Madinah"],
   ["#/tempat", "landmark", "Tempat Bersejarah"],
   ["#/buku", "book", "Buku Panduan"],
   ["#/kontak", "phone", "Hubungi Travel"]
@@ -64,7 +66,7 @@ const MORE_MENU = [
   ["#/affiliate", "affiliate", "Program Affiliate"]
 ];
 const NAV = [["#/", "home", "Beranda", "home"], ["#/panduan", "book", "Panduan", "panduan"], ["#/counter", "tawaf", "Counter", "counter"], ["#/itinerary", "calendar", "Itinerary", "itinerary"], ["#/profil", "user", "Profil", "profil"]];
-const NAV_OF = { home: "home", panduan: "panduan", doa: "panduan", amalan: "panduan", larangan: "panduan", tatacara: "panduan", kategori: "panduan", buku: "panduan", sholat: "panduan", tempat: "panduan", bawaan: "panduan", peta: "panduan", counter: "counter", itinerary: "itinerary", profil: "profil" };
+const NAV_OF = { home: "home", panduan: "panduan", doa: "panduan", amalan: "panduan", larangan: "panduan", tatacara: "panduan", kategori: "panduan", buku: "panduan", sholat: "panduan", tempat: "panduan", bawaan: "panduan", peta: "panduan", counter: "counter", itinerary: "itinerary", profil: "profil", live: "panduan" };
 
 function buildNav() {
   document.getElementById("bottomNav").innerHTML = NAV.map(([h, i, t, k]) => `<a href="${h}" data-nav="${k}">${ic(i)}<span>${t}</span></a>`).join("");
@@ -165,7 +167,7 @@ function renderInstallCard() {
 onInstallChange(renderInstallCard);
 
 /* ---------- Router ---------- */
-const pages = { home, kontak, ...prayerPages, ...guidePages, ...counterPages, ...packagePages, ...equipmentPages, ...hotelPages, ...itineraryPages, ...profilePages, ...affiliatePages };
+const pages = { home, kontak, ...prayerPages, ...guidePages, ...counterPages, ...packagePages, ...equipmentPages, ...hotelPages, ...itineraryPages, ...profilePages, ...affiliatePages, ...livePages };
 let routeSeq = 0;
 function route() {
   const [, name = "", ...rest] = (location.hash || "#/").split("/");
