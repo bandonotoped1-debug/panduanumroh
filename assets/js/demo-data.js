@@ -31,6 +31,12 @@ export const DEMO = {
     { id: id(72), travel_id: T, text: "Dan sempurnakanlah ibadah haji dan umroh karena Allah.", source: "QS. Al-Baqarah: 196", sort_order: 2, is_active: true },
     { id: id(73), travel_id: T, text: "Berbekallah, dan sesungguhnya sebaik-baik bekal adalah takwa.", source: "QS. Al-Baqarah: 197", sort_order: 3, is_active: true }
   ],
+  imam_schedule: [
+    { id: id(81), travel_id: T, city: "Makkah", pray_date: "2027-03-01", night_no: 23, prayer: "Tarawih", imam_name: "Imam Contoh A & Imam Contoh B", notes: "Data contoh (mode demo)", sort_order: 0, is_active: true },
+    { id: id(82), travel_id: T, city: "Makkah", pray_date: "2027-03-01", night_no: 23, prayer: "Qiyamul Lail", imam_name: "Imam Contoh C", notes: "", sort_order: 0, is_active: true },
+    { id: id(83), travel_id: T, city: "Makkah", pray_date: "2027-03-01", night_no: 23, prayer: "Isya", imam_name: "Imam Contoh D", notes: "", sort_order: 0, is_active: true },
+    { id: id(84), travel_id: T, city: "Madinah", pray_date: "2027-02-25", night_no: 19, prayer: "Tarawih", imam_name: "Imam Contoh E", notes: "Data contoh (mode demo)", sort_order: 0, is_active: true }
+  ],
   hotels: [
     { id: id(31), travel_id: T, name: "Hotel Contoh Al-Haram", city: "Makkah", address: "Ajyad Street, Makkah", landmark: "Keluar Gate 1 King Abdul Aziz, belok kanan ± 250 m", latitude: 21.4199, longitude: 39.8268, maps_url: null, notes: "Titik kumpul rombongan di lobi setelah Subuh.", sort_order: 1 },
     { id: id(32), travel_id: T, name: "Hotel Contoh Misfalah", city: "Makkah", address: "Ibrahim Al Khalil St, Makkah", landmark: "Seberang Zamzam Tower", latitude: 21.4170, longitude: 39.8255, maps_url: null, notes: "", sort_order: 2 },

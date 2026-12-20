@@ -3,6 +3,7 @@
    Tidak perlu login. Identitas travel diambil dari database berdasarkan
    slug (/travel/<slug>/ atau ?travel=<slug>).
    ===================================================================== */
+import { pages as imamPages } from "./imam.js";
 import { mountQuotes } from "./quotes.js";
 import { pages as livePages } from "./live.js";
 import { installCardHtml, doInstall, onInstallChange, maybeShow } from "./install.js";
@@ -54,6 +55,7 @@ const MAIN_MENU = [
   ["#/hotel", "hotel", "Hotel & Peta Lokasi"],
   ["#/peta", "map", "Peta Interaktif"],
   ["#/live", "live", "Live Makkah & Madinah"],
+  ["#/imam", "imam", "Jadwal Imam & Tarawih"],
   ["#/tempat", "landmark", "Tempat Bersejarah"],
   ["#/buku", "book", "Buku Panduan"],
   ["#/kontak", "phone", "Hubungi Travel"]
@@ -67,7 +69,7 @@ const MORE_MENU = [
   ["#/affiliate", "affiliate", "Program Affiliate"]
 ];
 const NAV = [["#/", "home", "Beranda", "home"], ["#/panduan", "book", "Panduan", "panduan"], ["#/counter", "tawaf", "Counter", "counter"], ["#/itinerary", "calendar", "Itinerary", "itinerary"], ["#/profil", "user", "Profil", "profil"]];
-const NAV_OF = { home: "home", panduan: "panduan", doa: "panduan", amalan: "panduan", larangan: "panduan", tatacara: "panduan", kategori: "panduan", buku: "panduan", sholat: "panduan", tempat: "panduan", bawaan: "panduan", peta: "panduan", counter: "counter", itinerary: "itinerary", profil: "profil", live: "panduan" };
+const NAV_OF = { home: "home", panduan: "panduan", doa: "panduan", amalan: "panduan", larangan: "panduan", tatacara: "panduan", kategori: "panduan", buku: "panduan", sholat: "panduan", tempat: "panduan", bawaan: "panduan", peta: "panduan", counter: "counter", itinerary: "itinerary", profil: "profil", live: "panduan", imam: "panduan" };
 
 function buildNav() {
   document.getElementById("bottomNav").innerHTML = NAV.map(([h, i, t, k]) => `<a href="${h}" data-nav="${k}">${ic(i)}<span>${t}</span></a>`).join("");
@@ -170,7 +172,7 @@ function renderInstallCard() {
 onInstallChange(renderInstallCard);
 
 /* ---------- Router ---------- */
-const pages = { home, kontak, ...prayerPages, ...guidePages, ...counterPages, ...packagePages, ...equipmentPages, ...hotelPages, ...itineraryPages, ...profilePages, ...affiliatePages, ...livePages };
+const pages = { home, kontak, ...prayerPages, ...guidePages, ...counterPages, ...packagePages, ...equipmentPages, ...hotelPages, ...itineraryPages, ...profilePages, ...affiliatePages, ...livePages, ...imamPages };
 let routeSeq = 0;
 function route() {
   const [, name = "", ...rest] = (location.hash || "#/").split("/");

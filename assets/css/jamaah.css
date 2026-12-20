@@ -504,3 +504,16 @@ html[data-fs="xl"] .mi-txt, html[data-fs="lg"] .mi-txt { font-size: min(1rem, 5.
 .q-dot.on { width: 26px; background: #D5A43B; }
 a.live-play { display: block; }
 .wide-btn { display: flex; width: 100%; justify-content: center; min-height: 52px; margin: .4rem 0 .5rem; }
+
+/* Jadwal imam & tarawih */
+.imam-day.today { border: 2px solid var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+.imam-day.past { opacity: .7; }
+.imam-date { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .5rem; }
+.imam-date b { font-size: 1.08rem; color: var(--primary-dark); margin-right: .2rem; }
+.imam-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.imam-list li { display: flex; gap: .7rem; align-items: center; background: #f6faf8; border: 1px solid var(--line); border-radius: 14px; padding: .6rem .7rem; }
+.im-ico { font-size: 1.6rem; flex: none; width: 36px; text-align: center; }
+.im-txt { display: flex; flex-direction: column; min-width: 0; }
+.im-txt small { color: var(--muted); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .02em; }
+.im-txt b { font-size: 1.05rem; overflow-wrap: anywhere; }
+.im-txt em { font-style: normal; font-size: .9rem; color: var(--muted); }

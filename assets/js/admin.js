@@ -179,6 +179,22 @@ const MODULES = [
     card: (r) => ({ title: r.text.length > 90 ? r.text.slice(0, 90) + "…" : r.text, ico: "💬", sub: r.source || "Tanpa sumber", badges: [r.is_active === false ? ["Nonaktif", "muted"] : ["Aktif", "ok"]] })
   },
   {
+    key: "imam", table: "imam_schedule", title: "Jadwal Imam & Tarawih", icon: "doa", desc: "Imam sholat & tarawih Masjidil Haram / Nabawi",
+    order: [["pray_date", true], ["sort_order", true]], search: ["imam_name", "notes", "prayer"],
+    filters: [{ k: "city", label: "Kota", options: ["Makkah", "Madinah"] }, { k: "prayer", label: "Sholat", options: ["Subuh", "Dzuhur", "Ashar", "Maghrib", "Isya", "Tarawih", "Qiyamul Lail", "Jumat"] }],
+    fields: [
+      { k: "city", label: "Kota / masjid", type: "select", options: [["Makkah", "Makkah – Masjidil Haram"], ["Madinah", "Madinah – Masjid Nabawi"]], required: true, def: "Makkah" },
+      { k: "pray_date", label: "Tanggal (waktu Saudi)", type: "date", required: true },
+      { k: "night_no", label: "Malam ke- (Ramadhan, opsional)", type: "number", min: 1, max: 30 },
+      { k: "prayer", label: "Sholat", type: "select", options: ["Tarawih", "Qiyamul Lail", "Isya", "Subuh", "Dzuhur", "Ashar", "Maghrib", "Jumat"].map((x) => [x, x]), required: true, def: "Tarawih" },
+      { k: "imam_name", label: "Nama imam", type: "text", required: true, max: 120, full: true, hint: "Contoh: Syaikh Abdurrahman As-Sudais. Bila 2 imam bergantian, tulis keduanya." },
+      { k: "notes", label: "Keterangan (opsional)", type: "text", max: 300, full: true, hint: "Contoh: rakaat 1–6, khatam Al-Qur'an, dsb." },
+      { k: "sort_order", label: "Urutan (bila sholat sama di hari sama)", type: "number", def: 0 },
+      { k: "is_active", label: "Tampilkan ke jamaah (aktif)", type: "checkbox", def: true }
+    ],
+    card: (r) => ({ title: `${r.prayer} • ${r.imam_name}`, ico: r.city === "Madinah" ? "🕌" : "🕋", sub: [tglPendek(r.pray_date), r.night_no && `Malam ke-${r.night_no}`, r.notes].filter(Boolean).join(" • "), badges: [[r.city, ""], ...(r.is_active === false ? [["Nonaktif", "muted"]] : [])] })
+  },
+  {
     key: "affiliate", table: "affiliates", title: "Affiliate", icon: "affiliate", desc: "Kelola agen, kode referensi & komisi",
     order: [["full_name", true]], search: ["full_name", "phone", "code"],
     fields: [
