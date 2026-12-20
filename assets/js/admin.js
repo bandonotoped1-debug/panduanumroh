@@ -168,6 +168,17 @@ const MODULES = [
     card: (r, ctx) => ({ title: r.full_name, ico: r.gender === "P" ? "🧕" : "👳", sub: [r.phone, ctx.pkgName(r.package_id), r.affiliate_id && "🤝 " + ctx.affName(r.affiliate_id)].filter(Boolean).join(" • "), right: r.access_code ? `<code>${esc(r.access_code)}</code>` : "", badges: [[r.payment_status || "-", statusCls(r.payment_status)], [r.document_status || "-", statusCls(r.document_status)], ["Visa: " + (r.visa_status || "Belum Diajukan"), statusCls(r.visa_status)], [r.departure_status || "-", statusCls(r.departure_status)], ...(paspor6(r, ctx) ? [[paspor6(r, ctx), "warn"]] : [])] })
   },
   {
+    key: "quotes", table: "travel_quotes", title: "Quotes Berjalan", icon: "quote", desc: "Kutipan Al-Qur'an & hadits yang bergeser otomatis di Beranda",
+    order: [["sort_order", true], ["created_at", true]], search: ["text", "source"],
+    fields: [
+      { k: "text", label: "Isi kutipan", type: "textarea", required: true, max: 400, full: true, hint: "Tulis kutipan ayat/hadits/nasihat. Maks. 400 huruf." },
+      { k: "source", label: "Sumber (QS./HR. dan nomornya)", type: "text", max: 120, full: true, hint: "Contoh: HR. Al-Bukhari no. 1773 & Muslim no. 1349" },
+      { k: "sort_order", label: "Urutan tampil", type: "number", def: 0 },
+      { k: "is_active", label: "Tampilkan di Beranda (aktif)", type: "checkbox", def: true }
+    ],
+    card: (r) => ({ title: r.text.length > 90 ? r.text.slice(0, 90) + "…" : r.text, ico: "💬", sub: r.source || "Tanpa sumber", badges: [r.is_active === false ? ["Nonaktif", "muted"] : ["Aktif", "ok"]] })
+  },
+  {
     key: "affiliate", table: "affiliates", title: "Affiliate", icon: "affiliate", desc: "Kelola agen, kode referensi & komisi",
     order: [["full_name", true]], search: ["full_name", "phone", "code"],
     fields: [

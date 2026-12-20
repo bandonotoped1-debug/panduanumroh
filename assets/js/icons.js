@@ -20,6 +20,7 @@ const P = {
   landmark: '<path d="M3 21h18"/><path d="M5 21V10M19 21V10"/><path d="M12 3l9 5H3z"/><path d="M9 21v-7M15 21v-7"/>',
   map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
   check: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',
+  quote: '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 12c0-2 1-3 2.5-3.5M13 12c0-2 1-3 2.5-3.5"/>',
   affiliate: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 19a6 6 0 0 1 12 0M10 19a6 6 0 0 1 12 0"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',

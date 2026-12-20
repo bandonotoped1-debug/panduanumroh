@@ -3,6 +3,7 @@
    Tidak perlu login. Identitas travel diambil dari database berdasarkan
    slug (/travel/<slug>/ atau ?travel=<slug>).
    ===================================================================== */
+import { mountQuotes } from "./quotes.js";
 import { pages as livePages } from "./live.js";
 import { installCardHtml, doInstall, onInstallChange, maybeShow } from "./install.js";
 import { esc, toast, store, closeSheet, waLink, waNumber, renderLogo, pageHead } from "./utils.js";
@@ -113,6 +114,7 @@ function home() {
     </section>
     <div class="home-panel">
       ${fontControl()}
+      <div class="quotes" id="quotes"></div>
       <nav class="menu-grid" aria-label="Menu utama">${MAIN_MENU.map(tile).join("")}</nav>
       <a class="card me-greet" href="#/profil" id="meGreet"><span class="lc-ico">${icc("idcard")}</span><span class="lc-txt"><b>Masuk Jamaah</b><small>Lihat data paket, kamar & status Anda</small></span><span class="chev">›</span></a>
       <a class="card next-prayer" href="#/sholat" id="nextPrayer" aria-label="Waktu sholat berikutnya"></a>
@@ -123,6 +125,7 @@ function home() {
   applyFont(fontKey, false);
   app.querySelectorAll("[data-font]").forEach((b) => (b.onclick = () => applyFont(b.dataset.font, true)));
   mountNextPrayer(app.querySelector("#nextPrayer"));
+  mountQuotes(app.querySelector("#quotes"));
   renderInstallCard();
   if (getToken()) {
     const routeTok = ctx.routeToken;

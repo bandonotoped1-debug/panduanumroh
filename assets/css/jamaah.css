@@ -485,3 +485,20 @@ html[data-fs="xl"] .mi-txt, html[data-fs="lg"] .mi-txt { font-size: min(1rem, 5.
 .live-play img { width: 100%; height: 100%; object-fit: cover; opacity: .55; display: block; }
 .live-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #e53935; color: #fff; font-weight: 800; font-size: 1.15rem; padding: .85rem 1.3rem; border-radius: 999px; box-shadow: 0 8px 24px #0006; white-space: nowrap; }
 .live-big { position: absolute; inset: 0; display: grid; place-items: center; font-size: 5rem; padding-bottom: 5.5rem; background: linear-gradient(160deg, #0b5a3a, #0b3d27); opacity: .9; }
+
+/* Quotes berjalan */
+.quotes { margin: 0 0 1rem; }
+.q-box { position: relative; background: linear-gradient(135deg, #087A4B, #065c39); color: #fff; border-radius: 20px; padding: 1.1rem 1.1rem .8rem; box-shadow: var(--shadow); overflow: hidden; }
+.q-box::after { content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%; background: #D5A43B33; }
+.q-mark { position: absolute; left: .7rem; top: -.4rem; font-size: 4.2rem; line-height: 1; color: #D5A43B; font-family: Georgia, serif; opacity: .9; }
+.q-view { overflow: hidden; position: relative; z-index: 1; }
+.q-track { display: flex; transition: transform .6s ease; }
+.q-track.no-anim { transition: none; }
+.q-slide { flex: 0 0 100%; margin: 0; padding: .9rem .3rem .2rem 1.6rem; min-width: 0; }
+.q-slide blockquote { margin: 0; font-size: 1.08rem; line-height: 1.55; font-weight: 600; }
+.q-slide figcaption { margin-top: .5rem; font-size: .92rem; color: #f3d58a; font-weight: 700; }
+.q-nav { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .6rem; }
+.q-arrow { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #ffffff26; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.q-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.q-dot { width: 10px; height: 10px; border-radius: 99px; border: 0; padding: 0; background: #ffffff66; cursor: pointer; transition: width .3s; }
+.q-dot.on { width: 26px; background: #D5A43B; }

@@ -26,6 +26,11 @@ export const DEMO = {
     { id: id(24), travel_id: T, name: "Sandal Ihram", description: "Anti selip, nyaman untuk tawaf & sa'i.", price: 90000, stock: 0, stock_status: "habis", icon: "🩴", image_url: null, is_active: true, sort_order: 4 },
     { id: id(25), travel_id: T, name: "Botol Semprot Zamzam", description: "Menyegarkan wajah di cuaca panas.", price: 35000, stock: 60, stock_status: "tersedia", icon: "💧", image_url: null, is_active: true, sort_order: 5 }
   ],
+  travel_quotes: [
+    { id: id(71), travel_id: T, text: "Dari umroh ke umroh berikutnya adalah penghapus dosa di antara keduanya, dan haji yang mabrur tidak ada balasan baginya selain surga.", source: "HR. Al-Bukhari no. 1773 & Muslim no. 1349", sort_order: 1, is_active: true },
+    { id: id(72), travel_id: T, text: "Dan sempurnakanlah ibadah haji dan umroh karena Allah.", source: "QS. Al-Baqarah: 196", sort_order: 2, is_active: true },
+    { id: id(73), travel_id: T, text: "Berbekallah, dan sesungguhnya sebaik-baik bekal adalah takwa.", source: "QS. Al-Baqarah: 197", sort_order: 3, is_active: true }
+  ],
   hotels: [
     { id: id(31), travel_id: T, name: "Hotel Contoh Al-Haram", city: "Makkah", address: "Ajyad Street, Makkah", landmark: "Keluar Gate 1 King Abdul Aziz, belok kanan ± 250 m", latitude: 21.4199, longitude: 39.8268, maps_url: null, notes: "Titik kumpul rombongan di lobi setelah Subuh.", sort_order: 1 },
     { id: id(32), travel_id: T, name: "Hotel Contoh Misfalah", city: "Makkah", address: "Ibrahim Al Khalil St, Makkah", landmark: "Seberang Zamzam Tower", latitude: 21.4170, longitude: 39.8255, maps_url: null, notes: "", sort_order: 2 },
