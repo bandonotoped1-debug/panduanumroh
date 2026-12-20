@@ -31,6 +31,10 @@ export const DEMO = {
     { id: id(72), travel_id: T, text: "Dan sempurnakanlah ibadah haji dan umroh karena Allah.", source: "QS. Al-Baqarah: 196", sort_order: 2, is_active: true },
     { id: id(73), travel_id: T, text: "Berbekallah, dan sesungguhnya sebaik-baik bekal adalah takwa.", source: "QS. Al-Baqarah: 197", sort_order: 3, is_active: true }
   ],
+  vaccine_registrations: [
+    { id: id(91), travel_id: T, jamaah_id: null, full_name: "Siti Aminah", phone: "081234567001", vaccine: "Meningitis & Polio", preferred_date: "2027-01-10", city: "Blitar", notes: "Perlu didampingi anak", status: "Baru", created_at: "2026-12-20T03:00:00Z" },
+    { id: id(92), travel_id: T, jamaah_id: id(51), full_name: "Ahmad Fauzi", phone: "081234567002", vaccine: "Polio", preferred_date: null, city: "Kediri", notes: "", status: "Terjadwal", schedule_date: "2027-01-12", schedule_place: "Balai Kekarantinaan Kesehatan Surabaya", created_at: "2026-12-19T03:00:00Z" }
+  ],
   imam_schedule: [
     { id: id(81), travel_id: T, city: "Makkah", pray_date: "2027-03-01", night_no: 23, prayer: "Tarawih", imam_name: "Imam Contoh A & Imam Contoh B", notes: "Data contoh (mode demo)", sort_order: 0, is_active: true },
     { id: id(82), travel_id: T, city: "Makkah", pray_date: "2027-03-01", night_no: 23, prayer: "Qiyamul Lail", imam_name: "Imam Contoh C", notes: "", sort_order: 0, is_active: true },

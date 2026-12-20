@@ -530,3 +530,8 @@ a.live-play { display: block; }
 .vk-hasil p { margin: .3rem 0; }
 .vk-ok { color: #155c35; font-weight: 700; }
 .vk-bad { color: #b42318; font-weight: 700; }
+.vk-cta { margin: .2rem 0 1rem; }
+.vk-daftar { border: 2px solid var(--primary, #087A4B); }
+.vk-daftar textarea { width: 100%; }
+#vfHasil .notice { margin-top: .8rem; }
+#vfHasil .btn { margin-top: .5rem; }

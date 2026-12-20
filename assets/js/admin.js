@@ -195,6 +195,26 @@ const MODULES = [
     card: (r) => ({ title: `${r.prayer} • ${r.imam_name}`, ico: r.city === "Madinah" ? "🕌" : "🕋", sub: [tglPendek(r.pray_date), r.night_no && `Malam ke-${r.night_no}`, r.notes].filter(Boolean).join(" • "), badges: [[r.city, ""], ...(r.is_active === false ? [["Nonaktif", "muted"]] : [])] })
   },
   {
+    key: "vaksin", table: "vaccine_registrations", title: "Pendaftaran Vaksin", icon: "vaksin", desc: "Jamaah yang daftar vaksin meningitis & polio",
+    order: [["created_at", false]], search: ["full_name", "phone", "city", "notes"],
+    filters: [{ k: "status", label: "Status", options: ["Baru", "Dihubungi", "Terjadwal", "Selesai", "Batal"] }, { k: "vaccine", label: "Vaksin", options: ["Meningitis & Polio", "Meningitis", "Polio"] }],
+    fields: [
+      { type: "heading", label: "👤 Data Pendaftar" },
+      { k: "full_name", label: "Nama lengkap", type: "text", required: true, max: 120 },
+      { k: "phone", label: "No. HP / WhatsApp", type: "tel", required: true, pattern: "^[0-9+ \\-]{8,20}$" },
+      { k: "vaccine", label: "Vaksin", type: "select", options: ["Meningitis & Polio", "Meningitis", "Polio"].map((x) => [x, x]), required: true, def: "Meningitis & Polio" },
+      { k: "preferred_date", label: "Rencana tanggal (dari jamaah)", type: "date" },
+      { k: "city", label: "Kota domisili", type: "text", max: 80 },
+      { k: "notes", label: "Catatan dari jamaah", type: "textarea", max: 500, full: true },
+      { type: "heading", label: "📅 Jadwal dari Admin" },
+      { k: "status", label: "Status", type: "select", options: ["Baru", "Dihubungi", "Terjadwal", "Selesai", "Batal"].map((x) => [x, x]), def: "Baru" },
+      { k: "schedule_date", label: "Tanggal vaksin", type: "date" },
+      { k: "schedule_place", label: "Tempat vaksin", type: "text", max: 200, full: true, hint: "Contoh: Balai Kekarantinaan Kesehatan Surabaya, Wilker Blitar" },
+      { k: "admin_notes", label: "Catatan admin (tidak tampil ke jamaah)", type: "textarea", max: 1000, full: true }
+    ],
+    card: (r) => ({ title: r.full_name, ico: "💉", sub: [r.phone, r.vaccine, r.city, r.schedule_date ? "Jadwal " + tglPendek(r.schedule_date) : r.preferred_date && "Ingin " + tglPendek(r.preferred_date)].filter(Boolean).join(" • "), badges: [[r.status || "Baru", r.status === "Selesai" ? "ok" : r.status === "Batal" ? "danger" : r.status === "Baru" ? "warn" : ""], ...(r.jamaah_id ? [["Jamaah terdaftar", "ok"]] : [])] })
+  },
+  {
     key: "affiliate", table: "affiliates", title: "Affiliate", icon: "affiliate", desc: "Kelola agen, kode referensi & komisi",
     order: [["full_name", true]], search: ["full_name", "phone", "code"],
     fields: [

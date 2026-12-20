@@ -63,6 +63,7 @@ const P = {
   users: `<circle cx="24" cy="13" r="7"/><path d="M10 42a14 14 0 0 1 28 0z"/><circle cx="10" cy="17" r="5" opacity=".75"/><circle cx="38" cy="17" r="5" opacity=".75"/><path d="M0 38a10 10 0 0 1 13-9.5A17 17 0 0 0 8 38zM48 38a10 10 0 0 0-13-9.5A17 17 0 0 1 40 38z" opacity=".75"/>`,
   doa: `<path d="M24 5 5 15h38z"/><path d="M8 18h5v18H8zM17 18h5v18h-5zM26 18h5v18h-5zM35 18h5v18h-5z" opacity=".8"/><path d="M4 39h40v5H4z"/>`,
   affiliate: `<circle cx="13" cy="12" r="6"/><path d="M2 32a11 11 0 0 1 22 0z"/><circle cx="35" cy="12" r="6" opacity=".75"/><path d="M24 32a11 11 0 0 1 22 0z" opacity=".75"/><circle cx="24" cy="36" r="10"/><path d="M20 36h8M24 32v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`,
+  vaksin: `<rect x="18" y="3" width="12" height="5" rx="1.5"/><rect x="14" y="10" width="20" height="26" rx="3"/><path d="M22 36h4v9h-4z"/><path fill="#fff" d="M22 17h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/>`,
   quote: `<path d="M4 8h40a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-10 8v-8H4a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M12 27c0-6 3-9 7-10l1 2c-2 1-3 2-3 4h3v6h-8zM26 27c0-6 3-9 7-10l1 2c-2 1-3 2-3 4h3v6h-8z" fill="#fff"/>`,
   chart: `<rect x="6" y="26" width="8" height="16" rx="1.5"/><rect x="19" y="18" width="8" height="24" rx="1.5"/><rect x="32" y="9" width="8" height="33" rx="1.5"/>`
 };
