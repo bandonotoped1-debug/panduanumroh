@@ -1,5 +1,6 @@
 -- =====================================================================
 -- QUOTES BERJALAN (slide otomatis di Beranda), dikelola di Admin → Quotes Berjalan
+-- + kolom link YouTube Live Makkah/Madinah di Pengaturan Travel
 -- Aman dijalankan berulang.
 -- Publik hanya bisa MEMBACA quotes aktif; hanya admin travel yang bisa mengubah.
 -- =====================================================================
@@ -30,6 +31,10 @@ create policy "publik baca quotes aktif" on public.travel_quotes
 drop policy if exists "admin kelola quotes" on public.travel_quotes;
 create policy "admin kelola quotes" on public.travel_quotes
   for all to authenticated using (public.is_travel_admin(travel_id)) with check (public.is_travel_admin(travel_id));
+
+-- Link YouTube Live Makkah & Madinah (opsional, diatur di Admin → Pengaturan Travel)
+alter table public.travel_settings add column if not exists live_makkah_url text check (live_makkah_url is null or live_makkah_url ~* '^https://');
+alter table public.travel_settings add column if not exists live_madinah_url text check (live_madinah_url is null or live_madinah_url ~* '^https://');
 
 -- Isi awal (bisa diubah/dihapus di Admin)
 with t as (select id from public.travels where slug = 'haramainku')

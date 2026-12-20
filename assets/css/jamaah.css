@@ -502,3 +502,5 @@ html[data-fs="xl"] .mi-txt, html[data-fs="lg"] .mi-txt { font-size: min(1rem, 5.
 .q-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .q-dot { width: 10px; height: 10px; border-radius: 99px; border: 0; padding: 0; background: #ffffff66; cursor: pointer; transition: width .3s; }
 .q-dot.on { width: 26px; background: #D5A43B; }
+a.live-play { display: block; }
+.wide-btn { display: flex; width: 100%; justify-content: center; min-height: 52px; margin: .4rem 0 .5rem; }

@@ -409,6 +409,8 @@ async function settingsView(view) {
     { k: "email", label: "Email", type: "email" },
     { k: "address", label: "Alamat kantor", type: "textarea", full: true },
     { k: "description", label: "Deskripsi singkat", type: "textarea", full: true },
+    { k: "live_makkah_url", label: "Link YouTube Live Makkah (opsional)", type: "url", full: true, hint: "Tempel link video live dari YouTube (mis. https://www.youtube.com/watch?v=…). Kosongkan untuk membuka saluran resmi di aplikasi YouTube." },
+    { k: "live_madinah_url", label: "Link YouTube Live Madinah (opsional)", type: "url", full: true },
     { k: "affiliate_info", label: "Info Program Affiliate (tampil di menu Program Affiliate)", type: "textarea", full: true, hint: "Contoh: komisi, syarat, dan cara pembayaran komisi. Kosongkan untuk teks bawaan." }
   ];
   view.innerHTML = `${head("Pengaturan Travel", "Identitas travel yang tampil di portal jamaah")}
